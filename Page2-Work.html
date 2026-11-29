@@ -5,18 +5,18 @@
 .rule{height:4px;background:linear-gradient(90deg,#b00020,#ff6b6b);margin:14px 0;border-radius:999px}
 h2{font-family:'Baloo Da 2',sans-serif;font-size:22px;margin:10px 0 2px;color:#0a2a7a} h3{font-family:'Baloo Da 2',sans-serif;font-size:18px;margin:14px 0 6px;color:#fff;background:#b00020;display:inline-block;padding:4px 12px;border-radius:999px}
 p{font-size:16px;line-height:1.85;text-align:justify;margin:8px 0} p:nth-of-type(odd){background:#fffbe6;border-radius:8px;padding:4px 8px}
-.figs{display:flex;gap:14px;margin:10px 0} .fig{flex:1;text-align:center;background:#eaf6ff;border:2px solid #4aa3df;border-radius:10px;padding:8px} .fig img{width:100%;display:block;border-radius:6px} .cap{font-size:15px;margin-top:4px;font-weight:700;color:#0a5a7a}
+.figs{display:flex;gap:14px;margin:10px 0} .fig{flex:1;text-align:center;background:#eaf6ff;border:2px solid #4aa3df;border-radius:10px;padding:8px} .fig img{width:100%;display:block;border-radius:6px} .cap{font-size:17px;margin-top:4px;font-weight:700;color:#0a5a7a}
 @media(max-width:640px){.figs{flex-direction:column}}
 /* Mini control styles */
-.mini-ctrl{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;margin:8px 0 6px;padding:6px;background:#fff;border-radius:6px;border:1px solid #cbd5e1}
-.mini-ctrl label{font-size:11px;font-weight:700;color:#0a2a7a;white-space:nowrap}
-.mini-ctrl input[type=range]{width:80px;max-width:100px}
-.mini-ctrl span.val{font-size:11px;font-weight:700;color:#b00020;min-width:38px;text-align:right}
-.mini-ctrl button{font-size:11px;padding:4px 10px;border:none;border-radius:4px;font-weight:700;cursor:pointer}
+.mini-ctrl{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;margin:8px 0 6px;padding:6px;background:#fff;border-radius:6px;border:1px solid #cbd5e1}
+.mini-ctrl label{font-size:14px;font-weight:700;color:#0a2a7a;white-space:nowrap}
+.mini-ctrl input[type=range]{width:130px;max-width:150px;height:28px}
+.mini-ctrl span.val{font-size:14px;font-weight:700;color:#b00020;min-width:38px;text-align:right}
+.mini-ctrl button{font-size:14px;padding:8px 14px;border:none;border-radius:4px;font-weight:700;cursor:pointer}
 .btn-play{background:#28a745;color:#fff}
 .btn-pause{background:#ffc107;color:#333}
 .btn-reset{background:#dc3545;color:#fff}
-.mini-readout{font-size:12px;font-weight:700;color:#0f172a;background:#e2e8f0;border:1px solid #94a3b8;border-radius:6px;padding:6px 8px;margin-bottom:4px;text-align:center}
+.mini-readout{font-size:15px;font-weight:700;color:#0f172a;background:#e2e8f0;border:1px solid #94a3b8;border-radius:6px;padding:6px 8px;margin-bottom:4px;text-align:center}
 </style></head><body><div class="page"><div class="pill"><b>পাঠ 1 ও 2</b><span>কাজ ও শক্তির সার্বজনীন ধারণা; বল, সরণ এবং কাজ</span></div><div class="rule"></div>
 <h2>5.1 কাজ ও শক্তির সার্বজনীন ধারণা</h2><p style="color:#0a2a7a;font-weight:700">Universal Concepts of Work and Energy</p>
 <h3>5.1.1 কাজ (Work)</h3>
@@ -26,104 +26,105 @@ p{font-size:16px;line-height:1.85;text-align:justify;margin:8px 0} p:nth-of-type
 <p>কিন্তু কিছু ক্ষেত্রে আমরা কাজ বলতে পারি না। যেমন — কেউ যদি দেয়ালের উপর বল দেয়, কিন্তু দেয়াল একটুও না সরে, তাহলে সেখানে কোনো কাজ হয়নি। কারণ বল দিলেও সরণ হয়নি। তাই পাহাড়ে ওঠার সময় কেউ যদি বসে বসে পাহারা দেয়, কিন্তু না চলে, তাহলে পদার্থবিজ্ঞানের ভাষায় সে কোনো কাজ করেনি।</p>
 <p>কাজকে আরও ভালোভাবে বুঝতে নিচের উদাহরণ দুটি দেখো।</p>
 <p>5.1 (ক) ছবিতে একটি ছেলে দেয়াল ঠেলছে আর 5.1 (খ) ছবিতে আরেকটি ছেলে ট্রলি ঠেলছে। কিছুক্ষণ পর দেখা যাবে, দুজনেই কাজ করেছে। এখন প্রশ্ন হলো — কে কতটুকু কাজ করেছে? দ্বিতীয় ছেলেটি বলবে — আমি ট্রলিটাকে 50 মিটার সরিয়েছি। প্রথম ছেলেটি বলবে — আমি দেয়ালটাকে একটুও সরাতে পারিনি।</p>
+
 <div class="figs">
-  <!-- Fig 1: Wall -->
-  <div class="fig" style="flex:1;min-width:260px;text-align:center;background:#eaf6ff;border:2px solid #4aa3df;border-radius:10px;padding:8px;">
-    <svg id="wallSVG" viewBox="0 0 400 220" style="width:100%;height:auto;background:#d4edda;border-radius:6px;">
-      <line x1="0" y1="180" x2="400" y2="180" stroke="#888" stroke-width="4"/>
-      <rect x="320" y="40" width="40" height="140" fill="#6c757d" stroke="#343a40" stroke-width="2"/>
-      <text x="340" y="115" font-size="12" fill="#fff" text-anchor="middle" transform="rotate(90,340,115)" font-weight="bold">দেয়াল</text>
-      <g id="wallBoyGrp" transform="translate(150, 100)">
-        <circle id="wallHead" cx="30" cy="20" r="14" fill="#ffdbac"/>
-        <path id="wallTorso" d="M 30 34 L 45 75 L 15 75 Z" fill="#007bff" transform-origin="30 55"/>
-        <line id="wallLegL" x1="20" y1="75" x2="5" y2="110" stroke="#333" stroke-width="5" stroke-linecap="round"/>
-        <line id="wallLegR" x1="40" y1="75" x2="55" y2="110" stroke="#333" stroke-width="5" stroke-linecap="round"/>
-        <line id="wallArm" x1="37" y1="45" x2="170" y2="60" stroke="#ffdbac" stroke-width="5" stroke-linecap="round"/>
+  <!-- (ক) WALL : s = 0 always -->
+  <div class="fig">
+    <svg id="wallSVG" viewBox="0 0 400 280" style="width:100%;height:auto;background:#e8f7e8;border-radius:8px;">
+      <!-- ground -->
+      <rect x="0" y="230" width="400" height="50" fill="#8bc34a"/><line x1="0" y1="230" x2="400" y2="230" stroke="#33691e" stroke-width="4"/>
+      <!-- wall : big brick wall -->
+      <g id="wallBlock">
+        <rect x="300" y="40" width="70" height="190" fill="#b71c1c" stroke="#4a0000" stroke-width="3"/>
+        <g stroke="#7f0000" stroke-width="2"><line x1="300" y1="80" x2="370" y2="80"/><line x1="300" y1="120" x2="370" y2="120"/><line x1="300" y1="160" x2="370" y2="160"/><line x1="300" y1="200" x2="370" y2="200"/><line x1="335" y1="40" x2="335" y2="80"/><line x1="335" y1="120" x2="335" y2="160"/><line x1="335" y1="200" x2="335" y2="230"/></g>
+        <text x="335" y="140" font-size="20" fill="#fff" text-anchor="middle" font-weight="800" transform="rotate(90,335,140)">দেয়াল</text>
       </g>
-      <g id="wallArrowGrp" transform="translate(150, 100)">
-        <line id="wallFLine" x1="37" y1="55" x2="137" y2="55" stroke="#d9534f" stroke-width="4"/>
-        <polygon id="wallFHead" points="137,50 149,55 137,60" fill="#d9534f"/>
+      <!-- F arrow : big red -->
+      <g id="wallArrow"><line x1="215" y1="152" x2="285" y2="152" stroke="#d32f2f" stroke-width="7"/><polygon points="285,141 305,152 285,163" fill="#d32f2f"/><text x="250" y="132" font-size="18" fill="#d32f2f" font-weight="800" text-anchor="middle">F</text></g>
+      <!-- BOY : big, clear -->
+      <g id="wallBoy">
+        <!-- shadow -->
+        <ellipse cx="185" cy="232" rx="42" ry="6" fill="#00000022"/>
+        <!-- BACK LEG : planted, pushing from ground -->
+        <line x1="170" y1="192" x2="140" y2="228" stroke="#263238" stroke-width="10" stroke-linecap="round"/>
+        <ellipse cx="138" cy="230" rx="12" ry="5" fill="#111"/>
+        <!-- FRONT LEG : bent, foot forward near wall -->
+        <line x1="185" y1="192" x2="215" y2="210" stroke="#263238" stroke-width="10" stroke-linecap="round"/>
+        <line x1="215" y1="210" x2="222" y2="230" stroke="#263238" stroke-width="10" stroke-linecap="round"/>
+        <ellipse cx="224" cy="230" rx="12" ry="5" fill="#111"/>
+        <!-- TORSO : leaning INTO the wall (hips back, shoulders forward) -->
+        <line x1="178" y1="192" x2="208" y2="128" stroke="#1565c0" stroke-width="18" stroke-linecap="round"/>
+        <!-- BACK ARM : shoulder -> elbow (bent down) -> hand flat on wall -->
+        <line x1="202" y1="138" x2="238" y2="152" stroke="#ffcc80" stroke-width="10" stroke-linecap="round"/>
+        <line x1="238" y1="152" x2="292" y2="162" stroke="#ffcc80" stroke-width="10" stroke-linecap="round"/>
+        <circle cx="238" cy="152" r="6" fill="#e8a86a"/>
+        <!-- FRONT ARM : shoulder -> elbow -> hand flat on wall, slightly higher -->
+        <line x1="208" y1="132" x2="245" y2="138" stroke="#ffcc80" stroke-width="10" stroke-linecap="round"/>
+        <line x1="245" y1="138" x2="292" y2="142" stroke="#ffcc80" stroke-width="10" stroke-linecap="round"/>
+        <circle cx="245" cy="138" r="6" fill="#e8a86a"/>
+        <!-- PALMS : flat vertical hands pressed on wall, fingers up -->
+        <rect x="290" y="132" width="10" height="22" rx="5" fill="#ffcc80" stroke="#8d5a2b" stroke-width="1.5"/>
+        <rect x="290" y="154" width="10" height="22" rx="5" fill="#ffcc80" stroke="#8d5a2b" stroke-width="1.5"/>
+        <!-- HEAD : looking at wall, straining -->
+        <circle cx="218" cy="100" r="21" fill="#ffcc80" stroke="#8d5a2b" stroke-width="2"/>
+        <circle cx="226" cy="97" r="2.8" fill="#111"/>
+        <path d="M222 108 Q228 112 234 108" stroke="#111" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <path d="M198 88 Q218 72 238 88" stroke="#111" stroke-width="6" fill="none" stroke-linecap="round"/>
+        <!-- strain lines -->
+        <path d="M245 90 l8 -4 M245 98 l9 0" stroke="#1565c0" stroke-width="2" stroke-linecap="round"/>
       </g>
-      <g transform="translate(15, 15)">
-        <text x="0" y="12" font-size="11" fill="#333" font-weight="bold">চেষ্টা (Effort):</text>
-        <rect x="90" y="2" width="100" height="12" fill="#e0e0e0" rx="6"/>
-        <rect id="wallEffortBar" x="90" y="2" width="0" height="12" fill="#ffc107" rx="6"/>
-        <text id="wallEffortText" x="195" y="12" font-size="10" fill="#333" font-weight="bold">0%</text>
-      </g>
-      <!-- Sweat drops group -->
-      <g id="wallSweatGrp" opacity="0"></g>
-      <!-- Dust puff group for wall recover -->
-      <g id="wallDustGrp" opacity="0"></g>
+      <!-- sweat --><g id="wallSweat" opacity="0" fill="#29b6f6"><circle cx="245" cy="75" r="6"/><circle cx="260" cy="90" r="5"/><circle cx="238" cy="60" r="4"/></g>
+      <text x="20" y="30" font-size="16" fill="#333" font-weight="700">চেষ্টা (Effort):</text>
+      <rect x="130" y="18" width="150" height="16" fill="#ddd" rx="8"/><rect id="wallEffortBar" x="130" y="18" width="75" height="16" fill="#ffb300" rx="8"/>
+      <text id="wallEffortText" x="290" y="31" font-size="15" fill="#111" font-weight="700">50%</text>
+      <text x="200" y="272" font-size="17" fill="#b71c1c" font-weight="800" text-anchor="middle">সরণ s = 0 m &nbsp;•&nbsp; তাই W = 0 J</text>
     </svg>
-    <!-- Wall Mini Controls -->
-    <div class="mini-ctrl" id="wallCtrl">
-      <label for="wallF">বল F:</label>
-      <input type="range" id="wallF" min="10" max="100" step="1" value="50">
-      <span id="wallFOut" class="val">50 N</span>
-      <button id="wallPlay" class="btn-play">▶ Play</button>
-      <button id="wallPause" class="btn-pause" disabled>⏸ Pause</button>
-      <button id="wallReset" class="btn-reset">🔄 Reset</button>
-    </div>
-    <div class="mini-readout" id="wallReadout">F=50 N, s=0 m, W=0 J, চেষ্টা=50%</div>
+    <div class="mini-readout" id="wallFormula" style="font-size:16px;background:#fff3e0;border-color:#ffb74d;">সূত্র: W = F × s = <span id="wallFF">50</span> × <span id="wallFS">0</span> = <span id="wallFW">0</span> J</div>
+    <div class="mini-ctrl"><label>বল F:</label><input type="range" id="wallF" min="10" max="100" step="1" value="50"><span id="wallFOut" class="val">50 N</span><button id="wallPlay" class="btn-play">▶ Play</button><button id="wallStop" class="btn-reset">⏹ বন্ধ করুন</button><button id="wallReset" class="btn-reset">🔄 Reset</button></div>
+    <div class="mini-readout" id="wallReadout">F = 50 N &nbsp; s = 0 m &nbsp; W = 0 J</div>
     <div class="cap">(ক) দেয়াল ঠেলা — সরণ হয়নি</div>
   </div>
 
-  <!-- Fig 2: Trolley -->
-  <div class="fig" style="flex:1;min-width:260px;text-align:center;background:#eaf6ff;border:2px solid #4aa3df;border-radius:10px;padding:8px;">
-    <svg id="trolleySVG" viewBox="0 0 400 220" style="width:100%;height:auto;background:#e2f0d9;border-radius:6px;">
-      <line x1="30" y1="180" x2="370" y2="180" stroke="#555" stroke-width="4"/>
-      <g stroke="#666" stroke-width="2" font-size="10" fill="#333" text-anchor="middle">
-        <line x1="50" y1="175" x2="50" y2="185"/><text x="50" y="200">0m</text>
-        <line x1="110" y1="175" x2="110" y2="185"/><text x="110" y="200">10m</text>
-        <line x1="170" y1="175" x2="170" y2="185"/><text x="170" y="200">20m</text>
-        <line x1="230" y1="175" x2="230" y2="185"/><text x="230" y="200">30m</text>
-        <line x1="290" y1="175" x2="290" y2="185"/><text x="290" y="200">40m</text>
-        <line x1="350" y1="175" x2="350" y2="185"/><text x="350" y="200">50m</text>
+  <!-- (খ) TROLLEY : s grows -->
+  <div class="fig">
+    <svg viewBox="0 0 400 280" style="width:100%;height:auto;background:#e3f2fd;border-radius:8px;">
+      <rect x="0" y="230" width="400" height="50" fill="#a1887f"/><line x1="0" y1="230" x2="400" y2="230" stroke="#4e342e" stroke-width="4"/>
+      <!-- distance track --><line x1="20" y1="250" x2="380" y2="250" stroke="#fff" stroke-width="4" stroke-dasharray="8 6"/>
+<!-- BACKGROUND : ONLY SKY (clouds) MOVES. No houses, no shops, no buildings, no flag. -->
+      <g id="trolBg">
+        <g id="trolClouds" fill="#ffffff"><ellipse cx="60" cy="38" rx="28" ry="12"/><ellipse cx="240" cy="28" rx="32" ry="13"/><ellipse cx="420" cy="40" rx="28" ry="12"/><ellipse cx="600" cy="30" rx="32" ry="13"/><ellipse cx="780" cy="38" rx="28" ry="12"/></g>
       </g>
-      <line id="targetPath" x1="50" y1="150" x2="170" y2="150" stroke="#007bff" stroke-width="2" stroke-dasharray="4,4"/>
-      <g id="targetFlag" transform="translate(170, 180)">
-        <line x1="0" y1="0" x2="0" y2="-45" stroke="#333" stroke-width="2"/>
-        <polygon points="0,-45 25,-35 0,-25" fill="#dc3545"/>
-        <text x="12" y="-50" font-size="14" text-anchor="middle">🚩</text>
+      <!-- moving group -->
+      <g id="trolMovable">
+        <!-- boy -->
+        <g id="trolBoy">
+          <ellipse cx="70" cy="232" rx="30" ry="6" fill="#00000022"/>
+          <!-- REAL HUMAN LEGS : thigh + shin + foot, knee bends while walking -->
+          <g id="trolLegB"><line id="trolThighB" x1="68" y1="195" x2="58" y2="212" stroke="#263238" stroke-width="11" stroke-linecap="round"/><line id="trolShinB" x1="58" y1="212" x2="48" y2="230" stroke="#263238" stroke-width="10" stroke-linecap="round"/><ellipse id="trolFootB" cx="50" cy="231" rx="11" ry="5" fill="#111"/></g>
+          <g id="trolLegF"><line id="trolThighF" x1="82" y1="195" x2="92" y2="212" stroke="#263238" stroke-width="11" stroke-linecap="round"/><line id="trolShinF" x1="92" y1="212" x2="102" y2="230" stroke="#263238" stroke-width="10" stroke-linecap="round"/><ellipse id="trolFootF" cx="104" cy="231" rx="11" ry="5" fill="#111"/></g>
+          
+          <line id="trolTorso" x1="75" y1="195" x2="105" y2="125" stroke="#ef6c00" stroke-width="20" stroke-linecap="round"/>
+          <line id="trolArm" x1="105" y1="140" x2="175" y2="155" stroke="#ffcc80" stroke-width="11" stroke-linecap="round"/>
+          <circle cx="178" cy="156" r="8" fill="#ffcc80"/>
+          <circle id="trolHead" cx="115" cy="95" r="24" fill="#ffcc80" stroke="#8d5a2b" stroke-width="2"/>
+          <circle cx="107" cy="92" r="3" fill="#111"/><circle cx="125" cy="92" r="3" fill="#111"/><path d="M108 104 Q115 110 122 104" stroke="#111" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <path d="M92 78 Q115 60 138 78" stroke="#111" stroke-width="7" fill="none" stroke-linecap="round"/>
+        </g>
+        <!-- trolley -->
+        <g id="trolCart">
+          <rect x="175" y="150" width="130" height="55" rx="8" fill="#fdd835" stroke="#f57f17" stroke-width="3"/>
+          <text x="240" y="185" font-size="20" font-weight="800" fill="#333" text-anchor="middle">ট্রলি</text>
+          <g id="trolWheel1"><circle cx="205" cy="215" r="18" fill="#37474f"/><circle cx="205" cy="215" r="6" fill="#fff"/><line x1="205" y1="197" x2="205" y2="233" stroke="#fff" stroke-width="3"/></g>
+          <g id="trolWheel2"><circle cx="275" cy="215" r="18" fill="#37474f"/><circle cx="275" cy="215" r="6" fill="#fff"/><line x1="275" y1="197" x2="275" y2="233" stroke="#fff" stroke-width="3"/></g>
+        </g>
+        <!-- F arrow --><g id="trolArrow"><line x1="105" y1="140" x2="165" y2="148" stroke="#d32f2f" stroke-width="8"/><polygon points="165,137 188,149 165,160" fill="#d32f2f"/><text x="130" y="122" font-size="20" fill="#d32f2f" font-weight="800" text-anchor="middle">F</text></g>
       </g>
-      <rect id="trolleyProgress" x="50" y="174" width="0" height="10" fill="#28a745" opacity="0.7"/>
-      <g id="trolleyMovable" transform="translate(50, 180)">
-        <!-- Trolley body group (wheels + body) -->
-        <g id="trolleyBody" transform="translate(0, -40)">
-          <rect x="0" y="0" width="50" height="30" fill="#fd7e14" rx="4" stroke="#333" stroke-width="1.5"/>
-          <circle id="wheelFront" cx="38" cy="30" r="6" fill="#333"/>
-          <circle id="wheelRear" cx="12" cy="30" r="6" fill="#333"/>
-          <text x="25" y="18" font-size="10" fill="#fff" text-anchor="middle" font-weight="bold">ট্রলি</text>
-        </g>
-        <!-- Boy behind trolley (attached to same group) -->
-        <g id="trolleyBoy" transform="translate(-30, -70)">
-          <circle id="trolleyHead" cx="20" cy="15" r="12" fill="#ffdbac"/>
-          <path id="trolleyTorso" d="M 20 27 L 30 60 L 10 60 Z" fill="#007bff" transform-origin="20 44"/>
-          <line id="trolleyLegL" x1="14" y1="60" x2="5" y2="90" stroke="#333" stroke-width="4" stroke-linecap="round"/>
-          <line id="trolleyLegR" x1="26" y1="60" x2="35" y2="90" stroke="#333" stroke-width="4" stroke-linecap="round"/>
-          <line id="trolleyArm" x1="25" y1="35" x2="35" y2="45" stroke="#ffdbac" stroke-width="4" stroke-linecap="round"/>
-        </g>
-        <g id="trolleyArrowGrp" transform="translate(15, -30)">
-          <line id="trolleyFLine" x1="0" y1="0" x2="50" y2="0" stroke="#d9534f" stroke-width="4"/>
-          <polygon id="trolleyFHead" points="50,-5 62,0 50,5" fill="#d9534f"/>
-        </g>
-      </g>
-      <!-- Dust puff group for trolley arrive -->
-      <g id="trolleyDustGrp" opacity="0"></g>
+      <g id="trolDust" opacity="0" fill="#bcaaa4"><circle cx="0" cy="225" r="10"/><circle cx="14" cy="220" r="7"/><circle cx="-10" cy="218" r="6"/></g>
+      <text x="200" y="272" font-size="17" fill="#1565c0" font-weight="800" text-anchor="middle" id="trolBottom">s = 0 m &nbsp;•&nbsp; W = 0 J</text>
     </svg>
-    <!-- Trolley Mini Controls -->
-    <div class="mini-ctrl" id="trolleyCtrl">
-      <label for="trolF">বল F:</label>
-      <input type="range" id="trolF" min="10" max="100" step="1" value="50">
-      <span id="trolFOut" class="val">50 N</span>
-      <label for="trolS" style="margin-left:8px;">লক্ষ্য s:</label>
-      <input type="range" id="trolS" min="5" max="50" step="1" value="20" style="width:80px;">
-      <span id="trolSOut" class="val">20 m</span>
-      <button id="trolPlay" class="btn-play">▶ Play</button>
-      <button id="trolPause" class="btn-pause" disabled>⏸ Pause</button>
-      <button id="trolReset" class="btn-reset">🔄 Reset</button>
-    </div>
-    <div class="mini-readout" id="trolReadout">F=50 N, s=0.0/20 m, W=0 J</div>
+    <div class="mini-readout" id="trolFormula" style="font-size:16px;background:#e8f5e9;border-color:#81c784;">সূত্র: v = F × 0.06 = <span id="trolFV">3.0</span> m/s &nbsp;•&nbsp; W = F × s = <span id="trolFF">50</span> × <span id="trolFS">0.0</span> = <span id="trolFW">0</span> J</div>
+    <div class="mini-ctrl"><label>বল F:</label><input type="range" id="trolF" min="10" max="100" step="1" value="50"><span id="trolFOut" class="val">50 N</span><label>s:</label><input type="range" id="trolS" min="5" max="50" step="1" value="20"><span id="trolSOut" class="val">20 m</span><button id="trolPlay" class="btn-play">▶ Play</button><button id="trolStop" class="btn-reset">⏹ বন্ধ করুন</button><button id="trolReset" class="btn-reset">🔄 Reset</button></div>
+    <div class="mini-readout" id="trolReadout">F = 50 N &nbsp; s = 0.0 / 20 m &nbsp; W = 0 J</div>
     <div class="cap">(খ) ট্রলি ঠেলা — সরণ হয়েছে</div>
   </div>
 </div>
@@ -135,788 +136,180 @@ p{font-size:16px;line-height:1.85;text-align:justify;margin:8px 0} p:nth-of-type
 <h3>5.1.2 শক্তি (Energy)</h3>
 <p>তুমি একটানা কিছুক্ষণ কাজ করার পর দুর্বলতা অনুভব করবে। আর কাজ করতে ইচ্ছা করবে না। কাজ করার সময় তোমার কিছু একটা ব্যয় হয়েছে বলেই এই দুর্বলতা। আবার কিছু খাদ্য গ্রহণ করার কিছুক্ষণ পর কাজ করার সামর্থ্য অর্জন করবে। কাজ করার ফলে তোমার যে জিনিশটি ব্যয় হয়েছিল, খাদ্য থেকে তুমি তা আবার পেয়ে গেলেই কাজ করার সামর্থ্য ফিরে আসে।</p>
 
+
 <script>
-(function() {
-  // ============================================================
-  // WALL SCENE — Independent state machine
-  // ============================================================
-  function makeWallScene() {
-    const svg = document.getElementById('wallSVG');
-    const boyGrp = document.getElementById('wallBoyGrp');
-    const torso = document.getElementById('wallTorso');
-    const legL = document.getElementById('wallLegL');
-    const legR = document.getElementById('wallLegR');
-    const arm = document.getElementById('wallArm');
-    const head = document.getElementById('wallHead');
-    const fLine = document.getElementById('wallFLine');
-    const fHead = document.getElementById('wallFHead');
-    const effortBar = document.getElementById('wallEffortBar');
-    const effortText = document.getElementById('wallEffortText');
-    const sweatGrp = document.getElementById('wallSweatGrp');
-    const dustGrp = document.getElementById('wallDustGrp');
+(function(){
+"use strict";
+function fmt(n){return (Math.round(n*10)/10).toFixed(1);}
 
-    const fSlider = document.getElementById('wallF');
-    const fOut = document.getElementById('wallFOut');
-    const playBtn = document.getElementById('wallPlay');
-    const pauseBtn = document.getElementById('wallPause');
-    const resetBtn = document.getElementById('wallReset');
-    const readout = document.getElementById('wallReadout');
-
-    // State
-    let F = 50;
-    let isPlaying = false;
-    let isPaused = false;
-    let animId = null;
-    let lastTime = 0;
-    let sceneTime = 0; // total time since play started
-    let phase = 'idle'; // 'idle' | 'anticipation' | 'push' | 'recover'
-    let phaseStartTime = 0;
-    let targetLean = 0;
-    let currentLean = 0;
-    let effort = 0;
-    let targetEffort = 0;
-    let currentSpeed = 0;
-    let targetSpeed = 0;
-    let recoverStartLean = 0;
-    let recoverStartEffort = 0;
-    let recoverStartTime = 0;
-
-    // Animation constants
-    const BREATH_FREQ = 2.5;
-    const ANTICIP_DUR = 0.4;
-    const PUSH_RAMP_DUR = 0.3;
-    const RECOVER_DUR = 0.4;
-    const VIBRATION_FREQ = 30;
-    const VIBRATION_AMP_BASE = 1.5;
-    const SWEAT_INTERVAL = 0.5;
-
-    // ---- Helpers ----
-    function setTransform(el, transform) {
-      el.setAttribute('transform', transform);
-    }
-    function setAttr(el, attr, val) {
-      el.setAttribute(attr, val);
-    }
-    function lerp(a, b, t) { return a + (b - a) * t; }
-    function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
-    function easeOutCubic(t) { return 1 - Math.pow(1 - t, 3); }
-    function easeInOutCubic(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
-
-    function updateArrow() {
-      const arrowLen = 20 + F * 0.8;
-      const arrowThick = 3 + F * 0.03;
-      fLine.setAttribute('x2', 37 + arrowLen);
-      fLine.setAttribute('stroke-width', arrowThick);
-      fHead.setAttribute('points', (37+arrowLen) + ',50 ' + (37+arrowLen+12) + ',55 ' + (37+arrowLen) + ',60');
-    }
-
-    function updateEffortBar() {
-      const pct = clamp(effort, 0, 100);
-      effortBar.setAttribute('width', pct);
-      effortText.textContent = Math.round(pct) + '%';
-    }
-
-    function updateReadout() {
-      readout.textContent = `F=${F} N, s=0 m, W=0 J, চেষ্টা=${Math.round(effort)}%`;
-    }
-
-    function updateBoyPose(leanDeg, breathScale, armCompress, vibX, vibY) {
-      // Torso: lean + breath scale
-      const cx = 30, cy = 55; // torso center
-      const leanRad = leanDeg * Math.PI / 180;
-      // Apply lean via transform on torso
-      torso.setAttribute('transform', `rotate(${leanDeg} ${cx} ${cy}) scale(${breathScale} 1)`);
-      // Legs follow lean
-      const legLen = 35;
-      const hipX = 30, hipY = 75;
-      const footSpread = 20;
-      legL.setAttribute('x2', hipX - footSpread + Math.sin(leanRad) * legLen * 0.5);
-      legL.setAttribute('y2', hipY + legLen + Math.cos(leanRad) * legLen * 0.1);
-      legR.setAttribute('x2', hipX + footSpread + Math.sin(leanRad) * legLen * 0.5);
-      legR.setAttribute('y2', hipY + legLen + Math.cos(leanRad) * legLen * 0.1);
-      // Arm compress
-      arm.setAttribute('x2', 170 - armCompress);
-      // Vibration on whole boy group
-      boyGrp.setAttribute('transform', `translate(${150 + vibX}, ${100 + vibY})`);
-    }
-
-    function createSweatDrop() {
-      const drop = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-      drop.setAttribute('cx', 30 + (Math.random() - 0.5) * 10);
-      drop.setAttribute('cy', 0);
-      drop.setAttribute('r', 3);
-      drop.setAttribute('fill', '#6ea8fe');
-      drop.setAttribute('opacity', '0.8');
-      sweatGrp.appendChild(drop);
-      return drop;
-    }
-
-    function animateSweat(t, dt) {
-      const drops = sweatGrp.children;
-      for (let i = drops.length - 1; i >= 0; i--) {
-        const d = drops[i];
-        const cy = parseFloat(d.getAttribute('cy')) || 0;
-        const newCy = cy + 80 * dt;
-        if (newCy > 80) {
-          d.remove();
-        } else {
-          d.setAttribute('cy', newCy);
-          d.setAttribute('opacity', Math.max(0, 0.8 - newCy / 100));
-        }
-      }
-      // Spawn new - deterministic every 0.5s during push
-      if (phase === 'push') {
-        const spawnInterval = 0.5;
-        const lastSpawn = parseFloat(sweatGrp.getAttribute('data-last-spawn')) || -spawnInterval;
-        if (t - lastSpawn >= spawnInterval) {
-          createSweatDrop();
-          sweatGrp.setAttribute('data-last-spawn', t);
-        }
-      }
-    }
-
-    function createDustPuff(x, y) {
-      for (let i = 0; i < 3; i++) {
-        const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-        c.setAttribute('cx', x + (Math.random() - 0.5) * 10);
-        c.setAttribute('cy', y + (Math.random() - 0.5) * 10);
-        c.setAttribute('r', 4 + Math.random() * 3);
-        c.setAttribute('fill', '#aaa');
-        c.setAttribute('opacity', '0.6');
-        c.setAttribute('data-life', '0');
-        c.setAttribute('data-maxlife', '0.4');
-        dustGrp.appendChild(c);
-      }
-      dustGrp.setAttribute('opacity', '1');
-    }
-
-    function animateDust(dt) {
-      const puffs = dustGrp.children;
-      let any = false;
-      for (let i = puffs.length - 1; i >= 0; i--) {
-        const p = puffs[i];
-        let life = parseFloat(p.getAttribute('data-life')) || 0;
-        const maxLife = parseFloat(p.getAttribute('data-maxlife')) || 0.4;
-        life += dt;
-        if (life >= maxLife) {
-          p.remove();
-        } else {
-          any = true;
-          p.setAttribute('data-life', life);
-          p.setAttribute('r', parseFloat(p.getAttribute('r')) + 5 * dt);
-          p.setAttribute('opacity', 0.6 * (1 - life / maxLife));
-        }
-      }
-      if (!any) dustGrp.setAttribute('opacity', '0');
-    }
-
-    // ---- Main step ----
-    function step(timestamp) {
-      if (!lastTime) lastTime = timestamp;
-      const dt = Math.min(0.05, (timestamp - lastTime) / 1000);
-      lastTime = timestamp;
-
-      if (isPlaying && !isPaused) {
-        sceneTime += dt;
-        const t = sceneTime;
-
-        // Phase state machine
-        if (phase === 'idle') {
-          // Wait for anticipation duration in idle (breathing)
-          if (t >= ANTICIP_DUR) {
-            phase = 'anticipation';
-            phaseStartTime = t;
-          }
-        } else if (phase === 'anticipation') {
-          const pt = (t - phaseStartTime) / ANTICIP_DUR;
-          const eased = easeInOutCubic(pt);
-          // Lean back -6 degrees
-          currentLean = lerp(0, -6, eased);
-          targetLean = 8 + F * 0.12; // target for push phase
-          // Arrow shrinks during anticipation
-          const arrowScale = 1 - eased * 0.3;
-          const arrowLen = (20 + F * 0.8) * arrowScale;
-          fLine.setAttribute('x2', 37 + arrowLen);
-          if (pt >= 1) {
-            phase = 'push';
-            phaseStartTime = t;
-          }
-        } else if (phase === 'push') {
-          // Lean forward to target
-          const pushElapsed = t - phaseStartTime;
-          const leanLerp = Math.min(1, pushElapsed / PUSH_RAMP_DUR);
-          currentLean = lerp(-6, targetLean, easeOutCubic(leanLerp));
-          // Arrow full size
-          updateArrow();
-          // Effort rises with time: min(100, F + elapsed*8)
-          targetEffort = Math.min(100, F + pushElapsed * 8);
-          effort = lerp(effort, targetEffort, 0.15);
-          updateEffortBar();
-          // Vibration
-          const vibAmp = (F / 100) * VIBRATION_AMP_BASE;
-          const vibX = Math.sin(t * VIBRATION_FREQ) * vibAmp;
-          const vibY = Math.sin(t * VIBRATION_FREQ * 1.3) * vibAmp * 0.5;
-          // Breathing subtle
-          const breath = 1 + 0.02 * Math.sin(t * BREATH_FREQ);
-          // Arm compress
-          const armCompress = 2 * Math.min(1, F / 80);
-          updateBoyPose(currentLean, breath, armCompress, vibX, vibY);
-          animateSweat(t, dt);
-        } else if (phase === 'recover') {
-          const rt = (timestamp - recoverStartTime) / 1000;
-          const pt = Math.min(1, rt / RECOVER_DUR);
-          const eased = easeOutCubic(pt);
-          currentLean = lerp(recoverStartLean, 0, eased);
-          effort = lerp(recoverStartEffort, F, eased); // settle to F-only
-          updateEffortBar();
-          const breath = 1 + 0.02 * Math.sin(t * BREATH_FREQ);
-          updateBoyPose(currentLean, breath, 0, 0, 0);
-          if (pt >= 1) {
-            phase = 'idle';
-            sceneTime = 0;
-            lastTime = timestamp;
-          }
-        }
-
-        if (phase === 'idle' || phase === 'anticipation') {
-          // Breathing only
-          const breath = 1 + 0.02 * Math.sin(t * BREATH_FREQ);
-          updateBoyPose(currentLean, breath, 0, 0, 0);
-          // Arrow small in anticipation
-          if (phase === 'anticipation') {
-            const pt = (t - phaseStartTime) / ANTICIP_DUR;
-            const arrowScale = 1 - pt * 0.3;
-            const arrowLen = (20 + F * 0.8) * arrowScale;
-            fLine.setAttribute('x2', 37 + arrowLen);
-          }
-        }
-
-        animateDust(dt);
-        updateReadout();
-        animId = requestAnimationFrame(step);
-      } else {
-        // Paused or stopped - maintain current pose
-        animId = null;
-      }
-    }
-
-    // ---- Controls ----
-    function refreshFromSlider() {
-      F = parseFloat(fSlider.value);
-      fOut.textContent = F + ' N';
-      updateArrow();
-      // If idle, update effort target
-      if (phase === 'idle') {
-        targetEffort = F;
-        effort = F;
-        updateEffortBar();
-      }
-      updateReadout();
-    }
-
-    fSlider.addEventListener('input', refreshFromSlider);
-
-    playBtn.addEventListener('click', () => {
-      if (isPlaying) return;
-      isPlaying = true;
-      isPaused = false;
-      playBtn.disabled = true;
-      pauseBtn.disabled = false;
-      pauseBtn.textContent = '⏸ Pause';
-      sceneTime = 0;
-      phase = 'idle';
-      phaseStartTime = 0;
-      currentLean = 0;
-      effort = F;
-      targetEffort = F;
-      lastTime = 0;
-      animId = requestAnimationFrame(step);
-    });
-
-    pauseBtn.addEventListener('click', () => {
-      if (!isPlaying) return;
-      if (!isPaused) {
-        isPaused = true;
-        pauseBtn.textContent = '▶ Resume';
-        if (animId) cancelAnimationFrame(animId);
-        animId = null;
-        // Enter recover phase
-        phase = 'recover';
-        recoverStartLean = currentLean;
-        recoverStartEffort = effort;
-        recoverStartTime = performance.now();
-        lastTime = recoverStartTime;
-        animId = requestAnimationFrame(step);
-      } else {
-        isPaused = false;
-        pauseBtn.textContent = '⏸ Pause';
-        lastTime = 0;
-        animId = requestAnimationFrame(step);
-      }
-    });
-
-    resetBtn.addEventListener('click', () => {
-      isPlaying = false;
-      isPaused = false;
-      playBtn.disabled = false;
-      pauseBtn.disabled = true;
-      pauseBtn.textContent = '⏸ Pause';
-      if (animId) cancelAnimationFrame(animId);
-      animId = null;
-      sceneTime = 0;
-      phase = 'idle';
-      currentLean = 0;
-      effort = F;
-      targetEffort = F;
-      updateEffortBar();
-      updateBoyPose(0, 1, 0, 0, 0);
-      sweatGrp.innerHTML = '';
-      dustGrp.innerHTML = '';
-      dustGrp.setAttribute('opacity', '0');
-      updateReadout();
-    });
-
-    // Init
-    refreshFromSlider();
-    updateBoyPose(0, 1, 0, 0, 0);
+/* WALL */
+(function(){
+  var F=50, playing=false, raf=null, last=0, shake=0;
+  var boy=document.getElementById('wallBoy');
+  var sweat=document.getElementById('wallSweat');
+  var bar=document.getElementById('wallEffortBar');
+  var barTxt=document.getElementById('wallEffortText');
+  var readout=document.getElementById('wallReadout');
+  var arrow=document.getElementById('wallArrow');
+  var slider=document.getElementById('wallF');
+  var out=document.getElementById('wallFOut');
+  var play=document.getElementById('wallPlay');
+  var stop=document.getElementById('wallStop');
+  var reset=document.getElementById('wallReset');
+  var ff=document.getElementById('wallFF');
+  var fs=document.getElementById('wallFS');
+  var fw=document.getElementById('wallFW');
+  function draw(){
+    bar.setAttribute('width', F*1.5);
+    barTxt.textContent=F+'%';
+    readout.textContent='F = '+F+' N   s = 0 m   W = 0 J';
+    out.textContent=F+' N';
+    ff.textContent=F;
+    fs.textContent='0';
+    fw.textContent='0';
+    var len=10+F*0.55;
+    var line=arrow.querySelector('line');
+    line.setAttribute('x2', 215+len);
+    var poly=arrow.querySelector('polygon');
+    poly.setAttribute('points', (215+len)+',141 '+(215+len+20)+',152 '+(215+len)+',163');
   }
-
-  // ============================================================
-  // TROLLEY SCENE — Independent state machine
-  // ============================================================
-  function makeTrolleyScene() {
-    const svg = document.getElementById('trolleySVG');
-    const movable = document.getElementById('trolleyMovable');
-    const body = document.getElementById('trolleyBody');
-    const wheelF = document.getElementById('wheelFront');
-    const wheelR = document.getElementById('wheelRear');
-    const boy = document.getElementById('trolleyBoy');
-    const torso = document.getElementById('trolleyTorso');
-    const legL = document.getElementById('trolleyLegL');
-    const legR = document.getElementById('trolleyLegR');
-    const arm = document.getElementById('trolleyArm');
-    const head = document.getElementById('trolleyHead');
-    const fLine = document.getElementById('trolleyFLine');
-    const fHead = document.getElementById('trolleyFHead');
-    const progress = document.getElementById('trolleyProgress');
-    const targetPath = document.getElementById('targetPath');
-    const targetFlag = document.getElementById('targetFlag');
-    const dustGrp = document.getElementById('trolleyDustGrp');
-
-    const fSlider = document.getElementById('trolF');
-    const fOut = document.getElementById('trolFOut');
-    const sSlider = document.getElementById('trolS');
-    const sOut = document.getElementById('trolSOut');
-    const playBtn = document.getElementById('trolPlay');
-    const pauseBtn = document.getElementById('trolPause');
-    const resetBtn = document.getElementById('trolReset');
-    const readout = document.getElementById('trolReadout');
-
-    // Staging constants (Manim-style computed once)
-    const trackStartX = 50;
-    const trackEndX = 350;
-    const trolleyWidth = 50; // body width
-    const boyOffset = 30; // boy behind trolley
-    const totalGroupWidth = trolleyWidth + boyOffset; // 80px
-    const usableTravel = trackEndX - totalGroupWidth - trackStartX; // 350 - 80 - 50 = 220px
-    const metersPerPx = 50 / usableTravel; // ~0.227 m/px
-    const pxPerMeter = usableTravel / 50; // ~4.4 px/m
-
-    // State
-    let F = 50;
-    let sTarget = 20;
-    let sTravelled = 0;
-    let isPlaying = false;
-    let isPaused = false;
-    let animId = null;
-    let lastTime = 0;
-    let sceneTime = 0;
-    let phase = 'idle'; // 'idle' | 'anticipation' | 'push' | 'roll' | 'arrive' | 'recover'
-    let phaseStartTime = 0;
-    let currentSpeed = 0; // m/s
-    let targetSpeed = 0;
-    let trolleyX = trackStartX;
-    let boyLean = 0;
-    let wheelAngle = 0;
-    let arriveStartX = 0;
-    let arriveStartSpeed = 0;
-    let recoverStartTime = 0;
-    let recoverStartLean = 0;
-    let recoverStartX = 0;
-
-    // Animation constants
-    const ANTICIP_DUR = 0.3;
-    const PUSH_RAMP_DUR = 0.4;
-    const ARRIVE_DUR = 0.4;
-    const RECOVER_DUR = 0.4;
-    const WHEEL_RADIUS = 6; // px
-
-    function lerp(a, b, t) { return a + (b - a) * t; }
-    function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
-    function easeOutCubic(t) { return 1 - Math.pow(1 - t, 3); }
-    function easeInOutCubic(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
-    function easeInCubic(t) { return t * t * t; }
-
-    function updateArrow() {
-      const arrowLen = 20 + F * 0.8;
-      const arrowThick = 3 + F * 0.03;
-      fLine.setAttribute('x2', arrowLen);
-      fLine.setAttribute('stroke-width', arrowThick);
-      fHead.setAttribute('points', arrowLen + ',-5 ' + (arrowLen+12) + ',0 ' + arrowLen + ',5');
-    }
-
-    function updateFlagAndPath() {
-      // Flag X = where FRONT WHEEL CENTER stops
-      // Front wheel center is at trolleyX + 38 (wheelFront cx within group)
-      // trolleyX at target = trackStartX + (sTarget/50)*usableTravel
-      const flagX = trackStartX + (sTarget / 50) * usableTravel + 38;
-      targetFlag.setAttribute('transform', `translate(${flagX}, 180)`);
-      targetPath.setAttribute('x2', flagX);
-    }
-
-    function updateProgressAndPos() {
-      // trolleyX is position of group origin (rear of trolley body at x=0)
-      // Front wheel center = trolleyX + 38
-      // Progress bar width = (front wheel center) - trackStartX
-      const frontWheelX = trolleyX + 38;
-      progress.setAttribute('width', Math.max(0, frontWheelX - trackStartX));
-      movable.setAttribute('transform', `translate(${trolleyX}, 180)`);
-    }
-
-    function createDustPuff(x, y) {
-      for (let i = 0; i < 3; i++) {
-        const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-        c.setAttribute('cx', x + (Math.random() - 0.5) * 10);
-        c.setAttribute('cy', y + (Math.random() - 0.5) * 10);
-        c.setAttribute('r', 4 + Math.random() * 3);
-        c.setAttribute('fill', '#aaa');
-        c.setAttribute('opacity', '0.6');
-        c.setAttribute('data-life', '0');
-        c.setAttribute('data-maxlife', '0.4');
-        dustGrp.appendChild(c);
-      }
-      dustGrp.setAttribute('opacity', '1');
-    }
-
-    function animateDust(dt) {
-      const puffs = dustGrp.children;
-      let any = false;
-      for (let i = puffs.length - 1; i >= 0; i--) {
-        const p = puffs[i];
-        let life = parseFloat(p.getAttribute('data-life')) || 0;
-        const maxLife = parseFloat(p.getAttribute('data-maxlife')) || 0.4;
-        life += dt;
-        if (life >= maxLife) {
-          p.remove();
-        } else {
-          any = true;
-          p.setAttribute('data-life', life);
-          p.setAttribute('r', parseFloat(p.getAttribute('r')) + 5 * dt);
-          p.setAttribute('opacity', 0.6 * (1 - life / maxLife));
-        }
-      }
-      if (!any) dustGrp.setAttribute('opacity', '0');
-    }
-
-    function updateBoyPose(leanDeg, legPhase, bobY) {
-      // Torso lean (transform-origin at hip ~ 20,44)
-      torso.setAttribute('transform', `rotate(${leanDeg} 20 44) translate(0, ${bobY})`);
-      // Legs walk cycle
-      const legLen = 30;
-      const hipX = 20, hipY = 60;
-      const legSwing = Math.sin(legPhase) * 15; // degrees
-      const legSwingRad = legSwing * Math.PI / 180;
-      legL.setAttribute('x2', hipX - 9 + Math.sin(legSwingRad) * legLen * 0.5);
-      legL.setAttribute('y2', hipY + legLen + Math.cos(legSwingRad) * legLen * 0.1 + bobY);
-      legR.setAttribute('x2', hipX + 9 - Math.sin(legSwingRad) * legLen * 0.5);
-      legR.setAttribute('y2', hipY + legLen + Math.cos(legSwingRad) * legLen * 0.1 + bobY);
-      // Arm
-      arm.setAttribute('x2', 35 + Math.sin(legPhase) * 5);
-      arm.setAttribute('y2', 45 + Math.cos(legPhase) * 3 + bobY);
-    }
-
-    function updateWheelRotation(distanceMoved) {
-      // distanceMoved in meters
-      const rotRad = distanceMoved / (WHEEL_RADIUS * metersPerPx); // wheel rotates based on actual distance
-      wheelAngle += rotRad;
-      wheelF.setAttribute('transform', `rotate(${wheelAngle * 180 / Math.PI} 38 30)`);
-      wheelR.setAttribute('transform', `rotate(${wheelAngle * 180 / Math.PI} 12 30)`);
-    }
-
-    function updateReadout() {
-      readout.textContent = `F=${F} N, s=${sTravelled.toFixed(1)}/${sTarget} m, W=${Math.round(F * sTravelled)} J`;
-    }
-
-    function step(timestamp) {
-      if (!lastTime) lastTime = timestamp;
-      const dt = Math.min(0.05, (timestamp - lastTime) / 1000);
-      lastTime = timestamp;
-
-      if (isPlaying && !isPaused) {
-        sceneTime += dt;
-        const t = sceneTime;
-
-        if (phase === 'idle') {
-          if (sTravelled >= sTarget) {
-            // Already at target
-            phase = 'idle';
-            isPlaying = false;
-            playBtn.disabled = false;
-            pauseBtn.disabled = true;
-            pauseBtn.textContent = '⏸ Pause';
-            updateReadout();
-            animId = null;
-            return;
-          }
-          phase = 'anticipation';
-          phaseStartTime = t;
-          currentSpeed = 0;
-        } else if (phase === 'anticipation') {
-          const pt = (t - phaseStartTime) / ANTICIP_DUR;
-          if (pt >= 1) {
-            phase = 'push';
-            phaseStartTime = t;
-            targetSpeed = F * 0.2; // m/s
-            currentSpeed = 0;
-          } else {
-            // Lean back, wheels squash
-            const eased = easeInOutCubic(pt);
-            boyLean = lerp(0, -6, eased);
-            // Visual squash via body scaleY
-            body.setAttribute('transform', `translate(0, -40) scale(1, ${1 - eased * 0.05})`);
-            updateBoyPose(boyLean, 0, 0);
-          }
-        } else if (phase === 'push') {
-          const pushElapsed = t - phaseStartTime;
-          const pt = Math.min(1, pushElapsed / PUSH_RAMP_DUR);
-          const eased = easeOutCubic(pt);
-          // Handle F changes mid-push: lerp targetSpeed
-          const newTargetSpeed = F * 0.2;
-          targetSpeed = lerp(targetSpeed, newTargetSpeed, 0.15);
-          currentSpeed = lerp(0, targetSpeed, eased);
-          boyLean = lerp(-6, 8 + F * 0.12, eased); // lean forward
-          // Body squash recovers
-          body.setAttribute('transform', `translate(0, -40) scale(1, ${1 - (1-eased) * 0.05})`);
-
-          // Move trolley
-          const distM = currentSpeed * dt;
-          sTravelled += distM;
-          if (sTravelled >= sTarget) {
-            sTravelled = sTarget;
-            phase = 'arrive';
-            arriveStartX = trolleyX;
-            arriveStartSpeed = currentSpeed;
-            phaseStartTime = t;
-          } else if (pt >= 1) {
-            // Push ramp complete, enter roll phase
-            phase = 'roll';
-          } else {
-            trolleyX = trackStartX + (sTravelled / 50) * usableTravel;
-          }
-          // Wheel rotation
-          updateWheelRotation(distM);
-          // Bob
-          const bobY = Math.sin(t * 15) * 1;
-          // Leg walk cycle
-          const legPhase = t * currentSpeed * 2;
-          updateBoyPose(boyLean, legPhase, bobY);
-
-          updateProgressAndPos();
-          updateReadout();
-        } else if (phase === 'roll') {
-          // Steady roll
-          // Speed lerp if F changed
-          const newTargetSpeed = F * 0.2;
-          if (Math.abs(targetSpeed - newTargetSpeed) > 0.01) {
-            targetSpeed = newTargetSpeed;
-          }
-          currentSpeed = lerp(currentSpeed, targetSpeed, 0.15);
-
-          const distM = currentSpeed * dt;
-          sTravelled += distM;
-          if (sTravelled >= sTarget) {
-            sTravelled = sTarget;
-            phase = 'arrive';
-            arriveStartX = trolleyX;
-            arriveStartSpeed = currentSpeed;
-            phaseStartTime = t;
-          } else {
-            trolleyX = trackStartX + (sTravelled / 50) * usableTravel;
-          }
-          updateWheelRotation(distM);
-          const bobY = Math.sin(t * 15) * 1;
-          const legPhase = t * currentSpeed * 2;
-          updateBoyPose(boyLean, legPhase, bobY);
-
-          updateProgressAndPos();
-          updateReadout();
-        } else if (phase === 'arrive') {
-          const arriveElapsed = t - phaseStartTime;
-          const pt = Math.min(1, arriveElapsed / ARRIVE_DUR);
-          const eased = easeOutCubic(pt);
-          // Decelerate
-          currentSpeed = lerp(arriveStartSpeed, 0, eased);
-          const distM = currentSpeed * dt;
-          sTravelled = Math.min(sTarget, sTravelled + distM);
-          trolleyX = trackStartX + (sTravelled / 50) * usableTravel;
-          // Squash trolley
-          body.setAttribute('transform', `translate(0, -40) scale(1, ${1 - (1-eased) * 0.03})`);
-          // Boy lean back slightly
-          boyLean = lerp(8 + F * 0.12, 0, eased);
-          updateWheelRotation(distM);
-          const bobY = Math.sin(t * 15) * 1 * (1 - eased);
-          const legPhase = t * currentSpeed * 2;
-          updateBoyPose(boyLean, legPhase, bobY);
-
-          updateProgressAndPos();
-          updateReadout();
-
-          if (pt >= 1) {
-            // Arrived - dust puff at flag (front wheel center)
-            const flagX = trackStartX + (sTarget / 50) * usableTravel + 38;
-            createDustPuff(flagX, 140);
-            phase = 'idle';
-            isPlaying = false;
-            playBtn.disabled = false;
-            pauseBtn.disabled = true;
-            pauseBtn.textContent = '⏸ Pause';
-            currentSpeed = 0;
-            body.setAttribute('transform', 'translate(0, -40) scale(1, 1)');
-            boyLean = 0;
-            updateBoyPose(0, 0, 0);
-            updateReadout();
-          }
-        }
-
-        animId = requestAnimationFrame(step);
-      } else if (phase === 'recover') {
-        // Not used for trolley - goes straight to idle
-        animId = null;
-      } else {
-        animId = null;
-      }
-    }
-
-    // ---- Controls ----
-    function refreshFromSliders() {
-      F = parseFloat(fSlider.value);
-      sTarget = parseFloat(sSlider.value);
-      fOut.textContent = F + ' N';
-      sOut.textContent = sTarget + ' m';
-      updateArrow();
-      updateFlagAndPath();
-
-      // If not playing, update position immediately
-      if (!isPlaying) {
-        sTravelled = 0;
-        trolleyX = trackStartX;
-        wheelAngle = 0;
-        wheelF.setAttribute('transform', 'rotate(0 38 30)');
-        wheelR.setAttribute('transform', 'rotate(0 12 30)');
-        body.setAttribute('transform', 'translate(0, -40) scale(1, 1)');
-        boyLean = 0;
-        updateBoyPose(0, 0, 0);
-        updateProgressAndPos();
-      }
-      updateReadout();
-    }
-
-    fSlider.addEventListener('input', () => {
-      if (!isPlaying) refreshFromSliders();
-      else {
-        F = parseFloat(fSlider.value);
-        fOut.textContent = F + ' N';
-        updateArrow();
-        updateReadout();
-      }
-    });
-
-    sSlider.addEventListener('input', () => {
-      if (!isPlaying) refreshFromSliders();
-      else {
-        sTarget = parseFloat(sSlider.value);
-        sOut.textContent = sTarget + ' m';
-        updateFlagAndPath();
-        updateReadout();
-      }
-    });
-
-    playBtn.addEventListener('click', () => {
-      if (isPlaying) return;
-      if (sTravelled >= sTarget) {
-        // Full reset
-        sTravelled = 0;
-        trolleyX = trackStartX;
-        wheelAngle = 0;
-        wheelF.setAttribute('transform', 'rotate(0 38 30)');
-        wheelR.setAttribute('transform', 'rotate(0 12 30)');
-        body.setAttribute('transform', 'translate(0, -40) scale(1, 1)');
-        boyLean = 0;
-        updateBoyPose(0, 0, 0);
-        updateProgressAndPos();
-      }
-      isPlaying = true;
-      isPaused = false;
-      playBtn.disabled = true;
-      pauseBtn.disabled = false;
-      pauseBtn.textContent = '⏸ Pause';
-      sceneTime = 0;
-      phase = 'idle';
-      currentSpeed = 0;
-      targetSpeed = F * 0.2;
-      lastTime = 0;
-      dustGrp.innerHTML = '';
-      dustGrp.setAttribute('opacity', '0');
-      animId = requestAnimationFrame(step);
-    });
-
-    pauseBtn.addEventListener('click', () => {
-      if (!isPlaying) return;
-      if (!isPaused) {
-        isPaused = true;
-        pauseBtn.textContent = '▶ Resume';
-        if (animId) cancelAnimationFrame(animId);
-        animId = null;
-      } else {
-        isPaused = false;
-        pauseBtn.textContent = '⏸ Pause';
-        lastTime = 0;
-        animId = requestAnimationFrame(step);
-      }
-    });
-
-    resetBtn.addEventListener('click', () => {
-      isPlaying = false;
-      isPaused = false;
-      playBtn.disabled = false;
-      pauseBtn.disabled = true;
-      pauseBtn.textContent = '⏸ Pause';
-      if (animId) cancelAnimationFrame(animId);
-      animId = null;
-      sTravelled = 0;
-      trolleyX = trackStartX;
-      wheelAngle = 0;
-      wheelF.setAttribute('transform', 'rotate(0 38 30)');
-      wheelR.setAttribute('transform', 'rotate(0 12 30)');
-      body.setAttribute('transform', 'translate(0, -40) scale(1, 1)');
-      boyLean = 0;
-      currentSpeed = 0;
-      targetSpeed = 0;
-      phase = 'idle';
-      updateBoyPose(0, 0, 0);
-      updateProgressAndPos();
-      dustGrp.innerHTML = '';
-      dustGrp.setAttribute('opacity', '0');
-      updateReadout();
-    });
-
-    // Init
-    refreshFromSliders();
-    updateBoyPose(0, 0, 0);
+  function step(ts){
+    if(!playing){ raf=null; return; }
+    var dt=Math.min(0.05,(ts-last)/1000||0);
+    last=ts;
+    shake+=dt;
+    var dx=Math.sin(shake*28)*(F/100)*2.2;
+    boy.setAttribute('transform','translate('+dx+',0)');
+    sweat.setAttribute('opacity', F>30?'1':'0.4');
+    raf=requestAnimationFrame(step);
   }
-
-  // Initialize both scenes
-  makeWallScene();
-  makeTrolleyScene();
+  slider.addEventListener('input',function(){ F=+slider.value; draw(); });
+  play.addEventListener('click',function(){
+    if(playing) return;
+    playing=true;
+    play.disabled=true;
+    last=0;
+    raf=requestAnimationFrame(function(ts){ last=ts; raf=requestAnimationFrame(step); });
+  });
+  stop.addEventListener('click',function(){
+    if(!playing) return;
+    playing=false;
+    if(raf) cancelAnimationFrame(raf);
+    play.disabled=false;
+    boy.setAttribute('transform','');
+  });
+  reset.addEventListener('click',function(){
+    playing=false;
+    if(raf) cancelAnimationFrame(raf);
+    play.disabled=false;
+    boy.setAttribute('transform','');
+    sweat.setAttribute('opacity','0');
+    draw();
+  });
+  draw();
 })();
-</script></div></body></html>
+
+/* TROLLEY - FORMULA DRIVES EVERYTHING */
+(function(){
+  var F=50, s=0, v=0, playing=false, raf=null, last=0, angle=0, walk=0;
+  var readout=document.getElementById('trolReadout');
+  var bottom=document.getElementById('trolBottom');
+  var fS=document.getElementById('trolF');
+  var fO=document.getElementById('trolFOut');
+  var sS=document.getElementById('trolS');
+  var sO=document.getElementById('trolSOut');
+  var play=document.getElementById('trolPlay');
+  var stop=document.getElementById('trolStop');
+  var reset=document.getElementById('trolReset');
+  var clouds=document.getElementById('trolClouds');
+  var w1=document.getElementById('trolWheel1');
+  var w2=document.getElementById('trolWheel2');
+  var fv=document.getElementById('trolFV');
+  var ff=document.getElementById('trolFF');
+  var fs=document.getElementById('trolFS');
+  var fw=document.getElementById('trolFW');
+
+  function draw(){
+    fO.textContent=F+' N';
+    sO.textContent='20 m';
+    var W=F*s;
+    readout.textContent='F = '+F+' N   v = '+fmt(v)+' m/s   s = '+fmt(s)+' m   W = '+Math.round(W)+' J';
+    bottom.textContent='v = '+fmt(v)+' m/s  |  s = '+fmt(s)+' m  |  W = '+Math.round(W)+' J';
+    fv.textContent=fmt(v);
+    ff.textContent=F;
+    fs.textContent=fmt(s);
+    fw.textContent=Math.round(W);
+    var cOff=-((s*30)%240);
+    if(clouds) clouds.setAttribute('transform','translate('+cOff+',0)');
+    if(w1) w1.setAttribute('transform','rotate('+angle+' 205 215)');
+    if(w2) w2.setAttribute('transform','rotate('+angle+' 275 215)');
+    var gF=gait(walk,82);
+    var gB=gait(walk+Math.PI,68);
+    setLeg('F',gF);
+    setLeg('B',gB);
+  }
+  function gait(phase,hipX){
+    var fx=hipX+Math.sin(phase)*14;
+    var swing=Math.max(0,Math.sin(phase));
+    var fy=230-swing*10;
+    var kx=hipX+Math.sin(phase)*7+4;
+    var ky=212-swing*6;
+    return {fx:fx,fy:fy,kx:kx,ky:ky};
+  }
+  function setLeg(side,g){
+    document.getElementById('trolThigh'+side).setAttribute('x2',g.kx);
+    document.getElementById('trolThigh'+side).setAttribute('y2',g.ky);
+    document.getElementById('trolShin'+side).setAttribute('x1',g.kx);
+    document.getElementById('trolShin'+side).setAttribute('y1',g.ky);
+    document.getElementById('trolShin'+side).setAttribute('x2',g.fx);
+    document.getElementById('trolShin'+side).setAttribute('y2',g.fy);
+    document.getElementById('trolFoot'+side).setAttribute('cx',g.fx+2);
+    document.getElementById('trolFoot'+side).setAttribute('cy',g.fy+1);
+  }
+  function step(ts){
+    if(!playing){ raf=null; return; }
+    var dt=Math.min(0.05,(ts-last)/1000||0);
+    last=ts;
+    v=F*0.06;
+    var ds=v*dt;
+    s+=ds;
+    angle+=ds*90;
+    walk+=dt*(1.0+v*0.55);
+    draw();
+    if(playing) raf=requestAnimationFrame(step);
+  }
+  fS.addEventListener('input',function(){
+    F=+fS.value;
+    if(playing) v=F*0.06; else v=0;
+    draw();
+  });
+  sS.addEventListener('input',function(){ draw(); });
+  play.addEventListener('click',function(){
+    if(playing) return;
+    playing=true;
+    play.disabled=true;
+    last=0;
+    raf=requestAnimationFrame(function(ts){ last=ts; raf=requestAnimationFrame(step); });
+  });
+  stop.addEventListener('click',function(){
+    if(!playing) return;
+    playing=false;
+    if(raf) cancelAnimationFrame(raf);
+    v=0;
+    play.disabled=false;
+    draw();
+  });
+  reset.addEventListener('click',function(){
+    playing=false;
+    if(raf) cancelAnimationFrame(raf);
+    s=0; v=0; angle=0; walk=0;
+    play.disabled=false;
+    draw();
+  });
+  draw();
+})();
+})();
+</script>
+</div>
+<div class="nav-btn" style="display:flex;gap:12px;justify-content:center;margin-top:20px"><a href="Page1-Work-Energy-Power.html" style="display:inline-block;background:#f9c98f;color:#7a2e0e;font-weight:700;padding:10px 24px;border-radius:8px;text-decoration:none;font-family:'Baloo Da 2',sans-serif;font-size:16px;border:2px solid #e8873a;">← পূর্ব পৃষ্ঠা</a><a href="Page3-Force-Displacement-Work.html" style="display:inline-block;background:#f9c98f;color:#7a2e0e;font-weight:700;padding:10px 24px;border-radius:8px;text-decoration:none;font-family:'Baloo Da 2',sans-serif;font-size:16px;border:2px solid #e8873a;">পরবর্তী পৃষ্ঠা →</a></div>
+</div></div></body></html>

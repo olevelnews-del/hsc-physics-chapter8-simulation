@@ -30,7 +30,7 @@ canvas{width:100%;display:block;border-radius:8px}
 <div class="fig-ctrl-row"><label for="figF">বল F</label><input type="range" id="figF" min="5" max="25" step="1" value="10"><output id="figFOut">F = 10 N</output></div>
 <div class="fig-ctrl-row"><label for="figTh">কোণ θ</label><input type="range" id="figTh" min="0" max="90" step="1" value="30"><output id="figThOut">θ = 30°</output></div>
 <div class="fig-ctrl-row"><label for="figS">সরণ s</label><input type="range" id="figS" min="1" max="6" step="0.5" value="4"><output id="figSOut">s = 4 m</output></div>
-<div class="fig-btn-row"><button id="figPlay" class="play">▶ চালাও</button><button id="figReset" class="reset">↺ Reset</button></div>
+<div class="fig-btn-row"><button id="figPlay" class="play">▶ চালাও</button><button id="figStop" class="reset">⏹ বন্ধ করুন</button><button id="figReset" class="reset">↺ Reset</button></div>
 </div>
 <div id="figLive">F = 10 N | θ = 30° | s = 0.0 / 4.0 m<br>Fcosθ = 8.66 N | W = 0.0 J</div>
 <div class="formula">W = F s cos θ = <span class="vec"><i>→</i>F</span> · <span class="vec"><i>→</i>s</span></div>
@@ -41,14 +41,14 @@ canvas{width:100%;display:block;border-radius:8px}
 <p>এই অধ্যায়ে আমরা কাজ, শক্তি আর ক্ষমতা নিয়ে আলোচনা করব। আরও দেখব, শক্তির বিনিময়ে কীভাবে কাজ পাওয়া যায়। শক্তির বিভিন্ন রূপ, শক্তি এক রূপ থেকে অন্য রূপে কীভাবে বদলায়, আর এই বদলের সময় শক্তির সংরক্ষণশীলতা নিয়েও আলোচনা করব।</p></div></div>
 <div class="bottom"><div class="learn"><h2>✓ এ অধ্যায়ের পাঠগুলো পড়ে যা যা শিখবে</h2><ul><li>কাজ ও শক্তির সাধারণ ধারণা ও ব্যাখ্যা</li><li>বল ও সরণের সাথে কাজের ভেক্টর সম্পর্ক বিশ্লেষণ</li><li>স্থির বল এবং পরিবর্তনশীল বল দ্বারা সম্পাদিত কাজ</li><li>স্থিতিস্থাপক বল ও অভিকর্ষ বলের বিপরীতে সম্পাদিত কাজের তুলনা</li><li>গতিশক্তির গাণিতিক রাশিমালা প্রতিপাদন ও সমস্যা সমাধানে এর ব্যবহার</li><li>স্থিতি শক্তির গাণিতিক রাশিমালা প্রতিপাদন ও সমস্যা সমাধানে এর ব্যবহার</li><li>ব্যবহারিক: একটি স্প্রিং এর বিভব শক্তি পরিমাপ</li><li>শক্তির নিত্যতার নীতি ব্যবহার করে berbagai সমস্যার সমাধান</li><li>ক্ষমতা, বল ও বেগের মধ্যে সম্পর্ক বিশ্লেষণ</li><li>সংরক্ষণশীল ও অসংরক্ষণশীল বল ব্যাখ্যা</li><li>কোনো সিস্টেমের ক্ষেত্রে কর্মদক্ষতা হিসাব</li></ul></div>
 <div class="plan"><h2>পাঠ পরিকল্পনা</h2><table><tr><td>পাঠ 1 ও 2</td><td>কাজ ও শক্তির সার্বজনীন ধারণা; বল, সরণ এবং কাজ</td></tr><tr><td>পাঠ 3</td><td>স্থির বল এবং পরিবর্তনশীল বল</td></tr><tr><td>পাঠ 4</td><td>স্থিতিস্থাপক বল ও অভিকর্ষ বল এবং সম্পাদিত কাজ</td></tr><tr><td>পাঠ 5 ও 6</td><td>শক্তি ও গতিশক্তি এবং কাজ-শক্তি উপপাদ্য</td></tr><tr><td>পাঠ 7</td><td>স্থিতি শক্তি</td></tr><tr><td>পাঠ 8</td><td>ব্যবহারিক: স্প্রিংয়ের বিভব শক্তি নির্ণয়</td></tr><tr><td>পাঠ 9 ও 10</td><td>শক্তির নিত্যতার নীতির ব্যবহার</td></tr><tr><td>পাঠ 11</td><td>ক্ষমতা, বল ও বেগ; কর্মদক্ষতা</td></tr><tr><td>পাঠ 12</td><td>সংরক্ষণশীল বল ও অসংরক্ষণশীল বল</td></tr></table></div></div></div>
-<div class="nav-btn"><a href="Page2-Work.html">পরবর্তী পৃষ্ঠা →</a></div>
+<div class="nav-btn" style="display:flex;gap:12px;justify-content:center;margin-top:16px"><a href="Page2-Work.html" style="display:inline-block;background:#f9c98f;color:#7a2e0e;font-weight:700;padding:10px 24px;border-radius:8px;text-decoration:none;font-family:'Baloo Da 2',sans-serif;font-size:16px;border:2px solid #e8873a;transition:transform .1s,background .2s">পরবর্তী পৃষ্ঠা →</a></div>
 <script>(function(){"use strict";
 var cv=document.getElementById("figCv");if(!cv||!cv.getContext)return;
 var ctx=cv.getContext("2d");
 var live=document.getElementById("figLive");
 var fS=document.getElementById("figF"),thS=document.getElementById("figTh"),sS=document.getElementById("figS");
 var fOut=document.getElementById("figFOut"),thOut=document.getElementById("figThOut"),sOut=document.getElementById("figSOut");
-var playBtn=document.getElementById("figPlay"),resetBtn=document.getElementById("figReset");
+var playBtn=document.getElementById("figPlay"),stopBtn=document.getElementById("figStop"),resetBtn=document.getElementById("figReset");
 var F=10,DEG=30,STGT=4;
 var sNow=0,playing=false,lastL="",lw=0,lastT=null;
 function fit(){var d=Math.min(2,window.devicePixelRatio||1);cv.width=Math.max(1,cv.clientWidth)*d;cv.height=Math.round(260*d);ctx.setTransform(d,0,0,d,0,0);}
@@ -71,6 +71,7 @@ playBtn.addEventListener("click",function(){
  syncBtn();
 });
 resetBtn.addEventListener("click",function(){sNow=0;playing=false;syncBtn();});
+stopBtn.addEventListener("click",function(){playing=false;syncBtn();});
 function arrow(x1,y1,x2,y2,col,w,dash){
  if(Math.abs(x2-x1)+Math.abs(y2-y1)<2)return;
  ctx.save();ctx.strokeStyle=col;ctx.fillStyle=col;ctx.lineWidth=w;

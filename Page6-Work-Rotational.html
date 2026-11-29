@@ -90,6 +90,7 @@ svg{width:100%;height:auto;display:block;border-radius:6px;background:#ffffff}
     </div>
     <div class="sim-btns">
       <button class="s-btn" id="sim1-play">▶ চালান</button>
+      <button class="s-btn sec" id="sim1-stop">⏹ বন্ধ করুন</button>
       <button class="s-btn sec" id="sim1-reset">↺ রিসেট</button>
     </div>
     <div class="sim-readout" id="sim1-out">
@@ -156,6 +157,7 @@ svg{width:100%;height:auto;display:block;border-radius:6px;background:#ffffff}
     </svg>
     <div class="sim-btns">
       <button class="s-btn" id="sim2-play">▶ ঘোরান</button>
+      <button class="s-btn sec" id="sim2-stop">⏹ বন্ধ করুন</button>
       <button class="s-btn sec" id="sim2-reset">↺ রিসেট</button>
     </div>
     <div class="sim-readout" id="sim2-out">কোণ: 0.00π rad | কৃতকাজ: 0.0 / 50.0 J</div>
@@ -207,6 +209,7 @@ svg{width:100%;height:auto;display:block;border-radius:6px;background:#ffffff}
     </svg>
     <div class="sim-btns">
       <button class="s-btn" id="sim3-play">▶ চালান</button>
+      <button class="s-btn sec" id="sim3-stop">⏹ বন্ধ করুন</button>
       <button class="s-btn sec" id="sim3-speed">গতি: স্বাভাবিক (1×)</button>
       <button class="s-btn sec" id="sim3-reset">↺ রিসেট</button>
     </div>
@@ -234,6 +237,7 @@ svg{width:100%;height:auto;display:block;border-radius:6px;background:#ffffff}
   const out = document.getElementById('sim1-out');
   const playBtn = document.getElementById('sim1-play');
   const resetBtn = document.getElementById('sim1-reset');
+  const stopBtn = document.getElementById('sim1-stop');
 
   const disc = document.getElementById('sim1-disc');
   const spokes = document.getElementById('sim1-spokes');
@@ -365,6 +369,13 @@ svg{width:100%;height:auto;display:block;border-radius:6px;background:#ffffff}
     }
   });
 
+  stopBtn.addEventListener('click', () => {
+    state.playing = false;
+    cancelAnimationFrame(rafId);
+    playBtn.textContent = '▶ চালান';
+    render();
+  });
+
   resetBtn.addEventListener('click', () => {
     state.playing = false;
     cancelAnimationFrame(rafId);
@@ -415,6 +426,7 @@ svg{width:100%;height:auto;display:block;border-radius:6px;background:#ffffff}
   const out = document.getElementById('sim2-out');
   const playBtn = document.getElementById('sim2-play');
   const resetBtn = document.getElementById('sim2-reset');
+  const stopBtn = document.getElementById('sim2-stop');
 
   function updateMathDOM() {
     solW.textContent = state.W;
@@ -512,6 +524,13 @@ svg{width:100%;height:auto;display:block;border-radius:6px;background:#ffffff}
     }
   });
 
+  stopBtn.addEventListener('click', () => {
+    state.playing = false;
+    cancelAnimationFrame(rafId);
+    playBtn.textContent = '▶ ঘোরান';
+    render();
+  });
+
   resetBtn.addEventListener('click', () => {
     state.playing = false;
     cancelAnimationFrame(rafId);
@@ -564,6 +583,7 @@ svg{width:100%;height:auto;display:block;border-radius:6px;background:#ffffff}
   const playBtn = document.getElementById('sim3-play');
   const speedBtn = document.getElementById('sim3-speed');
   const resetBtn = document.getElementById('sim3-reset');
+  const stopBtn = document.getElementById('sim3-stop');
 
   const startX = 45, endX = 335, trackPx = endX - startX;
 
@@ -714,6 +734,13 @@ svg{width:100%;height:auto;display:block;border-radius:6px;background:#ffffff}
     }
   });
 
+  stopBtn.addEventListener('click', () => {
+    state.playing = false;
+    cancelAnimationFrame(rafId);
+    playBtn.textContent = '▶ চালান';
+    render();
+  });
+
   speedBtn.addEventListener('click', () => {
     state.slowMo = !state.slowMo;
     speedBtn.textContent = state.slowMo ? 'গতি: ধীর (0.35×)' : 'গতি: স্বাভাবিক (1×)';
@@ -737,4 +764,5 @@ svg{width:100%;height:auto;display:block;border-radius:6px;background:#ffffff}
   render();
 })();
 </script>
+<div style="display:flex;gap:12px;justify-content:center;margin-top:20px"><a href="Page5-Positive-Negative-Zero.html" style="display:inline-block;background:#f9c98f;color:#7a2e0e;font-weight:700;padding:10px 24px;border-radius:8px;text-decoration:none;font-family:'Baloo Da 2',sans-serif;font-size:16px;border:2px solid #e8873a;">← পূর্ব পৃষ্ঠা</a></div>
 </body></html>
