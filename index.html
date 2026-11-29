@@ -47,10 +47,101 @@ var live=document.getElementById("figLive");
 var fS=document.getElementById("figF"),thS=document.getElementById("figTh"),sS=document.getElementById("figS");
 var fOut=document.getElementById("figFOut"),thOut=document.getElementById("figThOut"),sOut=document.getElementById("figSOut");
 var playBtn=document.getElementById("figPlay"),resetBtn=document.getElementById("figReset");
-var F=10,THETA=30,SMAX=4;
-var playing=false,sNow=0,t0=null,lw=0,animId=null;
-function fit(){var d=Math.min(2,window.devicePixelRatio||1);var w=Math.max(1,cv.clientWidth);cv.width=Math.round(w*d);cv.height=Math.round(260*d);ctx.setTransform(d,0,0,d,0,0);}
-window.addEventListener("resize",function(){lw=cv.clientWidth;fit();});
-function arrow(x1,y1,x2,y2,col,w,dash){if(Math.abs(x2-x1)+Math.abs(y2-y1)<2)return;ctx.save();ctx.strokeStyle=col;ctx.fillStyle=col;ctx.lineWidth=w;if(dash)ctx.setLineDash([5,4]);ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();ctx.setLineDash([]);var a=Math.atan2(y2-y1,x2-x1),hs=6+w;ctx.beginPath();ctx.moveTo(x2,y2);ctx.lineTo(x2-hs*Math.cos(a-0.4),y2-hs*Math.sin(a-0.4));ctx.lineTo(x2-hs*Math.cos(a+0.4),y2-hs*Math.sin(a+0.4));ctx.closePath();ctx.fill();ctx.restore();}
-function updateLive(){var rad=THETA*Math.PI/180;var Feff=F*Math.cos(rad);var W=F*sNow*Math.cos(rad);live.innerHTML="F = "+F+" N | θ = "+THETA+"° | s = "+sNow.toFixed(1)+" / "+SMAX+" m<br>Fcosθ = "+Feff.toFixed(2)+" N | W = "+W.toFixed(1)+" J";}
-function draw(now){if(t0===null)t0=now;if(cv.clientWidth!==lw){lw=cv.clientWidth;fit();}var Ww=cv.clientWidth,H=260;var groundY=220,bw=46,bh=40,startX=30;var rad=THETA*Math.PI/180;var Feff=F*Math.cos(rad);var speed=Feff*0.2;var targetS=SMAX;var pxPerM=(Ww-80)/6;var maxDist=targetS*pxPerM;var endX=startX+maxDist;if(playing){var dt=(now-t0)/1000;var dist=speed*dt*pxPerM;sNow=Math.min(sNow+dist,targetS);if(sNow>=targetS){sNow=targetS;playing=false;playBtn.textContent="▶ আবার চালাও";}}ctx.clearRect(0,0,Ww,H);ctx.strokeStyle="#1a1a2e";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(10,groundY);ctx.lineTo(Ww-10,groundY);ctx.stroke();for(var hx=10;hx<=Ww-10;hx+=20){ctx.beginPath();ctx.moveTo(hx,groundY);ctx.lineTo(hx,groundY+5);ctx.stroke();}for(var m=0;m<=6;m++){var mx=startX+m*pxPerM;ctx.beginPath();ctx.moveTo(mx,groundY);ctx.lineTo(mx,groundY+8);ctx.stroke();ctx.fillStyle="#1a1a2e";ctx.font="11px 'Baloo Da 2','Noto Sans Bengali',sans-serif";ctx.textAlign="center";ctx.fillText(m+"m",mx,groundY+20);}var pathEndX=startX+SMAX*pxPerM;ctx.setLineDash([8,6]);ctx.strokeStyle="rgba(26,26,46,.25)";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(startX,groundY-2);ctx.lineTo(pathEndX,groundY-2);ctx.stroke();ctx.setLineDash([]);if(sNow>0){ctx.strokeStyle="#1a9a5a";ctx.lineWidth=3;ctx.lineCap="round";ctx.beginPath();ctx.moveTo(startX,groundY-2);ctx.lineTo(startX+sNow*pxPerM,groundY-2);ctx.stroke();ctx.lineCap="butt";}ctx.fillStyle="#ffeb3b";ctx.strokeStyle="#f57f17";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(pathEndX-6,groundY-2);ctx.lineTo(pathEndX+6,groundY-2);ctx.moveTo(pathEndX,groundY-8);ctx.lineTo(pathEndX,groundY+4);ctx.stroke();ctx.fillStyle="#d32f2f";ctx.font="14px Arial";ctx.textAlign="center";ctx.fillText("🚩",pathEndX,groundY-16);var bx=startX+sNow*pxPerM;var topY=groundY-bh;var ox=bx+bw/2,oy=topY+bh/2;ctx.fillStyle="#ffe9c8";ctx.strokeStyle="#e8873a";ctx.lineWidth=2;ctx.fillRect(bx,topY,bw,bh);ctx.strokeRect(bx,topY,bw,bh);ctx.fillStyle="#7a2e0e";ctx.font="700 15px 'Baloo Da 2','Noto Sans Bengali',sans-serif";ctx.textAlign="center";ctx.fillText("বস্তু",ox,topY+bh/2+5);var s1x=startX+bw/2,s2x=bx+bw/2,sy=groundY+18;arrow(s1x,sy,s2x,sy,"#1565c0",2.5);ctx.fillStyle="#1565c0";ctx.font="bold 14px 'Baloo Da 2','Noto Sans Bengali',sans-serif";ctx.textAlign="center";if(s2x-s1x>8)ctx.fillText("s",(s1x+s2x)/2,sy+18);var fArrowLen=30+F*4;var fArrowThick=0.125*F+1.875;var fx=ox+fArrowLen*Math.cos(rad);var fy=oy-fArrowLen*Math.sin(rad);arrow(ox,oy,fx,fy,"#d32020",fArrowThick);ctx.fillStyle="#d32020";ctx.textAlign="left";ctx.fillText("F",fx+8,fy-4);var fcLen=fArrowLen*Math.cos(rad);if(fcLen>1){arrow(ox,oy,ox+fcLen,oy,"#1a9a5a",2,true);ctx.fillStyle="#1a9a5a";ctx.textAlign="center";ctx.fillText("Fcosθ",ox+fcLen/2,oy+14);}else{ctx.fillStyle="#b00020";ctx.font="bold 13px 'Baloo Da 2','Noto Sans Bengali',sans-serif";ctx.textAlign="center";ctx.fillText("Fcosθ = 0",ox,oy+14);}ctx.strokeStyle="#1a1a2e";ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(ox,oy,32,0,-rad,true);ctx.stroke();ctx.fillStyle="#1a1a2e";ctx.textAlign="center";ctx.fillText("θ",ox+32*Math.cos(rad/2),oy-32*Math.sin(rad/2));if(Feff===0&&playing){var shake=Math.sin(now/30)*3;ctx.translate(shake,0);}updateLive();if(playing)animId=requestAnimationFrame(draw);}function start(){if(!playing){playing=true;playBtn.textContent="⏸ পজ";t0=performance.now();animId=requestAnimationFrame(draw);}}function pause(){playing=false;playBtn.textContent="▶ চালাও";if(animId)cancelAnimationFrame(animId);}function reset(){pause();sNow=0;updateLive();}fS.addEventListener("input",function(){F=+fS.value;fOut.textContent="F = "+F+" N";reset();draw(performance.now());});thS.addEventListener("input",function(){THETA=+thS.value;thOut.textContent="θ = "+THETA+"°";reset();draw(performance.now());});sS.addEventListener("input",function(){SMAX=+sS.value;sOut.textContent="s = "+SMAX+" m";reset();draw(performance.now());});playBtn.addEventListener("click",function(){if(playing)pause();else start();});resetBtn.addEventListener("click",reset);fit();updateLive();draw(performance.now());})();</script></body></html>
+var F=10,DEG=30,STGT=4;
+var sNow=0,playing=false,lastL="",lw=0,lastT=null;
+function fit(){var d=Math.min(2,window.devicePixelRatio||1);cv.width=Math.max(1,cv.clientWidth)*d;cv.height=Math.round(260*d);ctx.setTransform(d,0,0,d,0,0);}
+function refit(){lw=cv.clientWidth;fit();}
+window.addEventListener("resize",refit);refit();
+function sTxt(v){return(v%1?v.toFixed(1):v)+" m";}
+function syncVals(){fOut.textContent="F = "+F+" N";thOut.textContent="θ = "+DEG+"°";sOut.textContent="s = "+sTxt(STGT);}
+function syncBtn(){playBtn.textContent=playing?"⏸ পজ":(sNow>=STGT?"▶ আবার চালাও":"▶ চালাও");}
+fS.addEventListener("input",function(){F=+fS.value;syncVals();});
+thS.addEventListener("input",function(){DEG=+thS.value;syncVals();});
+sS.addEventListener("input",function(){
+ STGT=+sS.value;
+ if(sNow>STGT)sNow=STGT;
+ if(sNow>=STGT){playing=false;}
+ syncVals();syncBtn();
+});
+playBtn.addEventListener("click",function(){
+ if(sNow>=STGT){sNow=0;playing=true;}
+ else{playing=!playing;}
+ syncBtn();
+});
+resetBtn.addEventListener("click",function(){sNow=0;playing=false;syncBtn();});
+function arrow(x1,y1,x2,y2,col,w,dash){
+ if(Math.abs(x2-x1)+Math.abs(y2-y1)<2)return;
+ ctx.save();ctx.strokeStyle=col;ctx.fillStyle=col;ctx.lineWidth=w;
+ if(dash)ctx.setLineDash([5,4]);
+ ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();ctx.setLineDash([]);
+ var a=Math.atan2(y2-y1,x2-x1),hs=6+w;
+ ctx.beginPath();ctx.moveTo(x2,y2);
+ ctx.lineTo(x2-hs*Math.cos(a-0.4),y2-hs*Math.sin(a-0.4));
+ ctx.lineTo(x2-hs*Math.cos(a+0.4),y2-hs*Math.sin(a+0.4));
+ ctx.closePath();ctx.fill();ctx.restore();
+}
+function txt(s,x,y,f,c,al){ctx.font=f;ctx.fillStyle=c;ctx.textAlign=al||"center";ctx.fillText(s,x,y);}
+function frame(now){
+ var dt=lastT===null?0:Math.min(0.05,(now-lastT)/1000);
+ lastT=now;
+ if(cv.clientWidth!==lw)refit();
+ var W=cv.clientWidth,H=260;
+ var th=DEG*Math.PI/180,cc=Math.cos(th),sn=Math.sin(th);
+ var Feff=F*cc;
+ if(playing){
+  sNow+=Feff*0.2*dt;
+  if(sNow>=STGT){sNow=STGT;playing=false;syncBtn();}
+ }
+ ctx.clearRect(0,0,W,H);
+ var groundY=208,bw=46,bh=44,topY=groundY-bh,startX=30;
+ var ppm=(W-80)/6;
+ var bx=startX+sNow*ppm;
+ if(playing&&Feff<0.01)bx+=Math.sin(now*0.045)*2.5;
+ ctx.strokeStyle="#1a1a2e";ctx.lineWidth=2;
+ ctx.beginPath();ctx.moveTo(10,groundY);ctx.lineTo(W-10,groundY);ctx.stroke();
+ ctx.strokeStyle="rgba(26,26,46,.55)";ctx.lineWidth=1;
+ for(var x=10;x<=W-10;x+=20){ctx.beginPath();ctx.moveTo(x,groundY+2);ctx.lineTo(x,groundY+7);ctx.stroke();}
+ for(var m=0;m<=6;m++){var mx=startX+m*ppm;
+  ctx.strokeStyle="#1a1a2e";ctx.lineWidth=1;
+  ctx.beginPath();ctx.moveTo(mx,groundY);ctx.lineTo(mx,groundY+8);ctx.stroke();
+  txt(m+"m",mx,groundY+20,"11px 'Baloo Da 2','Noto Sans Bengali',sans-serif","#1a1a2e");}
+ var endX=startX+STGT*ppm;
+ ctx.save();ctx.setLineDash([8,6]);ctx.strokeStyle="rgba(26,26,46,.30)";ctx.lineWidth=2;
+ ctx.beginPath();ctx.moveTo(startX,groundY-3);ctx.lineTo(endX,groundY-3);ctx.stroke();ctx.restore();
+ if(sNow>0.02){ctx.strokeStyle="#1a9a5a";ctx.lineWidth=3;ctx.lineCap="round";
+  ctx.beginPath();ctx.moveTo(startX,groundY-3);ctx.lineTo(startX+sNow*ppm,groundY-3);ctx.stroke();ctx.lineCap="butt";}
+ ctx.strokeStyle="#f57f17";ctx.lineWidth=2;
+ ctx.beginPath();ctx.moveTo(endX,groundY-2);ctx.lineTo(endX,groundY-24);ctx.stroke();
+ ctx.fillStyle="#d32f2f";
+ ctx.beginPath();ctx.moveTo(endX,groundY-24);ctx.lineTo(endX+14,groundY-19);ctx.lineTo(endX,groundY-14);ctx.closePath();ctx.fill();
+ ctx.fillStyle="#ffe9c8";ctx.strokeStyle="#e8873a";ctx.lineWidth=2;
+ ctx.fillRect(bx,topY,bw,bh);ctx.strokeRect(bx,topY,bw,bh);
+ txt("বস্তু",bx+bw/2,topY+bh/2+5,"700 15px 'Baloo Da 2','Noto Sans Bengali',sans-serif","#7a2e0e");
+ var s1x=startX+bw/2,s2x=bx+bw/2,sy=groundY+14;
+ if(sNow>0.05)arrow(s1x,sy,s2x,sy,"#1565c0",2.5);
+ if(sNow>0.15)txt("s",(s1x+s2x)/2,sy+14,"bold 14px 'Baloo Da 2','Noto Sans Bengali',sans-serif","#1565c0");
+ var ox=bx+bw/2,oy=topY+bh/2;
+ var Lf=Math.min(30+F*4,W-8-ox);
+ var Lc=Lf*cc;
+ if(Lc>3){
+  arrow(ox,oy,ox+Lc,oy,"#1a9a5a",2,true);
+  txt("Fcosθ",Math.min(ox+Lc/2,W-34),oy+16,"bold 13px 'Baloo Da 2','Noto Sans Bengali',sans-serif","#1a9a5a");
+ }else{
+  txt("Fcosθ = 0",ox+8,oy-40,"bold 13px 'Baloo Da 2','Noto Sans Bengali',sans-serif","#b00020","left");
+ }
+ var fw=2.5+(F-5)*0.125;
+ var fx=ox+Lf*cc,fy=oy-Lf*sn;
+ arrow(ox,oy,fx,fy,"#d32020",fw);
+ txt("F",Math.min(fx+8,W-12),Math.max(fy-4,12),"bold 15px 'Baloo Da 2',sans-serif","#d32020","left");
+ if(th>0.034){ctx.strokeStyle="#1a1a2e";ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(ox,oy,32,0,-th,true);ctx.stroke();}
+ var la=th/2+(th<0.35?0.22:0);
+ txt("θ",ox+46*Math.cos(la),oy-46*Math.sin(la),"14px 'Baloo Da 2','Noto Sans Bengali',sans-serif","#1a1a2e");
+ var l1="F = "+F+" N | θ = "+DEG+"° | s = "+sNow.toFixed(1)+" / "+sTxt(STGT);
+ var l2="Fcosθ = "+Feff.toFixed(1)+" N | W = "+(F*sNow*cc).toFixed(1)+" J";
+ var ls=l1+"<br>"+l2;
+ if(ls!==lastL){live.innerHTML=ls;lastL=ls;}
+ requestAnimationFrame(frame);
+}
+syncVals();syncBtn();
+requestAnimationFrame(frame);
+})();</script></body></html>
