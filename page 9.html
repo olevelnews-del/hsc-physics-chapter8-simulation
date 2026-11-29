@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>পরিবর্তনশীল বল দ্বারা কৃতকাজ — ইন্টারঅ্যাক্টিভ পাঠ</title>
+<style>
+  /* ===== মূল পেজ স্টাইল ===== */
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  
+  body {
+    font-family: 'Hind Siliguri', 'Noto Sans Bengali', 'Kalpurush', sans-serif;
+    line-height: 1.85;
+    color: #1e293b;
+    background: #ffffff;
+    padding: 20px;
+    max-width: 860px;
+    margin: 0 auto;
+  }
+  
+  h1, h2, h3 {
+    font-weight: 600;
+    color: #0f172a;
+    line-height: 1.4;
+    margin: 1.2em 0 0.6em 0;
+  }
+  
+  h1 { font-size: 1.5em; border-bottom: 2px solid #e2e8f0; padding-bottom: 0.3em; }
+  h2 { font-size: 1.25em; }
+  h3 { font-size: 1.1em; color: #334155; }
+  
+  p {
+    margin: 0.8em 0;
+    text-align: justify;
+    hyphens: auto;
+  }
+  
+  /* ===== সমীকরণ স্টাইল ===== */
+  .equation {
+    background: #f8fafc;
+    border-left: 3px solid #3b82f6;
+    padding: 12px 16px;
+    margin: 1em 0;
+    font-family: 'Cambria Math', 'STIX Two Math', 'Times New Roman', serif;
+    font-size: 1.05em;
+    overflow-x: auto;
+    border-radius: 0 6px 6px 0;
+  }
+  
+  .equation .eq-num {
+    float: right;
+    color: #64748b;
+    font-size: 0.9em;
+    font-family: 'Hind Siliguri', sans-serif;
+  }
+  
+  /* ===== চিত্রের ক্যাপশন ===== */
+  .figure-caption {
+    text-align: center;
+    font-size: 0.95em;
+    color: #475569;
+    margin: 1em 0;
+    font-style: italic;
+  }
+  
+  /* ===== সিমুলেশন কন্টেইনার ===== */
+  .sim-container {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 20px;
+    margin: 1.5em 0;
+  }
+  
+  .sim-title {
+    font-size: 1.1em;
+    font-weight: 600;
+    color: #1e40af;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  
+  .sim-title::before {
+    content: "🔬";
+    font-size: 1.2em;
+  }
+  
+  .sim-canvas-wrap {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 8px;
+    margin-bottom: 12px;
+    overflow: hidden;
+  }
+  
+  .sim-canvas-wrap canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 380px;
+  }
+  
+  /* ===== কন্ট্রোল প্যানেল ===== */
+  .controls {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin: 12px 0;
+  }
+  
+  @media (min-width: 640px) {
+    .controls { grid-template-columns: 1fr 1fr; }
+    .controls .full-width { grid-column: 1 / -1; }
+  }
+  
+  .control-row {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  
+  .control-row label {
+    font-size: 0.9em;
+    color: #475569;
+    font-weight: 500;
+  }
+  
+  .control-row input[type="range"] {
+    width: 100%;
+    accent-color: #3b82f6;
+  }
+  
+  .control-row input[type="number"],
+  .control-row select {
+    padding: 6px 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 0.95em;
+    font-family: inherit;
+    background: #ffffff;
+  }
+  
+  .control-row input[type="number"]:focus,
+  .control-row select:focus {
+    outline: 2px solid #3b82f6;
+    outline-offset: 1px;
+  }
+  
+  .value-display {
+    font-family: 'Cambria Math', monospace;
+    color: #1e40af;
+    font-weight: 600;
+    font-size: 0.95em;
+  }
+  
+  /* ===== ফলাফল প্যানেল ===== */
+  .results {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 12px;
+    margin-top: 12px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 10px;
+  }
+  
+  .result-item {
+    text-align: center;
+  }
+  
+  .result-label {
+    font-size: 0.8em;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  
+  .result-value {
+    font-family: 'Cambria Math', monospace;
+    font-size: 1.2em;
+    font-weight: 600;
+    color: #1e40af;
+    margin-top: 2px;
+  }
+  
+  .result-value.positive { color: #16a34a; }
+  .result-value.negative { color: #dc2626; }
+  .result-value.accent { color: #7c3aed; }
+  
+  /* ===== বাটন ===== */
+  .btn-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+  }
+  
+  .btn {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 0.95em;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  
+  .btn-primary {
+    background: #3b82f6;
+    color: #ffffff;
+  }
+  
+  .btn-primary:hover { background: #2563eb; }
+  
+  .btn-secondary {
+    background: #e2e8f0;
+    color: #334155;
+  }
+  
+  .btn-secondary:hover { background: #cbd5e1; }
+  
+  /* ===== লেজেন্ড ===== */
+  .legend {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    font-size: 0.85em;
+    color: #475569;
+    margin-top: 8px;
+  }
+  
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  
+  .legend-swatch {
+    width: 14px;
+    height: 14px;
+    border-radius: 3px;
+    border: 1px solid rgba(0,0,0,0.1);
+  }
+  
+  /* ===== মোবাইল অপটিমাইজেশন ===== */
+  @media (max-width: 640px) {
+    body { padding: 12px; }
+    h1 { font-size: 1.3em; }
+    .equation { font-size: 0.95em; padding: 10px 12px; }
+    .sim-container { padding: 14px; }
+    .result-value { font-size: 1.05em; }
+  }
+  
+  /* ===== অসমাপ্ত বাক্যের স্টাইল ===== */
+  .incomplete {
+    font-style: italic;
+    color: #64748b;
+  }
+</style>
+</head>
+<body>
+
+<!-- ============================================================ -->
+<!-- মূল পাঠ্যবইয়ের বিষয়বস্তু (হুবহু সংরক্ষিত) -->
+<!-- ============================================================ -->
+
+<h1>পরিবর্তনশীল বল দ্বারা কৃতকাজ</h1>
+
+<p class="figure-caption">চিত্র-5.8 &nbsp; (ক) &nbsp; (খ) &nbsp; (গ)</p>
+
+<p>5.8 নং লেখচিত্রে x এর সাথে F(x)-এর পরিবর্তন দেখানো হয়েছে। এখন আমরা যদি মোট সরণকে N সংখ্যক ক্ষুদ্র ক্ষুদ্র Δx সরণে বিভক্ত করি তবে প্রতিটি এরূপ ক্ষুদ্র সরণের জন্য বলকে ধ্রুব ধরা যায় (চিত্র-5.8 ক)। ধরা যাক, প্রথম ক্ষুদ্র সরণ Δx-এর জন্য অর্থাৎ x<sub>1</sub> থেকে x<sub>1</sub> + Δx সরণের জন্য বলের মান F(x) ≈ F<sub>1</sub>। সুতরাং এক্ষেত্রে কৃতকাজ,</p>
+
+<div class="equation">
+  ΔW<sub>1</sub> ≈ F<sub>1</sub> Δx <span class="eq-num">... (5.6)</span>
+</div>
+
+<p>অনুরূপভাবে, x<sub>1</sub> + Δx থেকে x<sub>1</sub> + 2Δx, x<sub>1</sub> + 2Δx থেকে x<sub>1</sub> + 3Δx, ... ইত্যাদি সরণের জন্য ক্রিয়াশীল বলের মান যথাক্রমে F<sub>2</sub>, F<sub>3</sub>, ... এবং কৃতকাজের পরিমাণ যথাক্রমে ΔW<sub>2</sub>, ΔW<sub>3</sub>, ... ইত্যাদি হলে আমরা পাই,</p>
+
+<p>ΔW<sub>2</sub> ≈ F<sub>2</sub> Δx, &nbsp; ΔW<sub>3</sub> ≈ F<sub>3</sub> Δx, &nbsp; ... ইত্যাদি।</p>
+
+<p>সুতরাং মোট কৃতকাজ—</p>
+
+<p>W ≈ ΔW<sub>1</sub> + ΔW<sub>2</sub> + ΔW<sub>3</sub> + ... ≈ F<sub>1</sub> Δx + F<sub>2</sub> Δx + F<sub>3</sub> Δx + ...</p>
+
+<div class="equation">
+  বা, W ≈ Σ<sub>n=1</sub><sup>N</sup> F<sub>n</sub> Δx <span class="eq-num">... (5.7)</span>
+</div>
+
+<p>কিন্তু ΔW<sub>1</sub> ≈ F<sub>1</sub> Δx হচ্ছে F<sub>1</sub> দৈর্ঘ্য ও Δx প্রস্থের আয়তক্ষেত্রের ক্ষেত্রফল (চিত্র-5.8 ক)। সুতরাং মোট কাজ W হবে এরূপ ক্ষুদ্র ক্ষুদ্র ক্ষেত্রফলগুলোর যোগফল বা F বনাম x লেখচিত্র ও x-অক্ষের দ্বারা সীমাবদ্ধ ক্ষেত্রের ক্ষেত্রফলের প্রায় সমান।</p>
+
+<!-- ============================================================ -->
+<!-- সিমুলেশন ১: Riemann Sum থেকে Integral -->
+<!-- ============================================================ -->
+<div class="sim-container" id="sim1-container">
+  <div class="sim-title">ইন্টারঅ্যাক্টিভ সিমুলেশন: Riemann Sum থেকে Integral-এ রূপান্তর</div>
+  <p style="font-size: 0.92em; color: #475569; margin-bottom: 12px;">
+    নিচে N (আয়তক্ষেত্রের সংখ্যা) পরিবর্তন করে দেখুন কীভাবে সমষ্টিটি প্রকৃত ক্ষেত্রফলের (integral) কাছাকাছি আসে।
+  </p>
+  
+  <div class="sim-canvas-wrap">
+    <canvas id="sim1-canvas" width="800" height="400"></canvas>
+  </div>
+  
+  <div class="legend">
+    <div class="legend-item"><div class="legend-swatch" style="background: #1e40af;"></div> F(x) বক্ররেখা</div>
+    <div class="legend-item"><div class="legend-swatch" style="background: rgba(59, 130, 246, 0.35); border: 1px solid #3b82f6;"></div> আয়তক্ষেত্র (Riemann Sum)</div>
+  </div>
+  
+  <div class="controls">
+    <div class="control-row">
+      <label>আয়তক্ষেত্রের সংখ্যা N: <span class="value-display" id="sim1-N-val">10</span></label>
+      <input type="range" id="sim1-N" min="1" max="100" value="10" step="1">
+    </div>
+    
+    <div class="control-row">
+      <label>ফাংশন F(x):</label>
+      <select id="sim1-func">
+        <option value="linear">রৈখিক: F(x) = x</option>
+        <option value="quadratic" selected>দ্বিঘাত: F(x) = x²</option>
+        <option value="sinusoidal">সাইন: F(x) = sin(x) + 1</option>
+        <option value="gaussian">গাউসিয়ান: F(x) = e<sup>-x²/2</sup></option>
+        <option value="cubic">ঘনক: F(x) = x³/4 + 1</option>
+      </select>
+    </div>
+    
+    <div class="control-row">
+      <label>শুরুর সীমা x<sub>i</sub>:</label>
+      <input type="number" id="sim1-xi" value="0" step="0.5" min="-5" max="5">
+    </div>
+    
+    <div class="control-row">
+      <label>শেষ সীমা x<sub>f</sub>:</label>
+      <input type="number" id="sim1-xf" value="3" step="0.5" min="-5" max="5">
+    </div>
+    
+    <div class="control-row full-width">
+      <label>সমাকলন পদ্ধতি:</label>
+      <select id="sim1-method">
+        <option value="left" selected>বাম প্রান্ত (Left Riemann Sum)</option>
+        <option value="right">ডান প্রান্ত (Right Riemann Sum)</option>
+        <option value="mid">মধ্যবিন্দু (Midpoint Rule)</option>
+      </select>
+    </div>
+  </div>
+  
+  <div class="btn-row">
+    <button class="btn btn-primary" id="sim1-animate">▶ অ্যানিমেট (N বাড়াও)</button>
+    <button class="btn btn-secondary" id="sim1-reset">↺ রিসেট</button>
+  </div>
+  
+  <div class="results">
+    <div class="result-item">
+      <div class="result-label">W<sub>approx</sub> (সমষ্টি)</div>
+      <div class="result-value" id="sim1-w-approx">—</div>
+    </div>
+    <div class="result-item">
+      <div class="result-label">W<sub>exact</sub> (ইন্টিগ্রাল)</div>
+      <div class="result-value accent" id="sim1-w-exact">—</div>
+    </div>
+    <div class="result-item">
+      <div class="result-label">ত্রুটি</div>
+      <div class="result-value" id="sim1-error">—</div>
+    </div>
+    <div class="result-item">
+      <div class="result-label">Δx</div>
+      <div class="result-value" id="sim1-dx">—</div>
+    </div>
+  </div>
+</div>
+
+<p>আমরা যদি মোট সরণকে আরও বেশি সংখ্যক ভাগে বিভক্ত করি, তবে Δx আরও বেশি ক্ষুদ্র হবে। সেক্ষেত্রে কৃতকাজ, F বনাম x লেখচিত্র ও x-অক্ষ দ্বারা সীমাবদ্ধ ক্ষেত্রের ক্ষেত্রফলের আরও বেশি কাছাকাছি হবে এবং (5.7) নং সমীকরণের সাহায্যে নিখুঁত কাজের হিসাবও বেশি নিখুঁত হবে (চিত্র-5.8 গ)। Δx → 0 হলে কৃতকাজ,</p>
+
+<div class="equation">
+  W = lim<sub>Δx → 0</sub> Σ<sub>n=1</sub><sup>N</sup> F<sub>n</sub> Δx &nbsp; বা, &nbsp; W = ∫<sub>x<sub>i</sub></sub><sup>x<sub>f</sub></sup> F(x) dx <span class="eq-num">... (5.8)</span>
+</div>
+
+<p>= F বনাম x লেখচিত্র এর x<sub>i</sub> থেকে x<sub>f</sub> সীমার মধ্যে x-অক্ষ দ্বারা সীমাবদ্ধ ক্ষেত্রের ক্ষেত্রফল (চিত্র-5.8 গ)</p>
+
+<h2>দ্বিমাত্রিক ক্ষেত্রে (বলের মান ও দিক উভয়ই পরিবর্তনশীল)</h2>
+
+<p class="figure-caption">চিত্র-5.9</p>
+
+<p>বহুরূপ ক্রিয়াশীল বলের মান ও দিক উভয়ই পরিবর্তিত হতে পারে ও বস্তুটি বক্রপথে চলতে পারে। ধরা যাক, কোনো বস্তুর ওপর পরিবর্তনী বল F ক্রিয়া করছে। এ বলের ক্রিয়ায় বস্তুটি একটি বক্রপথে AB দূরত্ব অতিক্রম করেছে (চিত্র-5.9)। ধরা যাক, A ও B এর অবস্থান ভেক্টর যথাক্রমে r<sub>1</sub> ও r<sub>2</sub>। এ প্রকার বলের দ্বারা কৃতকাজ নির্ণয়ের ক্ষেত্রে সমগ্র গতিপথকে অসংখ্য ক্ষুদ্র ক্ষুদ্র সরণ dr-এর</p>
+
+<!-- ============================================================ -->
+<!-- সিমুলেশন ২: বক্রপথে পরিবর্তনশীল বল -->
+<!-- ============================================================ -->
+<div class="sim-container" id="sim2-container">
+  <div class="sim-title">ইন্টারঅ্যাক্টিভ সিমুলেশন: বক্রপথে পরিবর্তনশীল বল দ্বারা কৃতকাজ</div>
+  <p style="font-size: 0.92em; color: #475569; margin-bottom: 12px;">
+    A থেকে B পর্যন্ত বক্রপথে বস্তুটির গতিপথ দেখুন। প্রতিটি ক্ষুদ্র সরণ dr-তে F·dr এর মান ধনাত্মক (সবুজ) বা ঋণাত্মক (লাল) হিসেবে প্রদর্শিত হবে।
+  </p>
+  
+  <div class="sim-canvas-wrap">
+    <canvas id="sim2-canvas" width="800" height="450"></canvas>
+  </div>
+  
+  <div class="legend">
+    <div class="legend-item"><div class="legend-swatch" style="background: #1e40af;"></div> গতিপথ</div>
+    <div class="legend-item"><div class="legend-swatch" style="background: #16a34a;"></div> F·dr &gt; 0 (ধনাত্মক কাজ)</div>
+    <div class="legend-item"><div class="legend-swatch" style="background: #dc2626;"></div> F·dr &lt; 0 (ঋণাত্মক কাজ)</div>
+    <div class="legend-item"><div class="legend-swatch" style="background: #7c3aed;"></div> বল ভেক্টর F</div>
+  </div>
+  
+  <div class="controls">
+    <div class="control-row">
+      <label>গতিপথের ধরন:</label>
+      <select id="sim2-path">
+        <option value="line">সরলরেখা</option>
+        <option value="arc" selected>বৃত্তচাপ</option>
+        <option value="parabola">পরাবৃত্ত</option>
+        <option value="sine">সাইন তরঙ্গ</option>
+      </select>
+    </div>
+    
+    <div class="control-row">
+      <label>বলের ধরন:</label>
+      <select id="sim2-force">
+        <option value="constant">ধ্রুবক বল (ডানদিকে)</option>
+        <option value="central" selected>কেন্দ্রমুখী (মূলবিন্দু অভিমুখে)</option>
+        <option value="gravity">নিম্নমুখী (মধ্যাকর্ষণ)</option>
+        <option value="vortex">ঘূর্ণন বল</option>
+      </select>
+    </div>
+    
+    <div class="control-row">
+      <label>বিভাগের সংখ্যা M: <span class="value-display" id="sim2-M-val">20</span></label>
+      <input type="range" id="sim2-M" min="5" max="100" value="20" step="1">
+    </div>
+    
+    <div class="control-row">
+      <label>বলের মানগুণক: <span class="value-display" id="sim2-scale-val">1.0</span></label>
+      <input type="range" id="sim2-scale" min="0.2" max="3" value="1" step="0.1">
+    </div>
+  </div>
+  
+  <div class="btn-row">
+    <button class="btn btn-primary" id="sim2-animate">▶ অ্যানিমেট</button>
+    <button class="btn btn-secondary" id="sim2-reset">↺ রিসেট</button>
+  </div>
+  
+  <div class="results">
+    <div class="result-item">
+      <div class="result-label">মোট কাজ W</div>
+      <div class="result-value" id="sim2-work">—</div>
+    </div>
+    <div class="result-item">
+      <div class="result-label">ধনাত্মক অংশ</div>
+      <div class="result-value positive" id="sim2-pos">—</div>
+    </div>
+    <div class="result-item">
+      <div class="result-label">ঋণাত্মক অংশ</div>
+      <div class="result-value negative" id="sim2-neg">—</div>
+    </div>
+    <div class="result-item">
+      <div class="result-label">পথের দৈর্ঘ্য</div>
+      <div class="result-value accent" id="sim2-length">—</div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   সিমুলেশন ১: Riemann Sum → Integral
+   ============================================================ */
+(function() {
+  const canvas = document.getElementById('sim1-canvas');
+  const ctx = canvas.getContext('2d');
+  
+  // কন্ট্রোল
+  const N_input = document.getElementById('sim1-N');
+  const N_val = document.getElementById('sim1-N-val');
+  const func_select = document.getElementById('sim1-func');
+  const xi_input = document.getElementById('sim1-xi');
+  const xf_input = document.getElementById('sim1-xf');
+  const method_select = document.getElementById('sim1-method');
+  const animate_btn = document.getElementById('sim1-animate');
+  const reset_btn = document.getElementById('sim1-reset');
+  
+  // ফলাফল
+  const w_approx_el = document.getElementById('sim1-w-approx');
+  const w_exact_el = document.getElementById('sim1-w-exact');
+  const error_el = document.getElementById('sim1-error');
+  const dx_el = document.getElementById('sim1-dx');
+  
+  // ফাংশন সংজ্ঞা
+  const functions = {
+    linear: { f: x => x, F: x => 0.5 * x * x, name: 'x' },
+    quadratic: { f: x => x * x, F: x => (x * x * x) / 3, name: 'x²' },
+    sinusoidal: { f: x => Math.sin(x) + 1, F: x => -Math.cos(x) + x, name: 'sin(x)+1' },
+    gaussian: { f: x => Math.exp(-x * x / 2), F: null, name: 'e^(-x²/2)' },
+    cubic: { f: x => x * x * x / 4 + 1, F: x => x * x * x * x / 16 + x, name: 'x³/4+1' }
+  };
+  
+  // গাউসিয়ানের জন্য numerical integration (Simpson's rule)
+  function numericalIntegral(f, a, b, n = 1000) {
+    if (n % 2 !== 0) n++;
+    const h = (b - a) / n;
+    let sum = f(a) + f(b);
+    for (let i = 1; i < n; i++) {
+      const x = a + i * h;
+      sum += (i % 2 === 0 ? 2 : 4) * f(x);
+    }
+    return sum * h / 3;
+  }
+  
+  function getExactIntegral(funcKey, a, b) {
+    const fn = functions[funcKey];
+    if (fn.F) {
+      return fn.F(b) - fn.F(a);
+    } else {
+      return numericalIntegral(fn.f, a, b);
+    }
+  }
+  
+  function getApproxIntegral(funcKey, a, b, N, method) {
+    const f = functions[funcKey].f;
+    const dx = (b - a) / N;
+    let sum = 0;
+    for (let i = 0; i < N; i++) {
+      let x;
+      if (method === 'left') x = a + i * dx;
+      else if (method === 'right') x = a + (i + 1) * dx;
+      else x = a + (i + 0.5) * dx;
+      sum += f(x) * dx;
+    }
+    return sum;
+  }
+  
+  // অঙ্কন
+  function draw() {
+    const dpr = window.devicePixelRatio || 1;
+    const rect = canvas.getBoundingClientRect();
+    canvas.width = rect.width * dpr;
+    canvas.height = 400 * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    
+    const W = rect.width;
+    const H = 400;
+    const pad = { left: 50, right: 20, top: 20, bottom: 40 };
+    const plotW = W - pad.left - pad.right;
+    const plotH = H - pad.top - pad.bottom;
+    
+    ctx.clearRect(0, 0, W, H);
+    
+    // প্যারামিটার
+    const funcKey = func_select.value;
+    const xi = parseFloat(xi_input.value) || 0;
+    const xf = parseFloat(xf_input.value) || 3;
+    const N = parseInt(N_input.value) || 10;
+    const method = method_select.value;
+    const f = functions[funcKey].f;
+    
+    if (xi >= xf) {
+      ctx.fillStyle = '#dc2626';
+      ctx.font = '14px Hind Siliguri';
+      ctx.fillText('x_i < x_f হতে হবে', W / 2 - 60, H / 2);
+      return;
+    }
+    
+    // x ও y রেঞ্জ নির্ধারণ
+    const xMin = Math.min(xi - 0.5, -1);
+    const xMax = Math.max(xf + 0.5, 5);
+    
+    // y রেঞ্জ - ফাংশনের মান দেখে
+    let yMin = 0, yMax = 1;
+    const samples = 200;
+    for (let i = 0; i <= samples; i++) {
+      const x = xMin + (xMax - xMin) * i / samples;
+      const y = f(x);
+      if (isFinite(y)) {
+        yMin = Math.min(yMin, y);
+        yMax = Math.max(yMax, y);
+      }
+    }
+    yMin = Math.min(yMin, 0) - 0.2;
+    yMax = yMax * 1.15 + 0.2;
+    
+    // কোঅর্ডিনেট রূপান্তর
+    function toCanvas(x, y) {
+      return [
+        pad.left + (x - xMin) / (xMax - xMin) * plotW,
+        pad.top + (1 - (y - yMin) / (yMax - yMin)) * plotH
+      ];
+    }
+    
+    // গ্রিড
+    ctx.strokeStyle = '#e2e8f0';
+    ctx.lineWidth = 1;
+    ctx.font = '11px Cambria Math';
+    ctx.fillStyle = '#64748b';
+    
+    // উল্লম্ব গ্রিড
+    const xStep = (xMax - xMin) > 6 ? 1 : 0.5;
+    for (let x = Math.ceil(xMin / xStep) * xStep; x <= xMax; x += xStep) {
+      const [cx] = toCanvas(x, 0);
+      ctx.beginPath();
+      ctx.moveTo(cx, pad.top);
+      ctx.lineTo(cx, pad.top + plotH);
+      ctx.stroke();
+      ctx.textAlign = 'center';
+      ctx.fillText(x.toFixed(1), cx, pad.top + plotH + 15);
+    }
+    
+    // অনুভূমিক গ্রিড
+    const yStep = (yMax - yMin) > 6 ? 1 : 0.5;
+    for (let y = Math.ceil(yMin / yStep) * yStep; y <= yMax; y += yStep) {
+      const [, cy] = toCanvas(0, y);
+      ctx.beginPath();
+      ctx.moveTo(pad.left, cy);
+      ctx.lineTo(pad.left + plotW, cy);
+      ctx.stroke();
+      ctx.textAlign = 'right';
+      ctx.fillText(y.toFixed(1), pad.left - 5, cy + 4);
+    }
+    
+    // অক্ষ
+    ctx.strokeStyle = '#475569';
+    ctx.lineWidth = 1.5;
+    const [, y0] = toCanvas(0, 0);
+    if (y0 >= pad.top && y0 <= pad.top + plotH) {
+      ctx.beginPath();
+      ctx.moveTo(pad.left, y0);
+      ctx.lineTo(pad.left + plotW, y0);
+      ctx.stroke();
+    }
+    const [x0] = toCanvas(0, 0);
+    if (x0 >= pad.left && x0 <= pad.left + plotW) {
+      ctx.beginPath();
+      ctx.moveTo(x0, pad.top);
+      ctx.lineTo(x0, pad.top + plotH);
+      ctx.stroke();
+    }
+    
+    // আয়তক্ষেত্র আঁকা
+    const dx = (xf - xi) / N;
+    for (let i = 0; i < N; i++) {
+      let xSample;
+      if (method === 'left') xSample = xi + i * dx;
+      else if (method === 'right') xSample = xi + (i + 1) * dx;
+      else xSample = xi + (i + 0.5) * dx;
+      
+      const fVal = f(xSample);
+      const [x1, y1] = toCanvas(xi + i * dx, 0);
+      const [x2, y2] = toCanvas(xi + (i + 1) * dx, fVal);
+      
+      const rx = Math.min(x1, x2);
+      const ry = Math.min(y1, y2);
+      const rw = Math.abs(x2 - x1);
+      const rh = Math.abs(y2 - y1);
+      
+      ctx.fillStyle = fVal >= 0 ? 'rgba(59, 130, 246, 0.35)' : 'rgba(239, 68, 68, 0.35)';
+      ctx.fillRect(rx, ry, rw, rh);
+      
+      if (N <= 30) {
+        ctx.strokeStyle = fVal >= 0 ? '#3b82f6' : '#ef4444';
+        ctx.lineWidth = 1;
+        ctx.strokeRect(rx, ry, rw, rh);
+      }
+    }
+    
+    // xi ও xf সীমা রেখা
+    ctx.strokeStyle = '#7c3aed';
+    ctx.lineWidth = 1.5;
+    ctx.setLineDash([5, 4]);
+    const [xiX] = toCanvas(xi, 0);
+    const [xfX] = toCanvas(xf, 0);
+    ctx.beginPath();
+    ctx.moveTo(xiX, pad.top);
+    ctx.lineTo(xiX, pad.top + plotH);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(xfX, pad.top);
+    ctx.lineTo(xfX, pad.top + plotH);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    
+    // সীমা লেবেল
+    ctx.fillStyle = '#7c3aed';
+    ctx.font = 'bold 12px Cambria Math';
+    ctx.textAlign = 'center';
+    ctx.fillText('xᵢ=' + xi.toFixed(1), xiX, pad.top - 5);
+    ctx.fillText('x_f=' + xf.toFixed(1), xfX, pad.top - 5);
+    
+    // F(x) বক্ররেখা
+    ctx.strokeStyle = '#1e40af';
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    let first = true;
+    for (let px = 0; px <= plotW; px++) {
+      const x = xMin + (px / plotW) * (xMax - xMin);
+      const y = f(x);
+      if (!isFinite(y)) continue;
+      const [cx, cy] = toCanvas(x, y);
+      if (first) { ctx.moveTo(cx, cy); first = false; }
+      else ctx.lineTo(cx, cy);
+    }
+    ctx.stroke();
+    
+    // অক্ষ লেবেল
+    ctx.fillStyle = '#1e293b';
+    ctx.font = 'bold 13px Cambria Math';
+    ctx.textAlign = 'center';
+    ctx.fillText('x', pad.left + plotW + 10, pad.top + plotH / 2 + 4);
+    ctx.fillText('F(x)', pad.left + plotW / 2, pad.top - 5);
+    
+    // ফলাফল আপডেট
+    const wApprox = getApproxIntegral(funcKey, xi, xf, N, method);
+    const wExact = getExactIntegral(funcKey, xi, xf);
+    const error = Math.abs(wExact - wApprox);
+    const pctError = wExact !== 0 ? (error / Math.abs(wExact)) * 100 : 0;
+    
+    w_approx_el.textContent = wApprox.toFixed(4);
+    w_exact_el.textContent = wExact.toFixed(4);
+    error_el.textContent = error.toFixed(4) + ' (' + pctError.toFixed(2) + '%)';
+    dx_el.textContent = dx.toFixed(4);
+    
+    w_approx_el.className = 'result-value' + (wApprox >= 0 ? ' positive' : ' negative');
+    w_exact_el.className = 'result-value accent';
+  }
+  
+  // ইভেন্ট লিসেনার
+  [N_input, func_select, xi_input, xf_input, method_select].forEach(el => {
+    el.addEventListener('input', () => {
+      if (el === N_input) N_val.textContent = N_input.value;
+      draw();
+    });
+  });
+  
+  // অ্যানিমেশন
+  let animId = null;
+  animate_btn.addEventListener('click', () => {
+    if (animId) {
+      cancelAnimationFrame(animId);
+      animId = null;
+      animate_btn.textContent = '▶ অ্যানিমেট (N বাড়াও)';
+      return;
+    }
+    animate_btn.textContent = '⏸ থামান';
+    N_input.value = 1;
+    N_val.textContent = '1';
+    
+    function step() {
+      const current = parseInt(N_input.value);
+      if (current >= 100) {
+        animId = null;
+        animate_btn.textContent = '▶ অ্যানিমেট (N বাড়াও)';
+        return;
+      }
+      N_input.value = current + 1;
+      N_val.textContent = current + 1;
+      draw();
+      setTimeout(() => { animId = requestAnimationFrame(step); }, 80);
+    }
+    step();
+  });
+  
+  reset_btn.addEventListener('click', () => {
+    if (animId) {
+      cancelAnimationFrame(animId);
+      animId = null;
+      animate_btn.textContent = '▶ অ্যানিমেট (N বাড়াও)';
+    }
+    N_input.value = 10;
+    N_val.textContent = '10';
+    func_select.value = 'quadratic';
+    xi_input.value = 0;
+    xf_input.value = 3;
+    method_select.value = 'left';
+    draw();
+  });
+  
+  // রিসাইজ
+  window.addEventListener('resize', draw);
+  draw();
+})();
+
+/* ============================================================
+   সিমুলেশন ২: বক্রপথে পরিবর্তনশীল বল
+   ============================================================ */
+(function() {
+  const canvas = document.getElementById('sim2-canvas');
+  const ctx = canvas.getContext('2d');
+  
+  const path_select = document.getElementById('sim2-path');
+  const force_select = document.getElementById('sim2-force');
+  const M_input = document.getElementById('sim2-M');
+  const M_val = document.getElementById('sim2-M-val');
+  const scale_input = document.getElementById('sim2-scale');
+  const scale_val = document.getElementById('sim2-scale-val');
+  const animate_btn = document.getElementById('sim2-animate');
+  const reset_btn = document.getElementById('sim2-reset');
+  
+  const work_el = document.getElementById('sim2-work');
+  const pos_el = document.getElementById('sim2-pos');
+  const neg_el = document.getElementById('sim2-neg');
+  const length_el = document.getElementById('sim2-length');
+  
+  // পথ ফাংশন (t ∈ [0, 1])
+  function getPath(key) {
+    switch (key) {
+      case 'line':
+        return t => ({ x: -3 + 6 * t, y: -1 + 2 * t });
+      case 'arc':
+        return t => {
+          const angle = Math.PI * (1 - t);
+          return { x: 2.5 * Math.cos(angle), y: 2 * Math.sin(angle) };
+        };
+      case 'parabola':
+        return t => ({ x: -3 + 6 * t, y: 1.5 * (2 * t - 1) * (2 * t - 1) - 1 });
+      case 'sine':
+        return t => ({ x: -3 + 6 * t, y: 1.5 * Math.sin(2 * Math.PI * t) });
+    }
+  }
+  
+  // বল ফিল্ড
+  function getForce(key, scale) {
+    switch (key) {
+      case 'constant':
+        return (x, y) => ({ x: 1 * scale, y: 0 });
+      case 'central':
+        return (x, y) => {
+          const r = Math.sqrt(x * x + y * y) + 0.001;
+          return { x: -x / r * scale, y: -y / r * scale };
+        };
+      case 'gravity':
+        return (x, y) => ({ x: 0, y: -1 * scale });
+      case 'vortex':
+        return (x, y) => {
+          const r = Math.sqrt(x * x + y * y) + 0.001;
+          return { x: -y / r * scale, y: x / r * scale };
+        };
+    }
+  }
+  
+  function draw(progress = 1) {
+    const dpr = window.devicePixelRatio || 1;
+    const rect = canvas.getBoundingClientRect();
+    canvas.width = rect.width * dpr;
+    canvas.height = 450 * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    
+    const W = rect.width;
+    const H = 450;
+    const pad = { left: 50, right: 30, top: 30, bottom: 40 };
+    const plotW = W - pad.left - pad.right;
+    const plotH = H - pad.top - pad.bottom;
+    
+    ctx.clearRect(0, 0, W, H);
+    
+    const pathKey = path_select.value;
+    const forceKey = force_select.value;
+    const M = parseInt(M_input.value) || 20;
+    const scale = parseFloat(scale_input.value) || 1;
+    
+    const path = getPath(pathKey);
+    const force = getForce(forceKey, scale);
+    
+    // x, y রেঞ্জ
+    const xMin = -4, xMax = 4, yMin = -3.5, yMax = 3.5;
+    
+    function toCanvas(x, y) {
+      return [
+        pad.left + (x - xMin) / (xMax - xMin) * plotW,
+        pad.top + (1 - (y - yMin) / (yMax - yMin)) * plotH
+      ];
+    }
+    
+    // গ্রিড
+    ctx.strokeStyle = '#e2e8f0';
+    ctx.lineWidth = 1;
+    ctx.font = '11px Cambria Math';
+    ctx.fillStyle = '#64748b';
+    
+    for (let x = Math.ceil(xMin); x <= xMax; x++) {
+      const [cx] = toCanvas(x, 0);
+      ctx.beginPath();
+      ctx.moveTo(cx, pad.top);
+      ctx.lineTo(cx, pad.top + plotH);
+      ctx.stroke();
+      ctx.textAlign = 'center';
+      ctx.fillText(x, cx, pad.top + plotH + 15);
+    }
+    for (let y = Math.ceil(yMin); y <= yMax; y++) {
+      const [, cy] = toCanvas(0, y);
+      ctx.beginPath();
+      ctx.moveTo(pad.left, cy);
+      ctx.lineTo(pad.left + plotW, cy);
+      ctx.stroke();
+      ctx.textAlign = 'right';
+      ctx.fillText(y, pad.left - 5, cy + 4);
+    }
+    
+    // অক্ষ
+    ctx.strokeStyle = '#475569';
+    ctx.lineWidth = 1.5;
+    const [x0, y0] = toCanvas(0, 0);
+    ctx.beginPath();
+    ctx.moveTo(pad.left, y0);
+    ctx.lineTo(pad.left + plotW, y0);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(x0, pad.top);
+    ctx.lineTo(x0, pad.top + plotH);
+    ctx.stroke();
+    
+    // পথ আঁকা
+    ctx.strokeStyle = '#1e40af';
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    const pathPoints = [];
+    const N_path = 200;
+    for (let i = 0; i <= N_path; i++) {
+      const t = i / N_path;
+      const p = path(t);
+      const [cx, cy] = toCanvas(p.x, p.y);
+      pathPoints.push({ x: p.x, y: p.y, cx, cy });
+      if (i === 0) ctx.moveTo(cx, cy);
+      else ctx.lineTo(cx, cy);
+    }
+    ctx.stroke();
+    
+    // A ও B বিন্দু
+    const pA = path(0);
+    const pB = path(1);
+    const [Ax, Ay] = toCanvas(pA.x, pA.y);
+    const [Bx, By] = toCanvas(pB.x, pB.y);
+    
+    ctx.fillStyle = '#1e40af';
+    ctx.beginPath(); ctx.arc(Ax, Ay, 6, 0, 2 * Math.PI); ctx.fill();
+    ctx.beginPath(); ctx.arc(Bx, By, 6, 0, 2 * Math.PI); ctx.fill();
+    
+    ctx.fillStyle = '#1e293b';
+    ctx.font = 'bold 14px Cambria Math';
+    ctx.textAlign = 'left';
+    ctx.fillText('A (r₁)', Ax + 10, Ay - 8);
+    ctx.fillText('B (r₂)', Bx + 10, By - 8);
+    
+    // বিভাজন ও কাজ গণনা
+    let totalWork = 0, posWork = 0, negWork = 0, pathLength = 0;
+    const segments = [];
+    
+    for (let i = 0; i < M; i++) {
+      const t1 = i / M;
+      const t2 = (i + 1) / M;
+      const p1 = path(t1);
+      const p2 = path(t2);
+      const dr = { x: p2.x - p1.x, y: p2.y - p1.y };
+      const mid = { x: (p1.x + p2.x) / 2, y: (p1.y + p2.y) / 2 };
+      const F = force(mid.x, mid.y);
+      const Fdr = F.x * dr.x + F.y * dr.y;
+      const segLen = Math.sqrt(dr.x * dr.x + dr.y * dr.y);
+      
+      totalWork += Fdr;
+      pathLength += segLen;
+      if (Fdr >= 0) posWork += Fdr;
+      else negWork += Fdr;
+      
+      segments.push({ p1, p2, F, Fdr, mid });
+    }
+    
+    // অ্যানিমেশন প্রগ্রেস অনুযায়ী আঁকা
+    const visibleSegments = Math.floor(M * progress);
+    
+    for (let i = 0; i < visibleSegments; i++) {
+      const seg = segments[i];
+      const [cx1, cy1] = toCanvas(seg.p1.x, seg.p1.y);
+      const [cx2, cy2] = toCanvas(seg.p2.x, seg.p2.y);
+      
+      // dr অংশ রঙিন
+      ctx.strokeStyle = seg.Fdr >= 0 ? 'rgba(22, 163, 74, 0.6)' : 'rgba(220, 38, 38, 0.6)';
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(cx1, cy1);
+      ctx.lineTo(cx2, cy2);
+      ctx.stroke();
+      
+      // বল ভেক্টর (প্রতি ৩টি বা ৫টি পর পর দেখাই, clutter এড়াতে)
+      if (M <= 30 || i % Math.ceil(M / 20) === 0) {
+        const [mx, my] = toCanvas(seg.mid.x, seg.mid.y);
+        const Fmag = Math.sqrt(seg.F.x * seg.F.x + seg.F.y * seg.F.y);
+        if (Fmag > 0.01) {
+          const arrowScale = 25;
+          const fx = seg.F.x / Fmag * arrowScale * Math.min(Fmag, 2);
+          const fy = -seg.F.y / Fmag * arrowScale * Math.min(Fmag, 2);
+          
+          ctx.strokeStyle = '#7c3aed';
+          ctx.fillStyle = '#7c3aed';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(mx, my);
+          ctx.lineTo(mx + fx, my + fy);
+          ctx.stroke();
+          
+          // তীরচিহ্ন
+          const angle = Math.atan2(fy, fx);
+          const headLen = 6;
+          ctx.beginPath();
+          ctx.moveTo(mx + fx, my + fy);
+          ctx.lineTo(mx + fx - headLen * Math.cos(angle - 0.4), my + fy - headLen * Math.sin(angle - 0.4));
+          ctx.lineTo(mx + fx - headLen * Math.cos(angle + 0.4), my + fy - headLen * Math.sin(angle + 0.4));
+          ctx.closePath();
+          ctx.fill();
+        }
+      }
+    }
+    
+    // বর্তমান অবস্থান (অ্যানিমেশনে)
+    if (progress < 1) {
+      const pNow = path(progress);
+      const [nx, ny] = toCanvas(pNow.x, pNow.y);
+      ctx.fillStyle = '#f59e0b';
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(nx, ny, 7, 0, 2 * Math.PI);
+      ctx.fill();
+      ctx.stroke();
+    }
+    
+    // অক্ষ লেবেল
+    ctx.fillStyle = '#1e293b';
+    ctx.font = 'bold 13px Cambria Math';
+    ctx.textAlign = 'center';
+    ctx.fillText('x', pad.left + plotW + 15, y0 + 4);
+    ctx.fillText('y', x0, pad.top - 10);
+    
+    // ফলাফল আপডেট (progress অনুযায়ী)
+    let dispWork = 0, dispPos = 0, dispNeg = 0, dispLen = 0;
+    for (let i = 0; i < visibleSegments; i++) {
+      const seg = segments[i];
+      dispWork += seg.Fdr;
+      dispLen += Math.sqrt((seg.p2.x - seg.p1.x) ** 2 + (seg.p2.y - seg.p1.y) ** 2);
+      if (seg.Fdr >= 0) dispPos += seg.Fdr;
+      else dispNeg += seg.Fdr;
+    }
+    
+    work_el.textContent = dispWork.toFixed(3) + ' J';
+    pos_el.textContent = '+' + dispPos.toFixed(3) + ' J';
+    neg_el.textContent = dispNeg.toFixed(3) + ' J';
+    length_el.textContent = dispLen.toFixed(3) + ' m';
+    
+    work_el.className = 'result-value' + (dispWork >= 0 ? ' positive' : ' negative');
+  }
+  
+  // ইভেন্ট
+  [path_select, force_select, M_input, scale_input].forEach(el => {
+    el.addEventListener('input', () => {
+      if (el === M_input) M_val.textContent = M_input.value;
+      if (el === scale_input) scale_val.textContent = parseFloat(scale_input.value).toFixed(1);
+      draw(1);
+    });
+  });
+  
+  let animId = null;
+  animate_btn.addEventListener('click', () => {
+    if (animId) {
+      cancelAnimationFrame(animId);
+      animId = null;
+      animate_btn.textContent = '▶ অ্যানিমেট';
+      return;
+    }
+    animate_btn.textContent = '⏸ থামান';
+    let progress = 0;
+    function step() {
+      progress += 0.015;
+      if (progress >= 1) {
+        progress = 1;
+        draw(progress);
+        animId = null;
+        animate_btn.textContent = '▶ অ্যানিমেট';
+        return;
+      }
+      draw(progress);
+      animId = requestAnimationFrame(step);
+    }
+    step();
+  });
+  
+  reset_btn.addEventListener('click', () => {
+    if (animId) {
+      cancelAnimationFrame(animId);
+      animId = null;
+      animate_btn.textContent = '▶ অ্যানিমেট';
+    }
+    path_select.value = 'arc';
+    force_select.value = 'central';
+    M_input.value = 20;
+    M_val.textContent = '20';
+    scale_input.value = 1;
+    scale_val.textContent = '1.0';
+    draw(1);
+  });
+  
+  window.addEventListener('resize', () => draw(1));
+  draw(1);
+})();
+<!-- ===== নেভিগেশন: পূর্ব ও পরবর্তী পৃষ্ঠা ===== -->
+<div class="nav">
+  <a href="Page8-Colorful.html" class="nav-btn nav-prev">← পূর্ব পৃষ্ঠা</a>
+  <a href="Page10-Colorful.html" class="nav-btn nav-next">পরবর্তী পৃষ্ঠা →</a>
+</div>
+
+<style>
+  .nav {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 30px;
+    padding: 14px 0;
+    border-top: 2px solid #e2e8f0;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .nav-btn {
+    flex: 1 1 200px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 16px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #1e40af;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95em;
+    transition: all 0.2s;
+    justify-content: center;
+  }
+  .nav-btn:hover {
+    background: #eff6ff;
+    border-color: #3b82f6;
+    color: #2563eb;
+    transform: translateY(-1px);
+  }
+  .nav-btn:active {
+    transform: translateY(0);
+  }
+</style>
+
+</script>
+
+</body>
+</html>
