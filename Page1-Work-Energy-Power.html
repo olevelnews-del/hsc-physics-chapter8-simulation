@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>কাজ, শক্তি ও ক্ষমতা — লাইভ সিমুলেশন</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@600;700;800&family=Noto+Sans+Bengali:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#0a1224;color:#eef3ff;font-family:'Noto Sans Bengali',sans-serif}
+.page{max-width:920px;margin:0 auto;padding:0 0 40px}
+.hero{background:linear-gradient(135deg,#0f2e2a 0%,#12314f 55%,#0a1224 100%);padding:30px 18px 34px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(600px 200px at 50% 0%,rgba(255,205,90,.14),transparent 70%)}
+.hero .chip{position:relative;display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.4px;background:rgba(255,205,90,.15);border:1.5px solid #ffd55a55;color:#ffd55a;padding:4px 12px;border-radius:999px}
+.hero h1{font-family:'Baloo Da 2',sans-serif;font-size:clamp(30px,7.5vw,46px);margin:12px 0 4px;color:#ffe9a8;text-shadow:0 2px 18px rgba(255,205,90,.25)}
+.hero p{margin:0;color:#c9e5ff;font-size:15px;position:relative}
+.section{background:#101a30;border:1px solid #1e3355;padding:16px;margin-top:14px;border-radius:14px}
+.section:first-of-type{margin-top:0;border-radius:0}
+.section h2{font-family:'Baloo Da 2',sans-serif;font-size:21px;margin:2px 0 12px;color:#ffd55a}
+.sim-wrap canvas{display:block;width:100%;height:auto}
+.hint{font-size:13px;color:#9fb8dd;text-align:center;margin:8px 0 0}
+.readout{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:10px;margin-top:10px}
+.readout .cell{background:#0d1526;border:1.5px solid #24406b;border-radius:12px;padding:10px 12px}
+.readout .lab{font-size:12.5px;color:#8fa9cf;font-weight:700}
+.readout .val{font-family:'Baloo Da 2',sans-serif;font-size:24px;color:#fff;margin-top:2px}
+.readout .val small{font-size:13px;color:#8fa9cf}
+.ebar{height:16px;border-radius:999px;background:#182a49;overflow:hidden;margin-top:8px;border:1px solid #24406b}
+.ebar i{display:block;height:100%;width:0%;background:linear-gradient(90deg,#2fd06f,#ffd55a);border-radius:999px}
+.eval{font-size:12.5px;color:#8fa9cf;margin-top:5px}
+.controls{display:grid;gap:10px;margin-top:12px}
+.ctrl{display:grid;grid-template-columns:118px 1fr 86px;align-items:center;gap:8px}
+.ctrl label{font-size:13.5px;font-weight:700;color:#cfe0ff}
+.ctrl output{font-family:'Baloo Da 2',sans-serif;font-size:15px;text-align:center;padding:4px 6px;border-radius:8px}
+.ctrl output.t{background:#0f3a2e;color:#7df0a2}
+.ctrl output.f{background:#3a1524;color:#ff9d9d}
+.ctrl output.m{background:#14304d;color:#9dd6ff}
+input[type=range]{width:100%;accent-color:#ffd55a;height:26px}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+button{font-family:inherit;cursor:pointer;border:none;border-radius:10px;padding:10px 14px;font-size:14.5px;font-weight:700;background:#1c3460;color:#fff;transition:transform .08s,background .2s}
+button:active{transform:scale(.96)}
+#playBtn{background:#128a4a;flex:1;min-width:120px;font-size:15.5px}
+#playBtn.playing{background:#b3541a}
+#resetBtn{flex:1;min-width:120px;background:#3a5388}
+.exps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.exps button{font-size:13px;padding:9px 6px;background:#17294a;border:1.5px solid #2a4470;color:#cfe0ff}
+.exps button.active{background:#ffd55a;color:#0a1224;border-color:#ffd55a}
+.note{font-size:13px;color:#8fa9cf;margin-top:10px;background:#0d1526;border-left:4px solid #ffd55a;padding:8px 10px;border-radius:6px}
+.grid2{display:grid;grid-template-columns:155px 1fr;gap:14px;margin-top:14px}
+.words{background:#150f2e;border:1.5px solid #4a3a80;border-radius:12px;padding:12px}
+.words h3{font-family:'Baloo Da 2',sans-serif;font-size:17px;margin:0 0 8px;color:#c9b3ff}
+.words ul{list-style:none;padding:0;margin:0;font-size:13.5px;line-height:1.95;color:#e8e2ff}
+.words li::before{content:"• ";color:#ffd55a}
+.main p{background:#0d1d2a;border-left:4px solid #2fd06f;padding:8px 12px;border-radius:8px;font-size:15px;line-height:1.9;margin:0 0 10px;color:#e7f4ee}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.trick{background:#0f2e22;border:1.5px solid #1f7a4d;border-radius:12px;padding:14px}
+.trick h3{font-family:'Baloo Da 2',sans-serif;color:#7df0a2;font-size:18px;margin:0 0 8px}
+.trick p{margin:0 0 8px;font-size:14px;line-height:1.8;color:#dffbe8}
+.trick .line{display:flex;align-items:center;gap:8px;font-size:14px;margin:6px 0}
+.trick .line b{font-family:'Baloo Da 2',sans-serif;color:#ffd55a;min-width:44px}
+.quiz{background:#2a1430;border:1.5px solid #7a2f8a;border-radius:12px;padding:14px}
+.quiz h3{font-family:'Baloo Da 2',sans-serif;color:#ff9de2;font-size:18px;margin:0 0 8px}
+.quiz p{margin:0 0 10px;font-size:14.5px;line-height:1.8;color:#f7e4fa}
+.opt{display:block;width:100%;text-align:left;margin:7px 0;padding:10px 12px;border-radius:10px;background:#3a2050;border:1.5px solid #5a3a7a;color:#f3e6ff}
+.opt.correct{background:#128a4a;border-color:#2fd06f;color:#fff}
+.opt.wrong{background:#a32036;border-color:#ff5f6e;color:#fff}
+#quizFb{margin-top:10px;font-size:14px;font-weight:700;min-height:1.4em}
+#quizFb.ok{color:#7df0a2}
+#quizFb.no{color:#ff8a9a}
+.learnlist{background:#0d2438;border:1.5px solid #1a5c86;border-radius:12px;padding:14px;margin-top:14px}
+.learnlist h3{font-family:'Baloo Da 2',sans-serif;color:#9dd6ff;font-size:18px;margin:0 0 8px}
+.learnlist ul{margin:0;padding-left:18px;font-size:13.5px;line-height:1.75;color:#e0f0ff}
+.plantable{background:#2a1a0d;border:1.5px solid #8a5a1a;border-radius:12px;padding:14px;margin-top:14px;overflow-x:auto}
+.plantable h3{font-family:'Baloo Da 2',sans-serif;text-align:center;color:#ffd55a;font-size:18px;margin:0 0 8px}
+.plantable table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:420px}
+.plantable td{padding:6px 4px;border-bottom:1px solid #4a3010;color:#ffe9c8}
+@media(max-width:640px){
+.grid2,.cards{grid-template-columns:1fr}
+.exps{grid-template-columns:repeat(2,1fr)}
+.readout{grid-template-columns:1fr 1fr}
+.readout .cell:first-child{grid-column:1/-1}
+.ctrl{grid-template-columns:100px 1fr 76px}
+}
+</style>
+</head>
+<body>
+<div class="page">
+<header class="hero">
+<span class="chip">🧪 লাইভ সিমুলেশন • কাজ–সরণ–কোণের জাদু</span>
+<h1>শক্তি ছাড়া কাজ হয় না — প্রমাণ করো নিজে!</h1>
+<p>নিচের সিমুলেশনে নিজে গুঁষে দেখো: কোণ বদলালেই কাজের হিসাব বদলে যায়।</p>
+</header>
+<section class="section">
+<h2>🎬 লাইভ ল্যাব: বল, সরণ আর কাজ</h2>
+<div class="sim-wrap"><canvas id="cv" width="720" height="430"></canvas></div>
+<p class="hint">স্লাইডার ঘোরাও, ▶ চাপো — মানুষ, বস্তু, F-সরণ-Fcosθ তীর আর W–s গ্রাফ সব লাইভ চলবে।</p>
+<div class="readout">
+<div class="cell"><div class="lab">সরণ s</div><div class="val" id="sVal">0 <small>মি.</small></div></div>
+<div class="cell"><div class="lab">কাজ W = F·s·cosθ</div><div class="val" id="wVal">0 <small>জুল</small></div></div>
+<div class="eval" id="cosVal">cosθ = 1</div>
+<div class="ebar"><i id="ebar"></i></div>
+<div class="eval">শক্তি-মিটার</div>
+</div>
+</section>
+<section class="section">
+<h2>🎛 নিয়ন্ত্রণ প্যানেল</h2>
+<div class="controls">
+<div class="ctrl"><label for="thS">কোণ θ</label><input type="range" id="thS" min="0" max="90" step="1" value="30"><output id="thO" class="t">30°</output></div>
+<div class="ctrl"><label for="fS">বল F</label><input type="range" id="fS" min="5" max="25" step="1" value="10"><output id="fO" class="f">10 N</output></div>
+<div class="ctrl"><label for="mS">দ্রব্য m</label><input type="range" id="mS" min="5" max="30" step="1" value="10"><output id="mO" class="m">10 kg</output></div>
+</div>
+<div class="btnrow"><button id="playBtn">▶ চালাও</button><button id="resetBtn">↺ রিসেট</button></div>
+<div class="exps">
+<button data-th="0" data-f="25">০° — সর্বোচ্চ কাজ</button>
+<button data-th="45" data-f="15">৪৫° — আধা কাজ</button>
+<button data-th="90" data-f="15">৯০° — শূন্য কাজ</button>
+<button data-stuck="1" data-th="90" data-f="5">😫 গুঁষেও নড়বে না</button>
+</div>
+<p class="note">একটি চাপলেই সেটআপ হয়ে গবেষণা শুরু হয়ে যাবে! বড় F = দ্রুত ছোটাে, ভারী m = ধীর ছোটাে। ৯০° হলে cosθ = 0, কাজ একদম শূন্য।</p>
+</section>
+<section class="section">
+<div class="grid2">
+<div class="words">
+<h3>✦ প্রধান প্রধান শব্দ</h3>
+<ul><li>কাজ</li><li>শক্তি</li><li>ধ্রুব বল</li><li>পরিবর্তনশীল বল</li><li>গতিশক্তি</li><li>বিভবশক্তি</li><li>শক্তির নিত্যতা</li><li>ক্ষমতা</li><li>সংরক্ষণশীল ও অসংরক্ষণশীল বল</li><li>কর্মদক্ষতা</li></ul>
+</div>
+<div class="main">
+<p>সাধারণ কথায় আমরা কোনো কাজ করলেই তাকে কাজ বলি। কিন্তু পদার্থবিজ্ঞানে সব কাজকে কাজ বলা হয় না। কাজ করতে হলে শক্তি খরচ হয়। শক্তি ছাড়া কাজ হয় না। তাই শক্তি পদার্থবিজ্ঞানের খুব গুরুত্বপূর্ণ বিষয়।</p>
+<p>আমরা জীবনে ক্ষমতা শব্দটাও অনেক ব্যবহার করি। অনেক সময় আমরা শক্তি আর ক্ষমতাকে একই অর্থে ব্যবহার করি। কিন্তু বিজ্ঞানের ভাষায় শক্তি আর ক্ষমতা এক নয়।</p>
+<p>এই অধ্যায়ে আমরা কাজ, শক্তি আর ক্ষমতা নিয়ে আলোচনা করব। আরও দেখব, শক্তির বিনিময়ে কীভাবে কাজ পাওয়া যায়। শক্তির বিভিন্ন রূপ, শক্তি এক রূপ থেকে অন্য রূপে কীভাবে বদলায়, আর এই বদলের সময় শক্তির সংরক্ষণশীলতা নিয়েও আলোচনা করব।</p>
+</div>
+</div>
+<div class="cards">
+<div class="trick">
+<h3>💡 মনে রাখার ট্রিক</h3>
+<p>কাজের সূত্রটি মনে রাখো: <b>W = F · s · cosθ</b>। এখানে cosθ হলো “দক্ষতার গুণক” — তুমি যত সরণের দিকে সরাসরি গুঁষবে, তত বেশি কাজ হবে।</p>
+<div class="line"><b>θ=0°</b> পুরো বল কাজে লাগে — ১০০%!</div>
+<div class="line"><b>θ=45°</b> ৭১% কাজে লাগে — cos45° ≈ 0.71</div>
+<div class="line"><b>θ=90°</b> একটুও কাজে লাগে না — ০%!</div>
+</div>
+<div class="quiz">
+<h3>⚡ দ্রুত কোইজ</h3>
+<p>কোণ θ = ৯০° হলে বল F সরণ s-এর সাথে কত কাজ করে?</p>
+<button class="opt" data-ok="1">ক) ০ জুল</button>
+<button class="opt">খ) সর্বোচ্চ, F×s</button>
+<button class="opt">গ) F×s×sinθ</button>
+<div id="quizFb"></div>
+</div>
+</div>
+<div class="learnlist">
+<h3>✓ এ অধ্যায়ের পাঠগুলো পড়ে যা যা শিখবে</h3>
+<ul>
+<li>কাজ ও শক্তির সাধারণ ধারণা ও ব্যাখ্যা</li>
+<li>বল ও সরণের সাথে কাজের ভেক্টর সম্পর্ক বিশ্লেষণ</li>
+<li>স্থির বল এবং পরিবর্তনশীল বল দ্বারা সম্পাদিত কাজ</li>
+<li>স্থিতিস্থাপক বল ও অভিকর্ষ বলের বিপরীতে সম্পাদিত কাজের তুলনা</li>
+<li>গতিশক্তির গাণিতিক রাশিমালা প্রতিপাদন ও সমস্যা সমাধানে এর ব্যবহার</li>
+<li>স্থিতি শক্তির গাণিতিক রাশিমালা প্রতিপাদন ও সমস্যা সমাধানে এর ব্যবহার</li>
+<li>ব্যবহারিক: একটি স্প্রিং এর বিভব শক্তি পরিমাপ</li>
+<li>শক্তির নিত্যতার নীতি ব্যবহার করে বিভিন্ন সমস্যার সমাধান</li>
+<li>ক্ষমতা, বল ও বেগের মধ্যে সম্পর্ক বিশ্লেষণ</li>
+<li>সংরক্ষণশীল ও অসংরক্ষণশীল বল ব্যাখ্যা</li>
+<li>কোনো সিস্টেমের ক্ষেত্রে কর্মদক্ষতা হিসাব</li>
+</ul>
+</div>
+<div class="plantable">
+<h3>📅 পাঠ পরিকল্পনা</h3>
+<table>
+<tr><td>পাঠ 1 ও 2</td><td>কাজ ও শক্তির সার্বজনীন ধারণা; বল, সরণ এবং কাজ</td></tr>
+<tr><td>পাঠ 3</td><td>স্থির বল এবং পরিবর্তনশীল বল</td></tr>
+<tr><td>পাঠ 4</td><td>স্থিতিস্থাপক বল ও অভিকর্ষ বল এবং সম্পাদিত কাজ</td></tr>
+<tr><td>পাঠ 5 ও 6</td><td>শক্তি ও গতিশক্তি এবং কাজ-শক্তি উপপাদ্য</td></tr>
+<tr><td>পাঠ 7</td><td>স্থিতি শক্তি</td></tr>
+<tr><td>পাঠ 8</td><td>ব্যবহারিক: স্প্রিংয়ের বিভব শক্তি নির্ণয়</td></tr>
+<tr><td>পাঠ 9 ও 10</td><td>শক্তির নিত্যতার নীতির ব্যবহার</td></tr>
+<tr><td>পাঠ 11</td><td>ক্ষমতা, বল ও বেগ; কর্মদক্ষতা</td></tr>
+<tr><td>পাঠ 12</td><td>সংরক্ষণশীল বল ও অসংরক্ষণশীল বল</td></tr>
+</table>
+</div>
+</section>
+</div>
+</body>
+<script>
+(function(){
+"use strict";
+var cv=document.getElementById("cv"),ctx=cv.getContext("2d");
+function fitCanvas(){var d=Math.min(2,window.devicePixelRatio||1);cv.width=720*d;cv.height=430*d;ctx.setTransform(d,0,0,d,0,0);}
+fitCanvas();window.addEventListener("resize",fitCanvas);
+if(!CanvasRenderingContext2D.prototype.roundRect){CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h,r){this.moveTo(x+r,y);this.arcTo(x+w,y,x+w,y+h,r);this.arcTo(x+w,y+h,x,y+h,r);this.arcTo(x,y+h,x,y,r);this.arcTo(x,y,x+w,y,r);this.closePath();};}
+var W=720,H=430,GROUND=382,START=130,S=1/120;
+var st={boxX:START,s:0,theta:30,F:10,m:10,playing:false,phase:0,shakeT:0,sinceSpark:0,sinceSweat:0,boxV:0};
+function resetSim(){st.boxX=START;st.s=0;st.phase=0;st.shakeT=0;st.sinceSpark=0;st.sinceSweat=0;st.boxV=0;st.playing=false;trail.length=0;sparks.length=0;sweats.length=0;playBtn.textContent="▶ চালাও";playBtn.classList.remove("playing");}
+var clouds=[{x:80,y:52,s:1.15,v:14},{x:330,y:92,s:0.8,v:22},{x:560,y:40,s:1.35,v:9}];
+var sparks=[],sweats=[],trail=[];
+function pushTrail(x,y){var l=trail[trail.length-1];if(l&&Math.abs(x-l.x)<22){trail[trail.length-1]={x:x,y:y};return;}trail.push({x:x,y:y});if(trail.length>60)trail.shift();}
+function update(dt){
+for(var i=0;i<clouds.length;i++){clouds[i].x+=clouds[i].v*dt;if(clouds[i].x>W+130)clouds[i].x=-140;}
+var rad=st.theta*Math.PI/180,c=Math.cos(rad),fc=st.F*c;
+var stuck=st.playing&&fc<0.02;
+if(stuck)st.shakeT+=dt;else st.shakeT=0;
+if(st.playing){
+if(!stuck){
+var v=34*fc/st.m;st.boxV=v;st.boxX+=v*dt;
+var maxX=W-58;if(st.boxX>maxX)st.boxX=maxX;
+st.s=(st.boxX-START)*S;
+if(st.boxV>1&&st.sinceSpark>0.045){st.sinceSpark=0;sparks.push({x:st.boxX+30,y:GROUND-3,vx:-20-Math.random()*30,vy:-35-Math.random()*45,life:0.7,max:0.7});}
+pushTrail(st.boxX+30,GROUND+6);
+}else{st.boxV=0;
+if(st.sinceSweat>0.5){st.sinceSweat=0;sweats.push({x:0,y:0,vx:0,vy:0,life:1.4,max:1.4});}}
+st.sinceSpark+=dt;st.sinceSweat+=dt;}
+st.phase+=Math.max(st.boxV,0)*dt/24+(stuck?2.2*dt:0);
+for(i=sparks.length-1;i>=0;i--){var p=sparks[i];p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=95*dt;p.life-=dt;if(p.life<=0)sparks.splice(i,1);}
+for(i=sweats.length-1;i>=0;i--){var q=sweats[i];q.vy+=60*dt;q.y+=q.vy*dt;q.life-=dt;if(q.life<=0)sweats.splice(i,1);}
+}
+function cloud(x,y,s){ctx.fillStyle="rgba(255,255,255,.92)";ctx.beginPath();ctx.ellipse(x,y,34*s,15*s,0,0,7);ctx.ellipse(x+26*s,y+5*s,26*s,12*s,0,0,7);ctx.ellipse(x-24*s,y+6*s,22*s,11*s,0,0,7);ctx.fill();}
+function drawBox(){
+var x=st.boxX,y=GROUND-64,w=64,h=46;
+for(var i=0;i<trail.length;i++){var a=(i+1)/trail.length*0.22;ctx.fillStyle="rgba(255,255,255,"+a+")";ctx.beginPath();ctx.arc(trail[i].x,trail[i].y,3,0,7);ctx.fill();}
+var g=ctx.createLinearGradient(0,y,0,y+h);g.addColorStop(0,"#ff9f43");g.addColorStop(1,"#e0761f");
+ctx.fillStyle=g;ctx.strokeStyle="#9c4f0e";ctx.lineWidth=2;
+ctx.beginPath();ctx.roundRect(x,y,w,h,7);ctx.fill();ctx.stroke();
+ctx.strokeStyle="rgba(156,79,14,.55)";ctx.beginPath();ctx.moveTo(x+5,y+5);ctx.lineTo(x+w-5,y+h-5);ctx.moveTo(x+w-5,y+5);ctx.lineTo(x+5,y+h-5);ctx.stroke();
+var wc={x:x+w/2,y:GROUND-9,r:9,rot:st.s*12};
+var rot2={x:x+w-14,y:GROUND-9,r:9,rot:st.s*12};
+[wc,rot2].forEach(function(wl){ctx.fillStyle="#22303f";ctx.beginPath();ctx.arc(wl.x,wl.y,wl.r,0,7);ctx.fill();ctx.strokeStyle="#8fa9cf";ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(wl.x-Math.cos(wl.rot)*wl.r,wl.y-Math.sin(wl.rot)*wl.r);ctx.lineTo(wl.x+Math.cos(wl.rot)*wl.r,wl.y+Math.sin(wl.rot)*wl.r);ctx.stroke();});
+ctx.fillStyle="fff";ctx.font="bold 13px 'Baloo Da 2','Noto Sans Bengali',sans-serif";ctx.textAlign="center";ctx.fillText("বস্তু",x+w/2,y+h/2-2);
+ctx.font="11px 'Baloo Da 2',sans-serif";ctx.fillStyle="#ffe0bd";ctx.fillText(st.m+" kg",x+w/2,y+h/2+12);
+}
+function drawClouds(){for(var i=0;i<clouds.length;i++){cloud(clouds[i].x,clouds[i].y,clouds[i].s);}}
+function drawMan(){
+var stuck=st.playing&&Math.cos(st.theta*Math.PI/180)<0.003;
+var bx=st.boxX,bottomY=GROUND;
+var headY=GROUND-148;
+var shX=bx-46,shY=GROUND-122;
+var shX2=shX+(stuck?Math.sin(st.shakeT*40)*2.5:0);
+if(stuck){
+var b1={x:shX2-4,y:shY+30},b1e={x:shX2-24,y:bottomY};
+var b2={x:shX2+4,y:shY+30},b2e={x:shX2+22,y:bottomY};
+}else if(st.boxV>0.5){
+var sw=Math.sin(st.phase)*11;
+b1={x:shX-2,y:shY+26};b1e={x:shX-12+sw,y:bottomY};
+b2={x:shX+2,y:shY+26};b2e={x:shX+12-sw,y:bottomY};
+}else{b1={x:shX-3,y:shY+26};b1e={x:shX-14,y:bottomY};b2={x:shX+3,y:shY+26};b2e={x:shX+14,y:bottomY};}
+ctx.lineCap="round";ctx.lineWidth=5;ctx.strokeStyle="#3b6ea5";
+ctx.beginPath();ctx.moveTo(b1.x,b1.y);ctx.quadraticCurveTo((b1.x+b1e.x)/2-4,(b1.y+b1e.y)/2,b1e.x,b1e.y-4);ctx.stroke();
+ctx.beginPath();ctx.moveTo(b2.x,b2.y);ctx.quadraticCurveTo((b2.x+b2e.x)/2+4,(b2.y+b2e.y)/2,b2e.x,b2e.y-4);ctx.stroke();
+ctx.lineWidth=7;ctx.strokeStyle="#1e4976";
+ctx.beginPath();ctx.moveTo(shX2,shY+30);ctx.lineTo(shX2,shY);ctx.stroke();
+ctx.fillStyle="#ffd0b0";ctx.strokeStyle="#e8a06b";ctx.lineWidth=2;
+ctx.beginPath();ctx.arc(shX2,headY,15,0,7);ctx.fill();ctx.stroke();
+ctx.fillStyle="#333";ctx.beginPath();ctx.arc(shX2+5,headY-3,1.8,0,7);ctx.fill();
+ctx.strokeStyle="#8a4b2a";ctx.lineWidth=4;
+ctx.beginPath();ctx.moveTo(shX2+12,headY+10);ctx.lineTo(shX2+22,headY+42);ctx.stroke();
+var armT={x:bx-6,y:GROUND-46};
+ctx.lineWidth=5;
+ctx.beginPath();ctx.moveTo(shX2+14,shY+8);ctx.lineTo(armT.x,armT.y);ctx.stroke();
+ctx.fillStyle="#ffd0b0";ctx.beginPath();ctx.arc(armT.x,armT.y,5,0,7);ctx.fill();
+if(stuck){
+ctx.font="bold 15px 'Baloo Da 2','Noto Sans Bengali',sans-serif";
+var msg="হায় হায় নড়ে না!",mw=ctx.measureText(msg).width+20;
+var mx=shX2-24,my=headY-44;
+ctx.fillStyle="rgba(255,255,255,.95)";ctx.strokeStyle="#e8873a";ctx.lineWidth=2;
+ctx.beginPath();ctx.roundRect(mx-mw/2,my,mw,26,12);ctx.fill();ctx.stroke();
+ctx.fillStyle="#b03020";ctx.textAlign="center";ctx.fillText(msg,mx,my+18);
+for(var i=0;i<sweats.length;i++){var q=sweats[i];ctx.fillStyle="rgba(90,190,255,"+Math.min(1,q.life)+")";ctx.beginPath();ctx.arc(shX2-18+i*6,headY-30+q.y,3.5,0,7);ctx.fill();}
+}
+}
+function arrow(x1,y1,x2,y2,color,w,dash){
+ctx.save();ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=w;
+if(dash)ctx.setLineDash([6,5]);
+ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();ctx.setLineDash([]);
+var a=Math.atan2(y2-y1,x2-x1),hs=8+w;
+ctx.beginPath();ctx.moveTo(x2,y2);ctx.lineTo(x2-hs*Math.cos(a-0.45),y2-hs*Math.sin(a-0.45));ctx.lineTo(x2-hs*Math.cos(a+0.45),y2-hs*Math.sin(a+0.45));ctx.closePath();ctx.fill();
+ctx.restore();
+}
+function drawArrows(){
+var rad=st.theta*Math.PI/180,ux=Math.cos(rad),uy=-Math.sin(rad);
+var c=Math.cos(rad),fc=st.F*c;
+var ax=st.boxX+30,ay=GROUND-52,fl=22+st.F*2.4;
+arrow(ax,ay,ax+ux*fl,ay+uy*fl,"#ff4d5e",4,false);
+ctx.fillStyle="#ff4d5e";ctx.font="bold 14px 'Baloo Da 2',sans-serif";ctx.textAlign="left";
+ctx.fillText("F",ax+ux*fl+7,ay+uy*fl+4);
+if(c>0.004){
+arrow(ax,ay,ax+fc*2.4,ay,"#2fd06f",3.5,true);
+ctx.fillStyle="#2fd06f";ctx.fillText("Fcosθ",ax+fc*2.4+6,ay+4);
+}
+if(st.s>0.001){
+arrow(START,GROUND+14,st.boxX+30,GROUND+14,"#4aa3ff",3,false);
+ctx.fillStyle="#4aa3ff";ctx.textAlign="center";ctx.font="bold 13px 'Baloo Da 2',sans-serif";
+ctx.fillText("s = "+st.s.toFixed(1)+" m",(START+st.boxX+30)/2,GROUND+32);
+}
+}
+function drawSparks(){
+if(!sparks.length)return;
+ctx.save();ctx.globalCompositeOperation="lighter";
+for(var i=0;i<sparks.length;i++){var p=sparks[i];ctx.globalAlpha=Math.max(0,p.life/p.max);ctx.fillStyle="#ffd55a";ctx.beginPath();ctx.arc(p.x,p.y,2.6,0,7);ctx.fill();}
+ctx.restore();
+}
+function drawGraph(){
+var WJ=100,px0=W-22,py0=H-26,pw=196,ph=150,px=px0-pw,py=py0-ph;
+ctx.fillStyle="rgba(8,12,22,.88)";ctx.strokeStyle="#24406b";ctx.lineWidth=1.5;
+ctx.beginPath();ctx.roundRect(px,py,pw,ph,10);ctx.fill();ctx.stroke();
+ctx.fillStyle="#ffd55a";ctx.font="bold 12px 'Baloo Da 2','Noto Sans Bengali',sans-serif";ctx.textAlign="left";
+ctx.fillText("সরণ (s) অনুযায়ী কাজ (W)",px+8,py+16);
+var sx=function(sv){return px+10+(sv/40)*(pw-24);};
+var wy=function(wv){return py0-(Math.min(wv,WJ)/WJ)*(ph-10);};
+ctx.strokeStyle="rgba(255,255,255,.12)";ctx.lineWidth=1;
+for(var i=0;i<=40;i+=10){ctx.beginPath();ctx.moveTo(sx(i),py+22);ctx.lineTo(sx(i),py0);ctx.stroke();}
+for(i=0;i<=100;i+=50){ctx.beginPath();ctx.moveTo(px+8,wy(i));ctx.lineTo(px+pw-6,wy(i));ctx.stroke();}
+ctx.strokeStyle="#9fb8dd";ctx.lineWidth=1.5;
+ctx.beginPath();ctx.moveTo(px+8,py+20);ctx.lineTo(px+8,py0);ctx.lineTo(px+pw-4,py0);ctx.stroke();
+ctx.fillStyle="#8fa9cf";ctx.font="10px 'Baloo Da 2',sans-serif";ctx.textAlign="center";
+ctx.fillText("0",sx(0),py0+12);ctx.fillText("40",sx(40),py0+12);ctx.textAlign="left";
+ctx.fillText("100 জুল",px-2,py+8);ctx.fillText("W–s গ্রাফ",px+8,py0+12);
+var c=Math.cos(st.theta*Math.PI/180),sNow=st.s,wNow=st.F*sNow*c;
+ctx.strokeStyle="#ffd55a";ctx.lineWidth=2.5;ctx.beginPath();
+ctx.moveTo(sx(0),wy(0));ctx.lineTo(sx(sNow),wy(wNow));ctx.stroke();
+ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(sx(sNow),wy(wNow),4,0,7);ctx.fill();
+ctx.fillStyle="#7df0a2";ctx.font="bold 11px 'Baloo Da 2',sans-serif";ctx.textAlign="right";
+ctx.fillText("s="+sNow.toFixed(1)+" মি",px+pw-8,py+30);
+ctx.fillText("W="+wNow.toFixed(1)+" জুল",px+pw-8,py+44);
+}
+function draw(){
+var g=ctx.createLinearGradient(0,0,0,GROUND);g.addColorStop(0,"#7ec8ff");g.addColorStop(1,"#e8f7ff");
+ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ctx.save();ctx.translate(88,64);ctx.rotate(performance.now()/60000*Math.PI*2);
+ctx.strokeStyle="rgba(255,200,60,.55)";ctx.lineWidth=3;
+for(var i=0;i<8;i++){ctx.rotate(Math.PI/4);ctx.beginPath();ctx.moveTo(44,0);ctx.lineTo(58,0);ctx.stroke();}
+ctx.restore();
+ctx.fillStyle="#ffd54a";ctx.beginPath();ctx.arc(88,64,34,0,7);ctx.fill();
+ctx.fillStyle="rgba(255,180,40,.35)";ctx.beginPath();ctx.arc(88,64,44,0,7);ctx.fill();
+drawClouds();
+ctx.fillStyle="#3fae5a";ctx.fillRect(0,GROUND,W,H-GROUND);
+ctx.fillStyle="#57c877";ctx.fillRect(0,GROUND,W,4);
+ctx.strokeStyle="rgba(0,0,0,.18)";ctx.lineWidth=2;
+ctx.beginPath();ctx.arc(st.boxX+30,GROUND+3,34,Math.PI,0);ctx.stroke();
+drawBox();
+drawMan();
+drawArrows();
+drawSparks();
+drawGraph();
+}
+var last=0;
+function frame(t){
+var dt=Math.min(0.05,(t-last)/1000||0.016);last=t;
+update(dt);draw();syncReadout();
+requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+var thS=document.getElementById("thS"),fS=document.getElementById("fS"),mS=document.getElementById("mS");
+var thO=document.getElementById("thO"),fO=document.getElementById("fO"),mO=document.getElementById("mO");
+var playBtn=document.getElementById("playBtn"),resetBtn=document.getElementById("resetBtn");
+var sVal=document.getElementById("sVal"),wVal=document.getElementById("wVal"),cosVal=document.getElementById("cosVal"),ebar=document.getElementById("ebar");
+function setTh(v){thS.value=v;st.theta=+v;thO.textContent=v+"°";}
+function setF(v){fS.value=v;st.F=+v;fO.textContent=v+" N";}
+function setM(v){mS.value=v;st.m=+v;mO.textContent=v+" kg";}
+thS.addEventListener("input",function(){st.theta=+thS.value;thO.textContent=thS.value+"°";clearExp();});
+fS.addEventListener("input",function(){st.F=+fS.value;fO.textContent=fS.value+" N";clearExp();});
+mS.addEventListener("input",function(){st.m=+mS.value;mO.textContent=mS.value+" kg";clearExp();});
+function clearExp(){var bs=document.querySelectorAll(".exps button");for(var i=0;i<bs.length;i++)bs[i].classList.remove("active");}
+playBtn.addEventListener("click",function(){st.playing=!st.playing;playBtn.textContent=st.playing?"⏸ পজ":"▶ চালাও";playBtn.classList.toggle("playing",st.playing);});
+resetBtn.addEventListener("click",function(){resetSim();playBtn.textContent="▶ চালাও";playBtn.classList.remove("playing");});
+var expBtns=document.querySelectorAll(".exps button");
+for(var i=0;i<expBtns.length;i++){(function(b){b.addEventListener("click",function(){clearExp();b.classList.add("active");setTh(b.getAttribute("data-th"));setF(b.getAttribute("data-f"));if(b.getAttribute("data-stuck"))setM(10);st.playing=true;playBtn.textContent="⏸ পজ";playBtn.classList.add("playing");});})(expBtns[i]);}
+function syncReadout(){
+var c=Math.cos(st.theta*Math.PI/180),Wv=st.F*st.s*c;
+sVal.innerHTML=st.s.toFixed(1)+' <small>মি.</small>';
+wVal.innerHTML=Math.round(Wv*10)/10+' <small>জুল</small>';
+cosVal.textContent="cos"+st.theta+"° = "+c.toFixed(2);
+ebar.style.width=Math.min(Wv*2,100)+"%";
+}
+document.querySelectorAll(".opt").forEach(function(o){o.addEventListener("click",function(){
+var fb=document.getElementById("quizFb");
+o.classList.remove("wrong");fb.classList.remove("no");
+if(o.hasAttribute("data-ok")){o.classList.add("correct");fb.textContent="✅ সঠিক! ৯০°-এ cosθ = 0, তাই W = F·s·0 = 0 জুল।";fb.classList.add("ok");fb.classList.remove("no");}
+else{o.classList.add("wrong");o.classList.remove("correct");fb.textContent="❌ ভুল — ৯০°-এ cosθ = 0, তাই কাজ শূন্য। “ক) ০ জুল” সঠিক উত্তর।";fb.classList.add("no");fb.classList.remove("ok");}
+document.querySelectorAll(".opt").forEach(function(x){if(x!==o)x.classList.remove("correct","wrong");});
+});});
+syncReadout();
+})();
+</script>
+</html>

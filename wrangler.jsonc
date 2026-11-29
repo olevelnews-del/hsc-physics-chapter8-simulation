@@ -1,0 +1,8 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "hsc-physics-chapter8-simulation",
+  "compatibility_date": "2024-11-29",
+  "assets": {
+    "directory": "."
+  }
+}
