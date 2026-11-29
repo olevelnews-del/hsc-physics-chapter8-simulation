@@ -1,0 +1,722 @@
+<!DOCTYPE html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@600;700;800&family=Noto+Sans+Bengali:wght@400;500;700&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box} body{margin:0;background:#fff7ef;font-family:'Noto Sans Bengali',sans-serif;color:#1a1a2e}
+.page{max-width:920px;margin:0 auto;padding:16px 24px 28px;background:#fff;border:3px solid #ff9a8a;border-radius:14px}
+h3{font-family:'Baloo Da 2',sans-serif;font-size:17px;margin:14px 0 8px;color:#fff;display:inline-block;padding:5px 14px;border-radius:999px}
+h3.c1{background:#0a5a7a} h3.c2{background:#b00020} h3.c3{background:#1a9a5a}
+.cols{display:flex;gap:14px} .sol{flex:1.35;background:#f7fff7;border:2px solid #1a9a5a;border-radius:10px;padding:12px;font-size:16px;line-height:1.85}
+.given{flex:1;background:#eef6ff;border:2px solid #4aa3df;border-radius:10px;padding:12px;font-size:15px;line-height:1.75}
+.formula{background:#fff3b0;border-radius:6px;padding:2px 8px;display:inline-block}
+.home{background:linear-gradient(135deg,#ffd6e8,#ffeef5);border:2px solid #e887a0;border-radius:12px;padding:12px 14px;margin-top:16px}
+.home h3{background:#b00020;margin:0 0 6px} .home p{font-size:16px;line-height:1.8;margin:6px 0}
+hr{border:none;border-top:2px dashed #ffb0a0;margin:16px 0}
+@media(max-width:640px){.cols{flex-direction:column}}
+
+/* Simulation Styles (Additive & Responsive) */
+.sim-box{margin-top:12px;background:#fcfdff;border:1.5px solid #cbd5e1;border-radius:12px;padding:12px;box-shadow:0 2px 6px rgba(26,26,46,0.04)}
+.sim-header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;padding-bottom:8px;border-bottom:1px dashed #cbd5e1}
+.sim-title{font-family:'Baloo Da 2',sans-serif;font-size:15px;font-weight:700;color:#0a5a7a}
+.sim-badge{font-size:12px;background:#eef6ff;color:#0a5a7a;border:1px solid #93c5fd;border-radius:999px;padding:2px 10px;font-weight:700}
+.sim-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:12px;align-items:start}
+.sim-stage-wrap{background:#ffffff;border:1px solid #e2e8f0;border-radius:10px;padding:8px;overflow:hidden}
+.sim-canvas{display:block;width:100%;height:auto;border-radius:8px;background:#f8fafc}
+.sim-readout{margin-top:8px;display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:6px;font-size:13px}
+.sim-stat{background:#f1f5f9;border-radius:8px;padding:6px 8px;line-height:1.4}
+.sim-stat strong{display:block;font-size:11.5px;color:#475569}
+.sim-stat span{font-weight:700;color:#0f172a}
+.sim-controls{background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:10px}
+.sim-ctrl{display:flex;flex-direction:column;gap:4px;font-size:13.5px}
+.sim-ctrl-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.sim-ctrl label{font-weight:700;color:#1e293b}
+.sim-num{width:76px;padding:3px 6px;border:1px solid #94a3b8;border-radius:6px;font-family:inherit;font-size:13px;text-align:right;background:#fff}
+.sim-range{width:100%;accent-color:#0a5a7a;cursor:pointer;margin:0}
+.sim-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px}
+.sim-btn{border:none;border-radius:8px;padding:7px 12px;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;background:#0a5a7a;color:#fff;transition:opacity 0.15s}
+.sim-btn:hover{opacity:0.9}
+.sim-btn.secondary{background:#e2e8f0;color:#1e293b}
+.sim-warn{font-size:12.5px;color:#b00020;background:#fff1f2;border:1px solid #fecdd3;border-radius:8px;padding:6px 8px;display:none}
+.sim-warn.show{display:block}
+[data-sim-val]{font-weight:700}
+@media(max-width:760px){.sim-grid{grid-template-columns:1fr}}
+@media(max-width:420px){.page{padding:12px 12px 22px}.sim-box{padding:10px}.sim-num{width:68px}}
+</style></head><body><div class="page">
+<h3 class="c1">উদাহরণ-5.5: <span data-sim-val="ex55-mg-q">250</span> N ওজনের এক ব্যক্তি খাড়া মই বেয়ে সিঁড়ি উঠতে <span data-sim-val="ex55-w-q">2000</span> J কাজ সম্পন্ন করে। মইয়ের দৈর্ঘ্য কত?</h3>
+<div class="cols"><div class="sol">ধরি, মইয়ের দৈর্ঘ্য = h<br>আমরা জানি, W = Fh<br>বা, W = mgh<br>∴ h = <span class="formula">W / mg</span><br>= <span data-sim-val="ex55-w">2000</span> J / <span data-sim-val="ex55-mg">250</span> N<br>= <span data-sim-val="ex55-h">8</span> m<br>∴ মইয়ের উচ্চতা <span data-sim-val="ex55-h-ans">8</span> m ।</div>
+<div class="given"><b>এখানে,</b><br>কাজ, W = <span data-sim-val="ex55-w-giv">2000</span> J<br>ওজন, mg = <span data-sim-val="ex55-mg-giv">250</span> N<br>উচ্চতা, h = ?</div></div>
+
+<div class="sim-box" id="sim-ex55">
+  <div class="sim-header">
+    <span class="sim-title">সিমুলেশন ৫.৫: কাজ (W) ও ওজন (mg) থেকে উচ্চতা (h)</span>
+    <span class="sim-badge">h = W / mg</span>
+  </div>
+  <div class="sim-grid">
+    <div class="sim-stage-wrap">
+      <canvas class="sim-canvas" id="canvas-ex55" width="440" height="250" aria-label="উদাহরণ ৫.৫ সিমুলেশন"></canvas>
+      <div class="sim-readout">
+        <div class="sim-stat"><strong>কাজ (W)</strong><span id="ro-ex55-w">2000 J</span></div>
+        <div class="sim-stat"><strong>ওজন (mg)</strong><span id="ro-ex55-mg">250 N</span></div>
+        <div class="sim-stat"><strong>উচ্চতা (h)</strong><span id="ro-ex55-h">8.00 m</span></div>
+      </div>
+    </div>
+    <div class="sim-controls">
+      <div class="sim-ctrl">
+        <div class="sim-ctrl-top"><label for="rng-ex55-w">কাজ, W (J)</label><input class="sim-num" type="number" id="num-ex55-w" min="0" max="10000" step="50" value="2000"></div>
+        <input class="sim-range" type="range" id="rng-ex55-w" min="0" max="10000" step="50" value="2000">
+      </div>
+      <div class="sim-ctrl">
+        <div class="sim-ctrl-top"><label for="rng-ex55-mg">ওজন, mg (N)</label><input class="sim-num" type="number" id="num-ex55-mg" min="0" max="1000" step="10" value="250"></div>
+        <input class="sim-range" type="range" id="rng-ex55-mg" min="0" max="1000" step="10" value="250">
+      </div>
+      <div class="sim-warn" id="warn-ex55">ওজন (mg = 0 N) হলে h = W / mg সংজ্ঞায়িত নয়।</div>
+      <div class="sim-actions">
+        <button class="sim-btn" type="button" id="btn-ex55-play">পুনরায় চালান</button>
+        <button class="sim-btn secondary" type="button" id="btn-ex55-stop">বন্ধ করুন</button>
+        <button class="sim-btn secondary" type="button" id="btn-ex55-reset">রিসেট</button>
+      </div>
+    </div>
+  </div>
+</div><hr>
+
+<h3 class="c2">উদাহরণ-5.6: একটি কাঠের ব্লককে অনুভূমিকের সাথে <span data-sim-val="ex56-th-q">30</span>° কোণে <span data-sim-val="ex56-f-q">40</span> N বল দ্বারা মেঝের উপর দিয়ে টানা হচ্ছে। ঘর্ষণজনিত বল <span data-sim-val="ex56-fmag-q">8</span> N এবং ব্লকটির সরণ <span data-sim-val="ex56-s-q">5</span> m হলে (ক) প্রযুক্ত বল দ্বারা কৃতকাজ (খ) ঘর্ষণ বল দ্বারা কৃতকাজ (গ) নিট কাজ কত হবে?</h3>
+<div class="cols"><div class="sol"><b>(ক) প্রযুক্ত বল দ্বারা কৃতকাজ,</b> W = F s cos θ<br>= (<span data-sim-val="ex56-f-a">40</span> × <span data-sim-val="ex56-s-a">5</span> × cos <span data-sim-val="ex56-th-a">30</span>°) J<br>= <span data-sim-val="ex56-wa">173.21</span> J<br><br><b>(খ) এখানে ঘর্ষণ বল,</b> f = − <span data-sim-val="ex56-fmag-b">8</span> N [∵ বল সরণের বিপরীতমুখী]<br>∴ W = Ff<br>= (<span data-sim-val="ex56-f-b">40</span> × − <span data-sim-val="ex56-fmag-b2">8</span>) J<br>= <span data-sim-val="ex56-wb">− 320</span> J<br><br><b>(গ) সরণের নীট বল =</b> F cos θ − f<br>∴ ΣF = (<span data-sim-val="ex56-f-c">40</span> cos <span data-sim-val="ex56-th-c">30</span>° − <span data-sim-val="ex56-fmag-c">8</span>) N = <span data-sim-val="ex56-fnet">26.64</span> N<br>∴ কৃতকাজ, W = ΣF × s = (<span data-sim-val="ex56-fnet-2">26.64</span> × <span data-sim-val="ex56-s-c">5</span>) J = <span data-sim-val="ex56-wnet">133.2</span> J</div>
+<div class="given"><b>এখানে,</b><br>প্রযুক্ত বল, F = <span data-sim-val="ex56-f-giv">40</span> N<br>ঘর্ষণ বল, f = − <span data-sim-val="ex56-fmag-giv">8</span> N<br>সরণ, s = <span data-sim-val="ex56-s-giv">5</span> m<br>মধ্যবর্তী কোণ, θ = <span data-sim-val="ex56-th-giv">30</span>°<br>কৃতকাজ = ?</div></div>
+
+<div class="sim-box" id="sim-ex56">
+  <div class="sim-header">
+    <span class="sim-title">সিমুলেশন ৫.৬: কোণে প্রযুক্ত বল, ঘর্ষণ ও নিট কাজ</span>
+    <span class="sim-badge">W = Fs cos θ</span>
+  </div>
+  <div class="sim-grid">
+    <div class="sim-stage-wrap">
+      <canvas class="sim-canvas" id="canvas-ex56" width="440" height="250" aria-label="উদাহরণ ৫.৬ সিমুলেশন"></canvas>
+      <div class="sim-readout">
+        <div class="sim-stat"><strong>(ক) প্রযুক্ত বলের কাজ</strong><span id="ro-ex56-wa">173.21 J</span></div>
+        <div class="sim-stat"><strong>(খ) ঘর্ষণের কাজ (−f·s)</strong><span id="ro-ex56-wb">-40.00 J</span></div>
+        <div class="sim-stat"><strong>(গ) নিট কাজ (W_net)</strong><span id="ro-ex56-wnet">133.20 J</span></div>
+      </div>
+    </div>
+    <div class="sim-controls">
+      <div class="sim-ctrl">
+        <div class="sim-ctrl-top"><label for="rng-ex56-f">প্রযুক্ত বল, F (N)</label><input class="sim-num" type="number" id="num-ex56-f" min="0" max="150" step="1" value="40"></div>
+        <input class="sim-range" type="range" id="rng-ex56-f" min="0" max="150" step="1" value="40">
+      </div>
+      <div class="sim-ctrl">
+        <div class="sim-ctrl-top"><label for="rng-ex56-th">কোণ, θ (ডিগ্রি)</label><input class="sim-num" type="number" id="num-ex56-th" min="0" max="90" step="1" value="30"></div>
+        <input class="sim-range" type="range" id="rng-ex56-th" min="0" max="90" step="1" value="30">
+      </div>
+      <div class="sim-ctrl">
+        <div class="sim-ctrl-top"><label for="rng-ex56-fmag">ঘর্ষণ মান, f (N)</label><input class="sim-num" type="number" id="num-ex56-fmag" min="0" max="100" step="1" value="8"></div>
+        <input class="sim-range" type="range" id="rng-ex56-fmag" min="0" max="100" step="1" value="8">
+      </div>
+      <div class="sim-ctrl">
+        <div class="sim-ctrl-top"><label for="rng-ex56-s">সরণ, s (m)</label><input class="sim-num" type="number" id="num-ex56-s" min="0" max="20" step="0.5" value="5"></div>
+        <input class="sim-range" type="range" id="rng-ex56-s" min="0" max="20" step="0.5" value="5">
+      </div>
+      <div class="sim-actions">
+        <button class="sim-btn" type="button" id="btn-ex56-play">পুনরায় চালান</button>
+        <button class="sim-btn secondary" type="button" id="btn-ex56-stop">বন্ধ করুন</button>
+        <button class="sim-btn secondary" type="button" id="btn-ex56-reset">রিসেট</button>
+      </div>
+    </div>
+  </div>
+</div><hr>
+
+<h3 class="c3">উদাহরণ-5.7: অনুভূমিকের সাথে <span data-sim-val="ex57-a-q">60</span>° কোণে <span data-sim-val="ex57-s-q">5</span> m লম্বা ঘর্ষণযুক্ত হেলানো তল বরাবর <span data-sim-val="ex57-m-q">10</span> kg ভরের বস্তুকে উপরে তুলতে কত কাজ করতে হবে?</h3>
+<div class="cols"><div class="sol">আমরা জানি,<br>হেলানো তল বেয়ে তুলতে কৃতকাজ,<br>W = mg s sin α<br>= <span data-sim-val="ex57-m">10</span> kg × <span data-sim-val="ex57-g">9.8</span> ms<sup>-2</sup> × <span data-sim-val="ex57-s">5</span> m × sin <span data-sim-val="ex57-a">60</span>°<br>= <span data-sim-val="ex57-w">424.35</span> J<br>∴ নির্ণেয় কৃতকাজ <span data-sim-val="ex57-w-ans">424.35</span> J ।</div>
+<div class="given"><b>এখানে,</b><br>হেলানো কোণ, α = <span data-sim-val="ex57-a-giv">60</span>°<br>সরণ, s = <span data-sim-val="ex57-s-giv">5</span> m<br>অভিকর্ষজ ত্বরণ, g = <span data-sim-val="ex57-g-giv">9.8</span> ms<sup>-2</sup><br>ভর, m = <span data-sim-val="ex57-m-giv">10</span> kg<br>কৃতকাজ, W = ?</div></div>
+
+<div class="sim-box" id="sim-ex57">
+  <div class="sim-header">
+    <span class="sim-title">সিমুলেশন ৫.৭: হেলানো তল বেয়ে বস্তু তোলার কাজ</span>
+    <span class="sim-badge">W = mg s sin α</span>
+  </div>
+  <div class="sim-grid">
+    <div class="sim-stage-wrap">
+      <canvas class="sim-canvas" id="canvas-ex57" width="440" height="250" aria-label="উদাহরণ ৫.৭ সিমুলেশন"></canvas>
+      <div class="sim-readout">
+        <div class="sim-stat"><strong>উল্লম্ব উচ্চতা (s sin α)</strong><span id="ro-ex57-h">4.33 m</span></div>
+        <div class="sim-stat"><strong>কৃতকাজ (W)</strong><span id="ro-ex57-w">424.35 J</span></div>
+      </div>
+    </div>
+    <div class="sim-controls">
+      <div class="sim-ctrl">
+        <div class="sim-ctrl-top"><label for="rng-ex57-m">ভর, m (kg)</label><input class="sim-num" type="number" id="num-ex57-m" min="0" max="100" step="1" value="10"></div>
+        <input class="sim-range" type="range" id="rng-ex57-m" min="0" max="100" step="1" value="10">
+      </div>
+      <div class="sim-ctrl">
+        <div class="sim-ctrl-top"><label for="rng-ex57-a">কোণ, α (ডিগ্রি)</label><input class="sim-num" type="number" id="num-ex57-a" min="0" max="85" step="1" value="60"></div>
+        <input class="sim-range" type="range" id="rng-ex57-a" min="0" max="85" step="1" value="60">
+      </div>
+      <div class="sim-ctrl">
+        <div class="sim-ctrl-top"><label for="rng-ex57-s">দৈর্ঘ্য/সরণ, s (m)</label><input class="sim-num" type="number" id="num-ex57-s" min="0" max="20" step="0.5" value="5"></div>
+        <input class="sim-range" type="range" id="rng-ex57-s" min="0" max="20" step="0.5" value="5">
+      </div>
+      <div class="sim-ctrl">
+        <div class="sim-ctrl-top"><label for="rng-ex57-g">অভিকর্ষজ ত্বরণ, g (ms⁻²)</label><input class="sim-num" type="number" id="num-ex57-g" min="1" max="25" step="0.1" value="9.8"></div>
+        <input class="sim-range" type="range" id="rng-ex57-g" min="1" max="25" step="0.1" value="9.8">
+      </div>
+      <div class="sim-actions">
+        <button class="sim-btn" type="button" id="btn-ex57-play">পুনরায় চালান</button>
+        <button class="sim-btn secondary" type="button" id="btn-ex57-stop">বন্ধ করুন</button>
+        <button class="sim-btn secondary" type="button" id="btn-ex57-reset">রিসেট</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="home"><h3>✍️ বাড়ির কাজ</h3><p>সুষম বৃত্তীয় গতিতে ঘূর্ণনশীল কোনো বস্তুর উপর কেন্দ্রমুখী বল দ্বারা কৃতকাজ শূন্য— ব্যাখ্যা করো।</p></div>
+
+<div class="sim-box" id="sim-hw">
+  <div class="sim-header">
+    <span class="sim-title">সিমুলেশন (বাড়ির কাজ): সুষম বৃত্তীয় গতিতে কেন্দ্রমুখী বল ও কাজ</span>
+    <span class="sim-badge">θ = 90° ⇒ W = 0</span>
+  </div>
+  <div class="sim-grid">
+    <div class="sim-stage-wrap">
+      <canvas class="sim-canvas" id="canvas-hw" width="440" height="250" aria-label="বাড়ির কাজ সিমুলেশন"></canvas>
+      <div class="sim-readout">
+        <div class="sim-stat"><strong>বল ও সরণের কোণ</strong><span id="ro-hw-ang">90°</span></div>
+        <div class="sim-stat"><strong>কেন্দ্রমুখী বলের কাজ</strong><span id="ro-hw-w">0.00 J</span></div>
+      </div>
+    </div>
+    <div class="sim-controls">
+      <div class="sim-ctrl">
+        <div class="sim-ctrl-top"><label for="rng-hw-v">দ্রুতি, v (m/s)</label><input class="sim-num" type="number" id="num-hw-v" min="0" max="20" step="0.5" value="4"></div>
+        <input class="sim-range" type="range" id="rng-hw-v" min="0" max="20" step="0.5" value="4">
+      </div>
+      <div class="sim-ctrl">
+        <div class="sim-ctrl-top"><label for="rng-hw-r">ব্যাসার্ধ, r (m)</label><input class="sim-num" type="number" id="num-hw-r" min="1" max="10" step="0.5" value="3"></div>
+        <input class="sim-range" type="range" id="rng-hw-r" min="1" max="10" step="0.5" value="3">
+      </div>
+      <div class="sim-actions">
+        <button class="sim-btn" type="button" id="btn-hw-toggle">বিরতি / চালু</button>
+        <button class="sim-btn secondary" type="button" id="btn-hw-stop">বন্ধ করুন</button>
+        <button class="sim-btn secondary" type="button" id="btn-hw-reset">রিসেট</button>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<script>
+(function(){
+  function fmt(n, d){
+    if (!Number.isFinite(n)) return '—';
+    const r = Number(n.toFixed(d));
+    return Object.is(r, -0) ? (0).toFixed(d) : r.toFixed(d);
+  }
+  function fmtClean(n, d){
+    if (!Number.isFinite(n)) return '—';
+    const r = Number(n.toFixed(d));
+    const clean = Object.is(r, -0) ? 0 : r;
+    return String(clean);
+  }
+  function setVal(key, text){
+    document.querySelectorAll('[data-sim-val="' + key + '"]').forEach(function(el){
+      el.textContent = text;
+    });
+  }
+  function clamp(v, min, max){
+    if (!Number.isFinite(v)) return min;
+    return Math.min(max, Math.max(min, v));
+  }
+  function drawArrow(ctx, x1, y1, x2, y2, color, label){
+    ctx.save();
+    ctx.strokeStyle = color;
+    ctx.fillStyle = color;
+    ctx.lineWidth = 2.2;
+    ctx.beginPath();
+    ctx.moveTo(x1, y1);
+    ctx.lineTo(x2, y2);
+    ctx.stroke();
+    const ang = Math.atan2(y2 - y1, x2 - x1);
+    const head = 8;
+    ctx.beginPath();
+    ctx.moveTo(x2, y2);
+    ctx.lineTo(x2 - head * Math.cos(ang - Math.PI / 6), y2 - head * Math.sin(ang - Math.PI / 6));
+    ctx.lineTo(x2 - head * Math.cos(ang + Math.PI / 6), y2 - head * Math.sin(ang + Math.PI / 6));
+    ctx.closePath();
+    ctx.fill();
+    if (label){
+      ctx.font = 'bold 12px "Noto Sans Bengali", sans-serif';
+      ctx.fillText(label, x2 + 5 * Math.cos(ang + 0.3), y2 + 5 * Math.sin(ang + 0.3) - 3);
+    }
+    ctx.restore();
+  }
+  function syncPair(rngId, numId, min, max, onChange){
+    const rng = document.getElementById(rngId);
+    const num = document.getElementById(numId);
+    rng.addEventListener('input', function(){
+      const v = clamp(parseFloat(rng.value), min, max);
+      num.value = v;
+      onChange(v);
+    });
+    num.addEventListener('change', function(){
+      const v = clamp(parseFloat(num.value), min, max);
+      num.value = v;
+      rng.value = v;
+      onChange(v);
+    });
+  }
+
+  /* --- Simulation 5.5 --- */
+  (function(){
+    const init = { w: 2000, mg: 250 };
+    const state = { w: init.w, mg: init.mg, phase: 1, animating: true, lastTs: 0 };
+    const canvas = document.getElementById('canvas-ex55');
+    const ctx = canvas.getContext('2d');
+    const warn = document.getElementById('warn-ex55');
+
+    function calc(){
+      const valid = state.mg > 0;
+      const h = valid ? state.w / state.mg : NaN;
+      warn.classList.toggle('show', !valid);
+
+      setVal('ex55-w', fmtClean(state.w, 2));
+      setVal('ex55-w-q', fmtClean(state.w, 2));
+      setVal('ex55-w-giv', fmtClean(state.w, 2));
+      setVal('ex55-mg', fmtClean(state.mg, 2));
+      setVal('ex55-mg-q', fmtClean(state.mg, 2));
+      setVal('ex55-mg-giv', fmtClean(state.mg, 2));
+
+      const hStr = valid ? fmtClean(h, 2) : '—';
+      setVal('ex55-h', hStr);
+      setVal('ex55-h-ans', hStr);
+
+      document.getElementById('ro-ex55-w').textContent = fmtClean(state.w, 2) + ' J';
+      document.getElementById('ro-ex55-mg').textContent = fmtClean(state.mg, 2) + ' N';
+      document.getElementById('ro-ex55-h').textContent = valid ? fmt(h, 2) + ' m' : 'অসংজ্ঞায়িত';
+      return { valid, h };
+    }
+
+    function draw(){
+      const { valid, h } = calc();
+      const Wc = canvas.width, Hc = canvas.height;
+      ctx.clearRect(0, 0, Wc, Hc);
+
+      const groundY = Hc - 30;
+      const topY = 30;
+      const maxSpan = groundY - topY;
+      ctx.fillStyle = '#e2e8f0';
+      ctx.fillRect(20, groundY, Wc - 40, 8);
+
+      // Continuous dynamic scale based on h so increasing W or decreasing mg visibly grows h
+      const scaleMaxH = valid ? Math.max(10, Math.ceil((h * 1.25) / 5) * 5) : 10;
+      const targetHeightPx = valid ? (h / scaleMaxH) * maxSpan : 0;
+      const curHeightPx = targetHeightPx * state.phase;
+
+      const ladderX = 135;
+      ctx.strokeStyle = '#64748b';
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(ladderX - 14, groundY);
+      ctx.lineTo(ladderX - 14, topY);
+      ctx.moveTo(ladderX + 14, groundY);
+      ctx.lineTo(ladderX + 14, topY);
+      ctx.stroke();
+
+      ctx.lineWidth = 2;
+      for (let y = groundY - 14; y > topY; y -= 14){
+        ctx.beginPath();
+        ctx.moveTo(ladderX - 14, y);
+        ctx.lineTo(ladderX + 14, y);
+        ctx.stroke();
+      }
+
+      // Target height guide line
+      if (valid){
+        ctx.save();
+        ctx.strokeStyle = '#0284c7';
+        ctx.setLineDash([4, 4]);
+        ctx.beginPath();
+        ctx.moveTo(ladderX + 18, groundY - targetHeightPx);
+        ctx.lineTo(240, groundY - targetHeightPx);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // Vertical height bracket & label
+      ctx.strokeStyle = '#0a5a7a';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(232, groundY);
+      ctx.lineTo(232, groundY - curHeightPx);
+      ctx.stroke();
+
+      const personY = groundY - curHeightPx;
+      ctx.fillStyle = '#0a5a7a';
+      ctx.font = 'bold 13px "Noto Sans Bengali", sans-serif';
+      ctx.fillText('h = ' + (valid ? fmt(h, 2) + ' m' : '—') + ' (স্কেল: ' + scaleMaxH + ' m)', 242, Math.max(46, groundY - Math.max(20, targetHeightPx / 2)));
+      ctx.fillStyle = '#475569';
+      ctx.font = '12px "Noto Sans Bengali", sans-serif';
+      ctx.fillText('W / mg = ' + fmtClean(state.w, 0) + ' / ' + fmtClean(state.mg, 0), 242, 26);
+
+      // Climber marker moving continuously along height
+      ctx.fillStyle = '#b00020';
+      ctx.beginPath();
+      ctx.arc(ladderX, personY - 12, 8, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillRect(ladderX - 6, personY - 4, 12, 14);
+    }
+
+    function tick(ts){
+      if (!state.animating) return;
+      if (!state.lastTs) state.lastTs = ts;
+      const dt = Math.min(0.05, (ts - state.lastTs) / 1000);
+      state.lastTs = ts;
+      state.phase += dt * 0.85;
+      if (state.phase > 1) state.phase = 0;
+      draw();
+      requestAnimationFrame(tick);
+    }
+
+    function setInputs(w, mg){
+      document.getElementById('rng-ex55-w').value = w;
+      document.getElementById('num-ex55-w').value = w;
+      document.getElementById('rng-ex55-mg').value = mg;
+      document.getElementById('num-ex55-mg').value = mg;
+    }
+
+    syncPair('rng-ex55-w', 'num-ex55-w', 0, 10000, function(v){ state.w = v; state.phase = 1; draw(); });
+    syncPair('rng-ex55-mg', 'num-ex55-mg', 0, 1000, function(v){ state.mg = v; state.phase = 1; draw(); });
+    document.getElementById('btn-ex55-play').addEventListener('click', function(){
+      state.phase = 0; state.lastTs = 0; state.animating = true;
+    });
+    document.getElementById('btn-ex55-stop').addEventListener('click', function(){
+      state.animating = false;
+    });
+    document.getElementById('btn-ex55-reset').addEventListener('click', function(){
+      state.w = init.w; state.mg = init.mg; state.phase = 1; state.lastTs = 0; state.animating = true;
+      setInputs(init.w, init.mg);
+      draw();
+    });
+    draw();
+    requestAnimationFrame(tick);
+  })();
+
+  /* --- Simulation 5.6 --- */
+  (function(){
+    const init = { f: 40, th: 30, fmag: 8, s: 5 };
+    const state = { f: init.f, th: init.th, fmag: init.fmag, s: init.s, phase: 1, animating: true, lastTs: 0 };
+    const canvas = document.getElementById('canvas-ex56');
+    const ctx = canvas.getContext('2d');
+
+    function calc(){
+      const rad = state.th * Math.PI / 180;
+      const wa = state.f * state.s * Math.cos(rad);
+      const wb = -state.fmag * state.s;
+      const fnet = state.f * Math.cos(rad) - state.fmag;
+      const wnet = fnet * state.s;
+
+      setVal('ex56-f-a', fmtClean(state.f, 2));
+      setVal('ex56-f-b', fmtClean(state.f, 2));
+      setVal('ex56-f-c', fmtClean(state.f, 2));
+      setVal('ex56-f-q', fmtClean(state.f, 2));
+      setVal('ex56-f-giv', fmtClean(state.f, 2));
+
+      setVal('ex56-s-a', fmtClean(state.s, 2));
+      setVal('ex56-s-c', fmtClean(state.s, 2));
+      setVal('ex56-s-q', fmtClean(state.s, 2));
+      setVal('ex56-s-giv', fmtClean(state.s, 2));
+
+      setVal('ex56-th-a', fmtClean(state.th, 1));
+      setVal('ex56-th-c', fmtClean(state.th, 1));
+      setVal('ex56-th-q', fmtClean(state.th, 1));
+      setVal('ex56-th-giv', fmtClean(state.th, 1));
+
+      setVal('ex56-fmag-b', fmtClean(state.fmag, 2));
+      setVal('ex56-fmag-b2', fmtClean(state.fmag, 2));
+      setVal('ex56-fmag-c', fmtClean(state.fmag, 2));
+      setVal('ex56-fmag-q', fmtClean(state.fmag, 2));
+      setVal('ex56-fmag-giv', fmtClean(state.fmag, 2));
+
+      setVal('ex56-wa', fmt(wa, 2));
+      setVal('ex56-wb', fmtClean(wb, 2));
+      setVal('ex56-fnet', fmt(fnet, 2));
+      setVal('ex56-fnet-2', fmt(fnet, 2));
+      setVal('ex56-wnet', fmtClean(wnet, 2));
+
+      document.getElementById('ro-ex56-wa').textContent = fmt(wa, 2) + ' J';
+      document.getElementById('ro-ex56-wb').textContent = fmt(wb, 2) + ' J';
+      document.getElementById('ro-ex56-wnet').textContent = fmt(wnet, 2) + ' J';
+      return { rad, wa, wb, fnet, wnet };
+    }
+
+    function draw(){
+      const { rad, wa, wnet } = calc();
+      const Wc = canvas.width, Hc = canvas.height;
+      ctx.clearRect(0, 0, Wc, Hc);
+
+      const floorY = Hc - 44;
+      ctx.fillStyle = '#e2e8f0';
+      ctx.fillRect(16, floorY, Wc - 32, 8);
+
+      const startX = 56;
+      const trackWidth = Wc - 110;
+      const scaleMaxS = Math.max(10, Math.ceil((state.s * 1.2) / 5) * 5);
+      const targetPx = (state.s / scaleMaxS) * trackWidth;
+      const curPx = targetPx * state.phase;
+      const bx = startX + curPx;
+      const by = floorY - 34;
+
+      // Block
+      ctx.fillStyle = '#f59e0b';
+      ctx.strokeStyle = '#92400e';
+      ctx.lineWidth = 2;
+      ctx.fillRect(bx - 18, by, 36, 34);
+      ctx.strokeRect(bx - 18, by, 36, 34);
+
+      const fLen = Math.max(14, state.f * 0.65);
+      drawArrow(ctx, bx + 18, by + 12, bx + 18 + fLen * Math.cos(rad), by + 12 - fLen * Math.sin(rad), '#b00020', 'F');
+
+      if (state.fmag > 0){
+        const frLen = Math.max(12, state.fmag * 0.8);
+        drawArrow(ctx, bx - 18, floorY - 6, bx - 18 - frLen, floorY - 6, '#0a5a7a', 'f');
+      }
+
+      drawArrow(ctx, startX, floorY + 20, startX + curPx, floorY + 20, '#1a9a5a', 's');
+
+      ctx.fillStyle = '#1e293b';
+      ctx.font = '12px "Noto Sans Bengali", sans-serif';
+      ctx.fillText('θ = ' + fmtClean(state.th, 0) + '°, W_a = ' + fmt(wa, 1) + ' J, W_net = ' + fmt(wnet, 1) + ' J', 20, 24);
+    }
+
+    function tick(ts){
+      if (!state.animating) return;
+      if (!state.lastTs) state.lastTs = ts;
+      const dt = Math.min(0.05, (ts - state.lastTs) / 1000);
+      state.lastTs = ts;
+      state.phase += dt * 0.85;
+      if (state.phase > 1) state.phase = 0;
+      draw();
+      requestAnimationFrame(tick);
+    }
+
+    function setInputs(f, th, fmag, s){
+      document.getElementById('rng-ex56-f').value = f; document.getElementById('num-ex56-f').value = f;
+      document.getElementById('rng-ex56-th').value = th; document.getElementById('num-ex56-th').value = th;
+      document.getElementById('rng-ex56-fmag').value = fmag; document.getElementById('num-ex56-fmag').value = fmag;
+      document.getElementById('rng-ex56-s').value = s; document.getElementById('num-ex56-s').value = s;
+    }
+
+    syncPair('rng-ex56-f', 'num-ex56-f', 0, 150, function(v){ state.f = v; state.phase = 1; draw(); });
+    syncPair('rng-ex56-th', 'num-ex56-th', 0, 90, function(v){ state.th = v; state.phase = 1; draw(); });
+    syncPair('rng-ex56-fmag', 'num-ex56-fmag', 0, 100, function(v){ state.fmag = v; state.phase = 1; draw(); });
+    syncPair('rng-ex56-s', 'num-ex56-s', 0, 20, function(v){ state.s = v; state.phase = 1; draw(); });
+    document.getElementById('btn-ex56-play').addEventListener('click', function(){
+      state.phase = 0; state.lastTs = 0; state.animating = true;
+    });
+    document.getElementById('btn-ex56-stop').addEventListener('click', function(){
+      state.animating = false;
+    });
+    document.getElementById('btn-ex56-reset').addEventListener('click', function(){
+      state.f = init.f; state.th = init.th; state.fmag = init.fmag; state.s = init.s;
+      state.phase = 1; state.lastTs = 0; state.animating = true;
+      setInputs(init.f, init.th, init.fmag, init.s);
+      draw();
+    });
+    draw();
+    requestAnimationFrame(tick);
+  })();
+
+  /* --- Simulation 5.7 --- */
+  (function(){
+    const init = { m: 10, a: 60, s: 5, g: 9.8 };
+    const state = { m: init.m, a: init.a, s: init.s, g: init.g, phase: 1, animating: true, lastTs: 0 };
+    const canvas = document.getElementById('canvas-ex57');
+    const ctx = canvas.getContext('2d');
+
+    function calc(){
+      const rad = state.a * Math.PI / 180;
+      const h = state.s * Math.sin(rad);
+      const w = state.m * state.g * state.s * Math.sin(rad);
+
+      setVal('ex57-m', fmtClean(state.m, 2));
+      setVal('ex57-m-q', fmtClean(state.m, 2));
+      setVal('ex57-m-giv', fmtClean(state.m, 2));
+      setVal('ex57-g', fmtClean(state.g, 2));
+      setVal('ex57-g-giv', fmtClean(state.g, 2));
+      setVal('ex57-s', fmtClean(state.s, 2));
+      setVal('ex57-s-q', fmtClean(state.s, 2));
+      setVal('ex57-s-giv', fmtClean(state.s, 2));
+      setVal('ex57-a', fmtClean(state.a, 1));
+      setVal('ex57-a-q', fmtClean(state.a, 1));
+      setVal('ex57-a-giv', fmtClean(state.a, 1));
+      setVal('ex57-w', fmt(w, 2));
+      setVal('ex57-w-ans', fmt(w, 2));
+
+      document.getElementById('ro-ex57-h').textContent = fmt(h, 2) + ' m';
+      document.getElementById('ro-ex57-w').textContent = fmt(w, 2) + ' J';
+      return { rad, h, w };
+    }
+
+    function draw(){
+      const { rad, h, w } = calc();
+      const Wc = canvas.width, Hc = canvas.height;
+      ctx.clearRect(0, 0, Wc, Hc);
+
+      const baseX = 48;
+      const baseY = Hc - 28;
+      const availW = Wc - 105;
+      const availH = Hc - 64;
+      const scaleMaxS = Math.max(10, Math.ceil((state.s * 1.2) / 5) * 5);
+      const lenRatio = state.s / scaleMaxS;
+      const maxDiag = Math.min(
+        availW / Math.max(0.2, Math.cos(rad)),
+        availH / Math.max(0.2, Math.sin(rad))
+      );
+      const rampLen = lenRatio * maxDiag;
+      const topX = baseX + rampLen * Math.cos(rad);
+      const topY = baseY - rampLen * Math.sin(rad);
+
+      ctx.fillStyle = '#dcfce7';
+      ctx.strokeStyle = '#1a9a5a';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(baseX, baseY);
+      ctx.lineTo(topX, topY);
+      ctx.lineTo(topX, baseY);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      const dist = rampLen * state.phase;
+      const ox = baseX + dist * Math.cos(rad);
+      const oy = baseY - dist * Math.sin(rad);
+
+      ctx.save();
+      ctx.translate(ox, oy);
+      ctx.rotate(-rad);
+      ctx.fillStyle = '#0a5a7a';
+      ctx.fillRect(-12, -20, 24, 20);
+      ctx.restore();
+
+      ctx.fillStyle = '#1e293b';
+      ctx.font = '12px "Noto Sans Bengali", sans-serif';
+      ctx.fillText('α = ' + fmtClean(state.a, 0) + '°, h = ' + fmt(h, 2) + ' m, W = ' + fmt(w, 2) + ' J', 18, 22);
+    }
+
+    function tick(ts){
+      if (!state.animating) return;
+      if (!state.lastTs) state.lastTs = ts;
+      const dt = Math.min(0.05, (ts - state.lastTs) / 1000);
+      state.lastTs = ts;
+      state.phase += dt * 0.85;
+      if (state.phase > 1) state.phase = 0;
+      draw();
+      requestAnimationFrame(tick);
+    }
+
+    function setInputs(m, a, s, g){
+      document.getElementById('rng-ex57-m').value = m; document.getElementById('num-ex57-m').value = m;
+      document.getElementById('rng-ex57-a').value = a; document.getElementById('num-ex57-a').value = a;
+      document.getElementById('rng-ex57-s').value = s; document.getElementById('num-ex57-s').value = s;
+      document.getElementById('rng-ex57-g').value = g; document.getElementById('num-ex57-g').value = g;
+    }
+
+    syncPair('rng-ex57-m', 'num-ex57-m', 0, 100, function(v){ state.m = v; state.phase = 1; draw(); });
+    syncPair('rng-ex57-a', 'num-ex57-a', 0, 85, function(v){ state.a = v; state.phase = 1; draw(); });
+    syncPair('rng-ex57-s', 'num-ex57-s', 0, 20, function(v){ state.s = v; state.phase = 1; draw(); });
+    syncPair('rng-ex57-g', 'num-ex57-g', 1, 25, function(v){ state.g = v; state.phase = 1; draw(); });
+    document.getElementById('btn-ex57-play').addEventListener('click', function(){
+      state.phase = 0; state.lastTs = 0; state.animating = true;
+    });
+    document.getElementById('btn-ex57-stop').addEventListener('click', function(){
+      state.animating = false;
+    });
+    document.getElementById('btn-ex57-reset').addEventListener('click', function(){
+      state.m = init.m; state.a = init.a; state.s = init.s; state.g = init.g;
+      state.phase = 1; state.lastTs = 0; state.animating = true;
+      setInputs(init.m, init.a, init.s, init.g);
+      draw();
+    });
+    draw();
+    requestAnimationFrame(tick);
+  })();
+
+  /* --- Simulation Homework (Circular Motion) --- */
+  (function(){
+    const init = { v: 4, r: 3 };
+    const state = { v: init.v, r: init.r, phi: -Math.PI / 4, running: true, lastTs: 0 };
+    const canvas = document.getElementById('canvas-hw');
+    const ctx = canvas.getContext('2d');
+
+    function draw(){
+      const Wc = canvas.width, Hc = canvas.height;
+      ctx.clearRect(0, 0, Wc, Hc);
+
+      const cx = Wc / 2;
+      const cy = Hc / 2 + 4;
+      const radPx = Math.max(24, state.r * 9.5);
+
+      // Orbit
+      ctx.strokeStyle = '#94a3b8';
+      ctx.setLineDash([4, 4]);
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.arc(cx, cy, radPx, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Center
+      ctx.fillStyle = '#475569';
+      ctx.beginPath();
+      ctx.arc(cx, cy, 4, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Particle position
+      const px = cx + radPx * Math.cos(state.phi);
+      const py = cy + radPx * Math.sin(state.phi);
+
+      // Centripetal force vector toward center
+      const toCenterAng = Math.atan2(cy - py, cx - px);
+      drawArrow(ctx, px, py, px + 42 * Math.cos(toCenterAng), py + 42 * Math.sin(toCenterAng), '#b00020', 'F_c');
+
+      // Tangential velocity / displacement vector (90 deg)
+      const tanAng = state.phi + Math.PI / 2;
+      const vLen = Math.max(12, state.v * 3.5);
+      drawArrow(ctx, px, py, px + vLen * Math.cos(tanAng), py + vLen * Math.sin(tanAng), '#0a5a7a', 'v / ds');
+
+      // Body
+      ctx.fillStyle = '#1a9a5a';
+      ctx.beginPath();
+      ctx.arc(px, py, 7, 0, Math.PI * 2);
+      ctx.fill();
+
+      document.getElementById('ro-hw-ang').textContent = '90°';
+      document.getElementById('ro-hw-w').textContent = '0.00 J';
+    }
+
+    function step(ts){
+      if (state.running){
+        if (!state.lastTs) state.lastTs = ts;
+        const dt = Math.min(0.05, (ts - state.lastTs) / 1000);
+        state.lastTs = ts;
+        const omega = state.r > 0 ? state.v / state.r : 0;
+        state.phi += omega * dt * 0.8;
+      } else {
+        state.lastTs = ts;
+      }
+      draw();
+      requestAnimationFrame(step);
+    }
+
+    syncPair('rng-hw-v', 'num-hw-v', 0, 20, function(v){ state.v = v; draw(); });
+    syncPair('rng-hw-r', 'num-hw-r', 1, 10, function(v){ state.r = v; draw(); });
+    document.getElementById('btn-hw-toggle').addEventListener('click', function(){
+      state.running = !state.running;
+      state.lastTs = 0;
+    });
+    document.getElementById('btn-hw-stop').addEventListener('click', function(){
+      state.running = false;
+    });
+    document.getElementById('btn-hw-reset').addEventListener('click', function(){
+      state.v = init.v; state.r = init.r; state.phi = -Math.PI / 4; state.running = true; state.lastTs = 0;
+      document.getElementById('rng-hw-v').value = init.v; document.getElementById('num-hw-v').value = init.v;
+      document.getElementById('rng-hw-r').value = init.r; document.getElementById('num-hw-r').value = init.r;
+      draw();
+    });
+    requestAnimationFrame(step);
+  })();
+})();
+</script></body></html>
