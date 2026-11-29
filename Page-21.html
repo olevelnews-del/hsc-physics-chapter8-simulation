@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>কাজ, শক্তি ও ক্ষমতা</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@500;600;700&family=Noto+Sans+Bengali:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Noto Sans Bengali",sans-serif;background:#f3efe6;color:#1a1a1a;line-height:1.75;font-size:17px}
+.page{max-width:820px;margin:0 auto;background:#fffdf7;padding:34px 42px 44px;min-height:100vh}
+h1,h2,h3{font-family:"Baloo Da 2",sans-serif;line-height:1.35}
+.top{font-family:"Baloo Da 2",sans-serif;font-size:22px;font-weight:700;color:#1a5a2e;margin-bottom:14px}
+p{margin:10px 0;text-align:justify}
+.math{display:block;text-align:center;margin:14px 0;line-height:2.2;font-size:19px;overflow-x:auto}
+.math math{font-size:19px}
+.small{font-size:15px}
+.example-box{border:1.5px solid #c8c8c8;border-radius:10px;padding:16px 18px;margin:18px 0;background:#fff}
+.example-head{display:inline-block;background:#8fd07a;color:#111;font-family:"Baloo Da 2",sans-serif;font-weight:700;padding:4px 16px;border-radius:4px;font-size:19px;margin-bottom:10px}
+.two{display:flex;gap:18px;align-items:flex-start}
+.two .left{flex:1.35}
+.two .right{flex:1;border-left:1px solid #ddd;padding-left:14px;font-size:16px;line-height:1.9}
+.two .right b{font-family:"Baloo Da 2",sans-serif}
+h2.sec{font-size:22px;color:#1a3a8a;margin:22px 0 6px}
+h2.sec span{font-size:18px;color:#222}
+.eqnum{text-align:right;font-size:15px;color:#333;margin-top:-6px}
+@media(max-width:600px){.page{padding:22px 18px}.two{flex-direction:column}.two .right{border-left:none;padding-left:0;border-top:1px solid #ddd;padding-top:10px}}
+</style>
+</head>
+<body>
+<div class="page">
+
+<div class="top">কাজ-শক্তি উপপাদ্য</div>
+
+<p>একটি বস্তুর কথা ভাবি। এর ভর <i>m</i>। শুরুতে এটি <i>v<sub>i</sub></i> বেগে চলছিল। তখন এর চলার শক্তি ছিল <i>K<sub>i</sub></i> = <math><mfrac><mn>1</mn><mn>2</mn></mfrac></math> <i>m v<sub>i</sub></i><sup>2</sup>।</p>
+<p>এবার বস্তুটির চলার দিকেই একটি বল <i>F</i> দেওয়া হলো। ফলে শেষে এর বেগ হলো <i>v<sub>f</sub></i>। তখন এর চলার শক্তি হলো <i>K<sub>f</sub></i> = <math><mfrac><mn>1</mn><mn>2</mn></mfrac></math> <i>m v<sub>f</sub></i><sup>2</sup>। এই পুরো সময়ে বলটি যে কাজ করল, তা হলো,</p>
+
+<div class="math">
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+<mrow>
+<mi>W</mi><mo>=</mo>
+<msubsup><mo>∫</mo><msub><mi>x</mi><mn>0</mn></msub><mi>x</mi></msubsup>
+<mi>m</mi><mi>a</mi><mi>d</mi><mi>x</mi>
+<mo>=</mo>
+<msubsup><mo>∫</mo><msub><mi>v</mi><mi>i</mi></msub><msub><mi>v</mi><mi>f</mi></msub></msubsup>
+<mi>m</mi><mi>v</mi><mi>d</mi><mi>v</mi>
+<mo>=</mo>
+<mi>m</mi>
+<msubsup><mrow><mo>[</mo><mfrac><msup><mi>v</mi><mn>2</mn></msup><mn>2</mn></mfrac><mo>]</mo></mrow><msub><mi>v</mi><mi>i</mi></msub><msub><mi>v</mi><mi>f</mi></msub></msubsup>
+<mo>=</mo>
+<mfrac><mn>1</mn><mn>2</mn></mfrac><mi>m</mi><msubsup><mi>v</mi><mi>f</mi><mn>2</mn></msubsup>
+<mo>−</mo>
+<mfrac><mn>1</mn><mn>2</mn></mfrac><mi>m</mi><msubsup><mi>v</mi><mi>i</mi><mn>2</mn></msubsup>
+</mrow>
+</math>
+</div>
+<div class="math"><math><mrow><mo>=</mo><msub><mi>K</mi><mi>f</mi></msub><mo>−</mo><msub><mi>K</mi><mi>i</mi></msub></mrow></math></div>
+<div class="math"><math><mrow><mo>∴</mo><mi>W</mi><mo>=</mo><msub><mi>K</mi><mi>f</mi></msub><mo>−</mo><msub><mi>K</mi><mi>i</mi></msub><mo>=</mo><mi>Δ</mi><mi>K</mi></mrow></math></div>
+
+<div class="example-box">
+<div class="example-head">গাণিতিক উদাহরণ</div>
+<p><b>উদাহরণ-৫.১৮:</b> 2 kg ভরের একটি খেলনা গাড়ি 5 m·s<sup>−1</sup> বেগে গড়িয়ে যাচ্ছে। এর ওপর 11 J কাজ করা হলো। এখন এর বেগ কত হবে?</p>
+<p>কাজ-শক্তি নিয়ম থেকে পাই,</p>
+<div class="two">
+<div class="left">
+<div class="math" style="text-align:left"><math><mrow><mi>W</mi><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>m</mi><msubsup><mi>v</mi><mi>f</mi><mn>2</mn></msubsup><mo>−</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>m</mi><msubsup><mi>v</mi><mi>i</mi></msubsup><mn>2</mn></mrow></math></div>
+<p>বা, 11 J = <math><mfrac><mn>1</mn><mn>2</mn></mfrac></math> (2 kg)(<i>v<sub>f</sub></i>)<sup>2</sup> − <math><mfrac><mn>1</mn><mn>2</mn></mfrac></math> (2 kg)(5 m·s<sup>−1</sup>)<sup>2</sup></p>
+<p>বা, 11 kg m<sup>2</sup>s<sup>−2</sup> = (1 kg)(<i>v<sub>f</sub></i>)<sup>2</sup> − 25 kg m<sup>2</sup>s<sup>−2</sup></p>
+<p>বা, <i>v<sub>f</sub></i><sup>2</sup> = 25 m<sup>2</sup>s<sup>−2</sup> + 11 m<sup>2</sup>s<sup>−2</sup> = 36 m<sup>2</sup>s<sup>−2</sup></p>
+<p>∴ <i>v<sub>f</sub></i> = 6 m·s<sup>−1</sup></p>
+</div>
+<div class="right">
+<b>এখানে,</b><br>
+কৃতকাজ, <i>W</i> = 11 J<br>
+বস্তুর ভর, <i>m</i> = 2 kg<br>
+আদিবেগ, <i>v<sub>i</sub></i> = 5 m·s<sup>−1</sup><br>
+শেষবেগ, <i>v<sub>f</sub></i> = ?
+</div>
+</div>
+</div>
+
+<h2 class="sec">৫.৯ ঘূর্ণায়মান বস্তুর গতিশক্তি<br><span>Kinetic Energy of A Rotational Element</span></h2>
+
+<p>একটি চাকা স্থির অবস্থায় আছে ভাবি। এর ওপর একটি নির্দিষ্ট অক্ষের চারপাশে একটি টর্ক <i>τ</i> দেওয়া হলো। এই টর্কের কারণে চাকাটিতে ঘূর্ণন শুরু হলো। টর্ক কাজ করার সময় বস্তুটির কৌণিক সরণ <i>θ</i><sub>0</sub> থেকে <i>θ</i> হলো এবং কৌণিক বেগ শূন্য থেকে <i>ω</i> হলো। তখন কৃতকাজ,</p>
+
+<div class="math">
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+<mrow><mi>W</mi><mo>=</mo>
+<msubsup><mo>∫</mo><msub><mi>θ</mi><mn>0</mn></msub><mi>θ</mi></msubsup>
+<mi>τ</mi><mi>d</mi><mi>θ</mi>
+<mo>=</mo>
+<msubsup><mo>∫</mo><msub><mi>θ</mi><mn>0</mn></msub><mi>θ</mi></msubsup>
+<mi>I</mi><mi>α</mi><mi>d</mi><mi>θ</mi>
+</mrow>
+</math>
+</div>
+
+<p>এখানে <i>τ</i> = <i>Iα</i>, যেখানে <i>I</i> হলো জড়তার ভ্রামক এবং <i>α</i> হলো কৌণিক ত্বরণ। আবার কৌণিক ত্বরণকে লেখা যায়,</p>
+
+<div class="math">
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+<mrow>
+<mi>α</mi><mo>=</mo><mfrac><mrow><mi>d</mi><mi>ω</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac>
+<mo>=</mo><mfrac><mrow><mi>d</mi><mi>ω</mi></mrow><mrow><mi>d</mi><mi>θ</mi></mrow></mfrac><mo>·</mo><mfrac><mrow><mi>d</mi><mi>θ</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac>
+<mo>=</mo><mfrac><mrow><mi>d</mi><mi>ω</mi></mrow><mrow><mi>d</mi><mi>θ</mi></mrow></mfrac><mo>·</mo><mi>ω</mi>
+<mo>=</mo><mi>ω</mi><mfrac><mrow><mi>d</mi><mi>ω</mi></mrow><mrow><mi>d</mi><mi>θ</mi></mrow></mfrac>
+</mrow>
+</math>
+</div>
+
+<div class="math">
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+<mrow><mo>∴</mo><mi>α</mi><mi>d</mi><mi>θ</mi><mo>=</mo><mi>ω</mi><mi>d</mi><mi>ω</mi></mrow>
+</math>
+</div>
+
+<div class="math">
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+<mrow>
+<mtext>সুতরাং&nbsp;</mtext>
+<mi>W</mi><mo>=</mo>
+<msubsup><mo>∫</mo><msub><mi>θ</mi><mn>0</mn></msub><mi>θ</mi></msubsup>
+<mi>I</mi><mi>α</mi><mi>d</mi><mi>θ</mi>
+<mo>=</mo>
+<msubsup><mo>∫</mo><mn>0</mn><mi>ω</mi></msubsup>
+<mi>I</mi><mi>ω</mi><mi>d</mi><mi>ω</mi>
+<mo>=</mo>
+<mi>I</mi>
+<msubsup><mrow><mo>[</mo><mfrac><msup><mi>ω</mi><mn>2</mn></msup><mn>2</mn></mfrac><mo>]</mo></mrow><mn>0</mn><mi>ω</mi></msubsup>
+<mo>=</mo>
+<mfrac><mn>1</mn><mn>2</mn></mfrac><mi>I</mi><msup><mi>ω</mi><mn>2</mn></msup>
+</mrow>
+</math>
+</div>
+
+<p>কিন্তু সংজ্ঞা অনুসারে এ কৃতকাজই গতিশক্তি <i>K</i></p>
+<div class="math">
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+<mrow><mo>∴</mo><mi>K</mi><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>I</mi><msup><mi>ω</mi><mn>2</mn></msup></mrow>
+</math>
+</div>
+<div class="eqnum">(৫.২৪)</div>
+
+</div>
+</body>
+</html>

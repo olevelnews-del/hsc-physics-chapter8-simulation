@@ -1,0 +1,51 @@
+<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>দৈর্ঘ্য বৃদ্ধি নির্ণয়ের ছক</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@500;600;700&family=Noto+Sans+Bengali:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0} body{font-family:"Noto Sans Bengali",sans-serif;background:#f3efe6;color:#1a1a1a;line-height:1.78;font-size:17px}
+.page{max-width:820px;margin:0 auto;background:#fffdf7;padding:32px 42px 44px} h2{font-family:"Baloo Da 2",sans-serif;line-height:1.35}
+p{margin:10px 0;text-align:justify} .math{display:block;text-align:center;margin:13px 0;line-height:2.3;font-size:19px}
+ol{margin:10px 0 10px 22px} li{margin:10px 0;text-align:justify}
+h2.sec{font-size:20px;color:#b01e1e;margin:20px 0 8px}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px} th,td{border:1px solid #999;padding:7px 5px;text-align:center} th{background:#f7e6b0;font-family:"Baloo Da 2",sans-serif} td{height:32px}
+.flex{display:flex;gap:18px;align-items:flex-start} .flex .txt{flex:1.3} .flex .fig{flex:1;text-align:center}
+.fig svg{width:100%;height:auto} .fig cap{display:block;font-size:13.5px;color:#555;margin-top:6px}
+@media(max-width:600px){.page{padding:22px 18px}.flex{flex-direction:column}table{font-size:13px}}
+</style></head><body><div class="page">
+
+<ol start="4">
+<li>এরপর একটা একটা করে বাটখারা চাপিয়ে স্প্রিংটাকে আরও লম্বা করি। 0.10 kg, তারপর 0.15 kg, তারপর 0.20 kg, তারপর 0.25 kg — এইভাবে প্রতিবারই কাঁটার অবস্থান লিখে রাখি।</li>
+<li>তারপর উল্টো কাজটা করি — প্রতিবার 0.05 kg করে বাটখারা নামিয়ে আবার সেই একই বাটখারাগুলোর জন্য কাঁটার অবস্থান লিখে রাখি। প্রতিটা বাটখারার জন্য গড় লম্বা হওয়া বের করি।</li>
+<li>(৫.২৮) নম্বর সমীকরণ দিয়ে প্রতিটা লম্বা হওয়ার জন্য বিভব শক্তি বের করি।</li>
+<li>লম্বা হওয়াকে অনুভূমিক অক্ষে আর বিভব শক্তিকে উল্লম্ব অক্ষে বসিয়ে লেখচিত্র আঁকলে মূলবিন্দুগামী একটা পরাবৃত্ত পাওয়া যায় (চিত্র-৫.২১)।</li>
+</ol>
+
+<h2 class="sec" style="text-align:center">দৈর্ঘ্য বৃদ্ধি নির্ণয়ের ছক</h2>
+<table>
+<tr><th>পর্যবেক্ষণ<br>সংখ্যা</th><th>ভর,<br><i>m</i><br>kg</th><th>ভর বৃদ্ধির<br>সময় পাঠ<br>cm</th><th>ভর হ্রাসের<br>সময় পাঠ<br>cm</th><th>গড় পাঠ<br><br>cm</th><th>দৈর্ঘ্য বৃদ্ধি,<br><i>l</i><br>cm</th><th>গড় দৈর্ঘ্য বৃদ্ধি,<br><i>l</i><br>cm</th></tr>
+<tr><td>1</td><td>0</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>2</td><td>0.05</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>3</td><td>0.10</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>4</td><td>0.15</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>5</td><td>0.20</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>6</td><td>0.25</td><td></td><td></td><td></td><td></td><td></td></tr>
+</table>
+
+<h2 class="sec">হিসাব (Calculation)</h2>
+<div class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>U</mi><mn>1</mn></msub><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>m</mi><mi>g</mi><msub><mi>l</mi><mn>1</mn></msub><mo>=</mo><mo>…</mo><mo>…</mo><mo>,</mo></mrow></math></div>
+<div class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>U</mi><mn>2</mn></msub><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>m</mi><mi>g</mi><msub><mi>l</mi><mn>2</mn></msub><mo>=</mo><mo>…</mo><mo>…</mo><mo>,</mo><mo>&nbsp;</mo><mi>ইত্যাদি</mi></mrow></math></div>
+
+<div class="flex"><div class="txt">
+<h2 class="sec">ফলাফল (Result)</h2>
+<p>লম্বা হওয়াকে অনুভূমিক অক্ষে আর বিভব শক্তিকে উল্লম্ব অক্ষে বসিয়ে লেখচিত্র আঁকলে মূলবিন্দুগামী একটা পরাবৃত্ত পাওয়া যায় (চিত্র-৫.২১)। লেখচিত্র থেকে যেকোনো লম্বা হওয়ার জন্য বিভব শক্তি বের করা যায়।</p>
+</div><div class="fig"><svg viewBox="0 0 280 220" xmlns="http://www.w3.org/2000/svg"><line x1="40" y1="190" x2="260" y2="190" stroke="#333" stroke-width="2"/><line x1="40" y1="190" x2="40" y2="20" stroke="#333" stroke-width="2"/><path d="M 40 190 Q 140 180 240 30" fill="none" stroke="#111" stroke-width="2.5"/><text x="28" y="200" font-size="18" font-family="sans-serif">O</text><text x="250" y="210" font-size="18" font-family="sans-serif">l</text><text x="20" y="18" font-size="18" font-family="sans-serif">U</text></svg><cap>চিত্র-৫.২১</cap></div></div>
+
+<h2 class="sec">আলোচনা (Discussion)</h2>
+<ol>
+<li>স্প্রিংটাকে এমনভাবে ঝুলাতে হবে, যাতে সেটা কোনো কিছুর সঙ্গে ঘষা না খায়।</li>
+<li>সরু কাঁটাটা যাতে স্কেলের সঙ্গে লেগে না থাকে, সেদিকে খেয়াল রাখতে হবে।</li>
+<li>স্থিতিস্থাপক সীমার ভেতরে থেকে বাটখারা চাপাতে হবে।</li>
+<li>সূচকের অবস্থান সতর্কতার সাথে নির্ধারণ করতে হবে।</li>
+</ol>
+
+</div></body></html>
