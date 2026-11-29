@@ -1,0 +1,740 @@
+<!DOCTYPE html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@600;700;800&family=Noto+Sans+Bengali:wght@400;500;700&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box} body{margin:0;background:#fff7ef;font-family:'Noto Sans Bengali',sans-serif;color:#1a1a2e}
+.page{max-width:920px;margin:0 auto;padding:16px 24px 28px;background:#fff;border:3px solid #f9c98f;border-radius:14px}
+.topbox{background:linear-gradient(135deg,#ffe8c7,#ffd6a5);border:2px solid #e8873a;border-radius:12px;padding:14px 16px}
+.topbox h2{font-family:'Baloo Da 2',sans-serif;color:#7a2e0e;font-size:22px;margin:0 0 4px}
+.topbox h3{font-family:'Baloo Da 2',sans-serif;color:#0a5a7a;font-size:19px;margin:8px 0 6px}
+p{font-size:16px;line-height:1.85;text-align:justify;margin:8px 0}
+.fig{float:right;width:340px;margin:4px 0 10px 14px;text-align:center;background:#eaf6ff;border:2px solid #4aa3df;border-radius:10px;padding:8px} .fig img{width:100%;display:block;border-radius:6px} .cap{font-size:14px;color:#0a5a7a;font-weight:700;margin-top:6px}
+.formula{text-align:center;font-size:18px;margin:10px 0;background:#e8f8f0;border-left:5px solid #1a9a5a;padding:8px;border-radius:6px}
+.key{background:#fff3b0;border:2px dashed #e8a800;padding:8px 10px;border-radius:8px;text-align:center;font-weight:700}
+.banner{background:linear-gradient(90deg,#1a9a5a,#2bb673);color:#fff;text-align:center;font-family:'Baloo Da 2',sans-serif;font-size:21px;padding:9px;border-radius:999px;margin:16px 0 12px;box-shadow:0 3px 0 #0a6a3a}
+.cols{display:flex;gap:16px} .card{flex:1;background:#fef9ff;border:2px solid #b48be8;border-radius:10px;padding:12px;display:flex;flex-direction:column} .card:nth-child(2){background:#fff4f4;border-color:#ff8a8a}
+.card h3{font-family:'Baloo Da 2',sans-serif;color:#5a1a8a;font-size:16px;margin:0 0 6px} .given{background:#eef6ff;border-radius:8px;padding:8px;font-size:14.5px;line-height:1.7;margin-top:8px}
+.clear{clear:both}
+
+/* Simulation Controls & Containers */
+.sim-box{margin-top:12px;background:#fff;border:1.5px solid #cbd5e1;border-radius:8px;padding:8px}
+.sim1-ctrl{display:flex;flex-direction:column;gap:5px;margin-top:6px;font-size:12.5px;text-align:left;background:#fff;padding:6px 8px;border-radius:6px;border:1px solid #bce0fd}
+.sim1-row{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.sim1-row input[type=range]{flex:1;accent-color:#0a5a7a;cursor:pointer}
+.sim-btns{display:flex;gap:6px;justify-content:center;margin-top:6px;flex-wrap:wrap}
+.s-btn{background:#0a5a7a;color:#fff;border:none;border-radius:5px;padding:4px 10px;font-family:'Noto Sans Bengali',sans-serif;font-size:12.5px;font-weight:700;cursor:pointer;transition:0.15s}
+.s-btn:hover{opacity:0.9}
+.s-btn.sec{background:#e2e8f0;color:#1e293b}
+.s-btn.active{background:#1a9a5a;color:#fff}
+.sim-readout{font-size:12.5px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:5px;padding:5px 7px;margin-top:6px;text-align:center;font-weight:700;color:#0f172a}
+.sim-note{font-size:11.5px;color:#475569;text-align:center;margin-top:4px;line-height:1.4}
+
+/* Inline Editable Inputs for Math Problems */
+.num-in{width:54px;padding:1px 4px;font-family:'Noto Sans Bengali',sans-serif;font-size:14.5px;font-weight:700;color:#5a1a8a;background:#fff;border:1.5px solid #9333ea;border-radius:4px;text-align:center}
+.card:nth-child(2) .num-in{color:#991b1b;border-color:#ef4444}
+.num-in:focus{outline:none;box-shadow:0 0 0 2px rgba(147,51,234,0.25)}
+.err-msg{display:none;color:#dc2626;background:#fee2e2;border:1px solid #f87171;border-radius:5px;padding:4px 8px;font-size:12.5px;font-weight:700;margin-top:6px;text-align:center}
+svg{width:100%;height:auto;display:block;border-radius:6px;background:#ffffff}
+
+@media(max-width:640px){.fig{float:none;width:100%;margin-left:0} .cols{flex-direction:column}}
+</style></head><body><div class="page">
+
+<!-- TOPBOX + SIMULATION 1 (চিত্র-5.6) -->
+<div class="topbox"><h2>✦ সম্প্রসারিত কর্মকাণ্ড</h2><h3>ঘূর্ণনের ক্ষেত্রে কৃতকাজ (Work for Rotational Motion)</h3>
+<div class="fig" id="sim1-wrap">
+  <svg id="sim1-svg" viewBox="0 0 320 230" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <marker id="sim1-arr-r" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#0284c7"/></marker>
+      <marker id="sim1-arr-f" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#dc2626"/></marker>
+      <marker id="sim1-arr-w" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#16a34a"/></marker>
+    </defs>
+    <!-- Rigid Body Disc -->
+    <circle id="sim1-disc" cx="150" cy="120" r="75" fill="#f0f9ff" stroke="#38bdf8" stroke-width="2.5"/>
+    <g id="sim1-spokes" stroke="#bae6fd" stroke-width="1.2" stroke-dasharray="3,3"></g>
+    <!-- Sector dθ & Arc ds -->
+    <path id="sim1-sector" d="" fill="rgba(250, 204, 21, 0.35)" stroke="none"/>
+    <path id="sim1-arc" d="" fill="none" stroke="#ea580c" stroke-width="3.5" stroke-linecap="round"/>
+    <!-- Initial reference radius -->
+    <line id="sim1-ref-r" x1="150" y1="120" x2="225" y2="120" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,3"/>
+    <!-- Center O -->
+    <circle cx="150" cy="120" r="3.5" fill="#0f172a"/>
+    <text x="136" y="124" font-size="13" font-weight="700" fill="#0f172a">O</text>
+    <!-- Active Radius r_i -->
+    <line id="sim1-r-line" x1="150" y1="120" x2="225" y2="120" stroke="#0284c7" stroke-width="2" marker-end="url(#sim1-arr-r)"/>
+    <text id="sim1-r-lbl" x="182" y="113" font-size="13" font-weight="700" fill="#0284c7">rᵢ</text>
+    <!-- Particle m_i -->
+    <circle id="sim1-particle" cx="225" cy="120" r="6" fill="#1e293b" stroke="#fff" stroke-width="1.5"/>
+    <text id="sim1-m-lbl" x="233" y="115" font-size="13" font-weight="700" fill="#1e293b">mᵢ</text>
+    <!-- Tangential Force F_ti -->
+    <line id="sim1-f-line" x1="225" y1="120" x2="225" y2="175" stroke="#dc2626" stroke-width="2.5" marker-end="url(#sim1-arr-f)"/>
+    <text id="sim1-f-lbl" x="232" y="165" font-size="13" font-weight="700" fill="#dc2626">Fₜᵢ</text>
+    <!-- Clockwise ω indicator -->
+    <path d="M 122 86 A 42 42 0 0 1 178 86" fill="none" stroke="#16a34a" stroke-width="2" marker-end="url(#sim1-arr-w)"/>
+    <text x="145" y="75" font-size="14" font-weight="700" fill="#16a34a">ω</text>
+    <!-- Labels for dθ and ds -->
+    <text id="sim1-dth-lbl" x="165" y="135" font-size="12" font-weight="700" fill="#b45309">dθ</text>
+    <text id="sim1-ds-lbl" x="232" y="142" font-size="12" font-weight="700" fill="#ea580c">ds</text>
+  </svg>
+  <div class="cap">চিত্র-5.6</div>
+
+  <div class="sim1-ctrl">
+    <div class="sim1-row">
+      <span>rᵢ: <b id="sim1-r-val">1.5</b> m</span>
+      <input type="range" id="sim1-r-in" min="0.5" max="3.0" step="0.1" value="1.5">
+    </div>
+    <div class="sim1-row">
+      <span>Fₜᵢ: <b id="sim1-f-val">10</b> N</span>
+      <input type="range" id="sim1-f-in" min="1" max="20" step="1" value="10">
+    </div>
+    <div class="sim1-row">
+      <span>dθ: <b id="sim1-th-val">45</b>°</span>
+      <input type="range" id="sim1-th-in" min="10" max="180" step="5" value="45">
+    </div>
+    <div class="sim-btns">
+      <button class="s-btn" id="sim1-play">▶ চালান</button>
+      <button class="s-btn sec" id="sim1-reset">↺ রিসেট</button>
+    </div>
+    <div class="sim-readout" id="sim1-out">
+      τᵢ = 15.00 N·m | ds = 1.18 m | dW = 11.78 J
+    </div>
+    <div class="sim-note">* শিক্ষামূলক দৃশ্যায়ন: কণা (mᵢ)-এর ঘূর্ণন ছন্দ বোঝার জন্য; বেগ বা সময় স্কেলকৃত।</div>
+  </div>
+</div>
+
+<p>ধরি, কোনো দৃঢ় বস্তু সমকৌণিক বেগ <b>ω</b>-তে ঘড়ির কাঁটার দিকে ঘুরছে [চিত্র-5.6]। ঘূর্ণন অক্ষ হতে rᵢ দূরত্বে অবস্থিত mᵢ ভরের একটি কণার ওপর স্পর্শীয় বল Fₜᵢ ক্রিয়া করায় কণাটি ক্ষুদ্র কৌণিক সরণ dθ অতিক্রম করে। এ ক্ষেত্রে কণাটির রৈখিক সরণ, ds = rᵢ dθ।</p>
+<div class="formula"><b>dW = Fₜᵢ ds = Fₜᵢ rᵢ dθ = τᵢ dθ</b> &nbsp;&nbsp; [∵ τᵢ = Fₜᵢ rᵢ]</div>
+<p>সুতরাং সমগ্র দৃঢ় বস্তুর জন্য মোট কৃতকাজ, <b>W = Σ dW = (Σ τᵢ) dθ = τ dθ</b>।<br>বস্তুটি θ₁ হতে θ₂ কৌণিক অবস্থানে গেলে মোট কৃতকাজ—</p>
+<div class="formula"><b>W = ∫<sub>θ₁</sub><sup>θ₂</sup> τ dθ = τ(θ₂ − θ₁) = τθ</b> &nbsp;&nbsp; (যেখানে τ = ধ্রুবক) &nbsp;&nbsp;&nbsp; <b>(5.4)</b></div>
+<p>আবার, কৌণিক বেগ ω হলে ক্ষমতা—</p>
+<div class="formula"><b>P = dW / dt = τ (dθ / dt) = τω</b> &nbsp;&nbsp;&nbsp; <b>(5.5)</b></div>
+<div class="key">কৃতকাজ = টর্ক × কৌণিক সরণ &nbsp;|&nbsp; ক্ষমতা = টর্ক × কৌণিক বেগ</div><div class="clear"></div></div>
+
+<div class="banner">গাণিতিক উদাহরণ</div>
+<div class="cols">
+
+<!-- CARD 1: উদাহরণ-5.3 + SIMULATION 2 -->
+<div class="card" id="sim2-card">
+  <h3>উদাহরণ-5.3</h3>
+  <p>একটি চাকাকে একবার ঘুরাতে <input type="number" id="sim2-w-in" class="num-in" value="50" step="1" min="0.1"> J কাজ সম্পাদিত হলে প্রযুক্ত টর্ক কত? (কৌণিক সরণ = <input type="number" id="sim2-k-in" class="num-in" value="2" step="0.5" min="0.1">π rad)</p>
+  <p><b>সমাধান :</b> আমরা জানি,<br>W = τθ ⇒ τ = W / θ<br>= <span id="sim2-sol-w">50</span> J / <span id="sim2-sol-k">2</span>π = <b id="sim2-sol-tau">7.958 N·m</b></p>
+  <div class="given"><b>এখানে,</b><br>কৃতকাজ, W = <span id="sim2-giv-w">50</span> J<br>কৌণিক সরণ, θ = <span id="sim2-giv-k">2</span>π rad<br>প্রযুক্ত টর্ক, τ = ?</div>
+  <div class="err-msg" id="sim2-err">W এবং π-এর গুণক অবশ্যই ০-এর চেয়ে বড় হতে হবে!</div>
+
+  <!-- SIMULATION 2 -->
+  <div class="sim-box">
+    <svg id="sim2-svg" viewBox="0 0 380 185" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="sim2-arr-t" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#7c3aed"/></marker>
+      </defs>
+      <!-- Left: Wheel -->
+      <g id="sim2-wheel-grp" transform="translate(85, 92)">
+        <circle cx="0" cy="0" r="52" fill="#f3e8ff" stroke="#7c3aed" stroke-width="3.5"/>
+        <circle cx="0" cy="0" r="40" fill="none" stroke="#c084fc" stroke-width="1.5" stroke-dasharray="4,4"/>
+        <line x1="-52" y1="0" x2="52" y2="0" stroke="#9333ea" stroke-width="2"/>
+        <line x1="0" y1="-52" x2="0" y2="52" stroke="#9333ea" stroke-width="2"/>
+        <circle cx="52" cy="0" r="4.5" fill="#dc2626"/>
+        <circle cx="0" cy="0" r="5" fill="#3b0764"/>
+      </g>
+      <!-- Torque Arc Arrow -->
+      <path id="sim2-tau-arc" d="M 55 32 A 62 62 0 0 1 115 32" fill="none" stroke="#7c3aed" stroke-width="2.5" marker-end="url(#sim2-arr-t)"/>
+      <text id="sim2-tau-lbl" x="72" y="20" font-size="11.5" font-weight="700" fill="#5b21b6">τ = 7.96 N·m</text>
+      <text x="52" y="168" font-size="11.5" font-weight="700" fill="#475569">ঘূর্ণায়মান চাকা</text>
+
+      <!-- Right: τ vs θ Graph -->
+      <g transform="translate(185, 25)">
+        <!-- Axes -->
+        <line x1="25" y1="120" x2="175" y2="120" stroke="#1e293b" stroke-width="1.8"/>
+        <line x1="25" y1="120" x2="25" y2="10" stroke="#1e293b" stroke-width="1.8"/>
+        <text x="5" y="18" font-size="12" font-weight="700" fill="#1e293b">τ</text>
+        <text x="165" y="135" font-size="12" font-weight="700" fill="#1e293b">θ</text>
+        <!-- Shaded Work Area Rectangle -->
+        <rect id="sim2-area-rect" x="25" y="55" width="0" height="65" fill="rgba(147, 51, 234, 0.25)" stroke="#7c3aed" stroke-width="1.5"/>
+        <!-- Target outline -->
+        <rect id="sim2-target-rect" x="25" y="55" width="130" height="65" fill="none" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,3"/>
+        <text id="sim2-graph-w" x="90" y="92" text-anchor="middle" font-size="11.5" font-weight="700" fill="#581c87">W = 0.0 J</text>
+        <text id="sim2-graph-th" x="155" y="134" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">2π</text>
+        <text id="sim2-graph-tau" x="20" y="58" text-anchor="end" font-size="10.5" font-weight="700" fill="#581c87">7.96</text>
+      </g>
+    </svg>
+    <div class="sim-btns">
+      <button class="s-btn" id="sim2-play">▶ ঘোরান</button>
+      <button class="s-btn sec" id="sim2-reset">↺ রিসেট</button>
+    </div>
+    <div class="sim-readout" id="sim2-out">কোণ: 0.00π rad | কৃতকাজ: 0.0 / 50.0 J</div>
+    <div class="sim-note">* τ–θ লেখচিত্রের ক্ষেত্রফল = কৃতকাজ (W); টর্ক তীরের দৈর্ঘ্য τ-এর সমানুপাতিক (শিক্ষামূলক স্কেল)।</div>
+  </div>
+</div>
+
+<!-- CARD 2: উদাহরণ-5.4 + SIMULATION 3 -->
+<div class="card" id="sim3-card">
+  <h3>উদাহরণ-5.4</h3>
+  <p>একটি অমসৃণ তলের উপর <input type="number" id="sim3-m-in" class="num-in" value="2" step="0.5" min="0.1"> kg ভরের একটি ব্লক <input type="number" id="sim3-v0-in" class="num-in" value="10" step="1" min="0.1"> m·s⁻¹ বেগে চলার পর ঘর্ষণের ফলে <input type="number" id="sim3-s-in" class="num-in" value="5" step="0.5" min="0.1"> m দূরত্ব অতিক্রম করে <input type="number" id="sim3-v-in" class="num-in" value="0" step="1" min="0"> m·s⁻¹ বেগ প্রাপ্ত হলো (থেমে গেল)। ঘর্ষণের বিরুদ্ধে কৃতকাজ নির্ণয় কর।</p>
+  <p><b>সমাধান :</b> কাজ-শক্তি উপপাদ্য অনুসারে,<br>W = ΔK = ½m(v₀² − v²)<br>= <span id="sim3-sol-m">2</span> kg × ((<span id="sim3-sol-v0">10</span>)² − (<span id="sim3-sol-v">0</span>)²) / 2<br><b id="sim3-sol-w">∴ W = 100 J</b> <span style="font-size:13px;color:#475569">(সরণ s = <span id="sim3-sol-s">5</span> m, ঘর্ষণ বল f = <span id="sim3-sol-f">20</span> N)</span></p>
+  <div class="err-msg" id="sim3-err">ভর ও সরণ > ০ এবং আদি বেগ (v₀) > শেষ বেগ (v) ≥ ০ হতে হবে!</div>
+
+  <!-- SIMULATION 3 -->
+  <div class="sim-box">
+    <svg id="sim3-svg" viewBox="0 0 380 185" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="sim3-arr-v" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#0284c7"/></marker>
+        <marker id="sim3-arr-f" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#dc2626"/></marker>
+      </defs>
+      <!-- Energy Bar at Top -->
+      <text x="15" y="18" font-size="11" font-weight="700" fill="#1e293b">শক্তি রূপান্তর (মোট = ½mv₀²):</text>
+      <rect x="15" y="24" width="350" height="14" rx="4" fill="#e2e8f0"/>
+      <rect id="sim3-bar-ke" x="15" y="24" width="350" height="14" rx="4" fill="#0284c7"/>
+      <rect id="sim3-bar-wf" x="365" y="24" width="0" height="14" rx="4" fill="#f97316"/>
+      <text id="sim3-bar-lbl" x="190" y="34" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">গতিশক্তি: 100 J | ঘর্ষণে কাজ: 0 J</text>
+
+      <!-- Rough Surface & Scale -->
+      <line x1="25" y1="130" x2="355" y2="130" stroke="#475569" stroke-width="3"/>
+      <g id="sim3-ticks"></g>
+
+      <!-- Stop Flag at s -->
+      <line x1="335" y1="130" x2="335" y2="85" stroke="#16a34a" stroke-width="2"/>
+      <polygon points="335,85 355,92 335,99" fill="#16a34a"/>
+      <text id="sim3-flag-lbl" x="335" y="79" text-anchor="middle" font-size="10.5" font-weight="700" fill="#15803d">5 m</text>
+
+      <!-- Moving Block Group -->
+      <g id="sim3-blk-grp" transform="translate(45, 96)">
+        <rect x="-18" y="0" width="36" height="34" rx="4" fill="#fecaca" stroke="#dc2626" stroke-width="2"/>
+        <text id="sim3-blk-m" x="0" y="21" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7f1d1d">2 kg</text>
+        <!-- Velocity Arrow (right) -->
+        <line id="sim3-v-arr" x1="18" y1="12" x2="68" y2="12" stroke="#0284c7" stroke-width="2.5" marker-end="url(#sim3-arr-v)"/>
+        <text id="sim3-v-lbl" x="43" y="6" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0369a1">v</text>
+        <!-- Friction Arrow (left, opposite motion) -->
+        <line id="sim3-f-arr" x1="-18" y1="24" x2="-52" y2="24" stroke="#dc2626" stroke-width="2.2" marker-end="url(#sim3-arr-f)"/>
+        <text id="sim3-f-lbl" x="-35" y="18" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b91c1c">f</text>
+      </g>
+    </svg>
+    <div class="sim-btns">
+      <button class="s-btn" id="sim3-play">▶ চালান</button>
+      <button class="s-btn sec" id="sim3-speed">গতি: স্বাভাবিক (1×)</button>
+      <button class="s-btn sec" id="sim3-reset">↺ রিসেট</button>
+    </div>
+    <div class="sim-readout" id="sim3-out">দূরত্ব x = 0.00 m | বেগ v = 10.00 m/s | কৃতকাজ W = 0.0 J</div>
+    <div class="sim-note">* সুষম মন্দন মডেল: a = (v₀² − v²)/(2s); f = m·a।</div>
+  </div>
+</div>
+
+</div></div>
+
+<script>
+/* =========================================================
+   SIMULATION 1: চিত্র-5.6 (Independent IIFE Module)
+   ========================================================= */
+(function(){
+  const state = { r: 1.5, F: 10, dThetaDeg: 45, prog: 1, playing: false };
+  let rafId = null, lastTime = 0;
+
+  const rIn = document.getElementById('sim1-r-in');
+  const fIn = document.getElementById('sim1-f-in');
+  const thIn = document.getElementById('sim1-th-in');
+  const rVal = document.getElementById('sim1-r-val');
+  const fVal = document.getElementById('sim1-f-val');
+  const thVal = document.getElementById('sim1-th-val');
+  const out = document.getElementById('sim1-out');
+  const playBtn = document.getElementById('sim1-play');
+  const resetBtn = document.getElementById('sim1-reset');
+
+  const disc = document.getElementById('sim1-disc');
+  const spokes = document.getElementById('sim1-spokes');
+  const sector = document.getElementById('sim1-sector');
+  const arc = document.getElementById('sim1-arc');
+  const refR = document.getElementById('sim1-ref-r');
+  const rLine = document.getElementById('sim1-r-line');
+  const rLbl = document.getElementById('sim1-r-lbl');
+  const particle = document.getElementById('sim1-particle');
+  const mLbl = document.getElementById('sim1-m-lbl');
+  const fLine = document.getElementById('sim1-f-line');
+  const fLbl = document.getElementById('sim1-f-lbl');
+  const dthLbl = document.getElementById('sim1-dth-lbl');
+  const dsLbl = document.getElementById('sim1-ds-lbl');
+
+  const cx = 150, cy = 120;
+
+  function render() {
+    rVal.textContent = state.r.toFixed(1);
+    fVal.textContent = state.F.toFixed(0);
+    thVal.textContent = state.dThetaDeg.toFixed(0);
+
+    // Visual radius mapped from 0.5-3.0m to 45-92px
+    const R = 36 + state.r * 18;
+    disc.setAttribute('r', R);
+
+    // Current angle in radians (clockwise from 0 rad)
+    const targetRad = state.dThetaDeg * Math.PI / 180;
+    const curRad = targetRad * state.prog;
+
+    // Spokes rotate with disc
+    let spokeHTML = '';
+    for (let i = 0; i < 6; i++) {
+      const a = curRad + (i * Math.PI / 3);
+      const sx = cx + R * Math.cos(a);
+      const sy = cy + R * Math.sin(a);
+      spokeHTML += `<line x1="${cx}" y1="${cy}" x2="${sx.toFixed(1)}" y2="${sy.toFixed(1)}"/>`;
+    }
+    spokes.innerHTML = spokeHTML;
+
+    // Reference radius at 0 deg
+    refR.setAttribute('x2', cx + R);
+    refR.setAttribute('y2', cy);
+
+    // Particle position
+    const px = cx + R * Math.cos(curRad);
+    const py = cy + R * Math.sin(curRad);
+
+    rLine.setAttribute('x2', px.toFixed(1));
+    rLine.setAttribute('y2', py.toFixed(1));
+    rLbl.setAttribute('x', (cx + (R * 0.5) * Math.cos(curRad) - 8).toFixed(1));
+    rLbl.setAttribute('y', (cy + (R * 0.5) * Math.sin(curRad) - 6).toFixed(1));
+
+    particle.setAttribute('cx', px.toFixed(1));
+    particle.setAttribute('cy', py.toFixed(1));
+    mLbl.setAttribute('x', (px + 9 * Math.cos(curRad)).toFixed(1));
+    mLbl.setAttribute('y', (py + 9 * Math.sin(curRad) + 4).toFixed(1));
+
+    // Tangential Force F_ti (perpendicular to radius in clockwise direction: angle + pi/2)
+    const fLen = 22 + state.F * 1.6;
+    const tangAngle = curRad + Math.PI / 2;
+    const fx = px + fLen * Math.cos(tangAngle);
+    const fy = py + fLen * Math.sin(tangAngle);
+    fLine.setAttribute('x1', px.toFixed(1));
+    fLine.setAttribute('y1', py.toFixed(1));
+    fLine.setAttribute('x2', fx.toFixed(1));
+    fLine.setAttribute('y2', fy.toFixed(1));
+    fLbl.setAttribute('x', (fx + 6 * Math.cos(tangAngle)).toFixed(1));
+    fLbl.setAttribute('y', (fy + 6 * Math.sin(tangAngle) + 4).toFixed(1));
+
+    // Sector and Arc ds
+    if (curRad > 0.01) {
+      const largeArc = curRad > Math.PI ? 1 : 0;
+      const x0 = cx + R, y0 = cy;
+      sector.setAttribute('d', `M ${cx} ${cy} L ${x0} ${y0} A ${R} ${R} 0 ${largeArc} 1 ${px.toFixed(1)} ${py.toFixed(1)} Z`);
+      arc.setAttribute('d', `M ${x0} ${y0} A ${R} ${R} 0 ${largeArc} 1 ${px.toFixed(1)} ${py.toFixed(1)}`);
+
+      const midA = curRad / 2;
+      dthLbl.setAttribute('x', (cx + 22 * Math.cos(midA)).toFixed(1));
+      dthLbl.setAttribute('y', (cy + 22 * Math.sin(midA) + 4).toFixed(1));
+      dsLbl.setAttribute('x', (cx + (R + 13) * Math.cos(midA)).toFixed(1));
+      dsLbl.setAttribute('y', (cy + (R + 13) * Math.sin(midA) + 4).toFixed(1));
+    } else {
+      sector.setAttribute('d', '');
+      arc.setAttribute('d', '');
+    }
+
+    // Physics Readouts
+    const tau = state.F * state.r;
+    const ds = state.r * curRad;
+    const dW = state.F * ds;
+    out.textContent = `τᵢ = ${tau.toFixed(2)} N·m | ds = ${ds.toFixed(2)} m | dW = ${dW.toFixed(2)} J`;
+  }
+
+  function easeInOut(t) {
+    return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+  }
+
+  let rawT = 1;
+  function tick(ts) {
+    if (!lastTime) lastTime = ts;
+    const dt = (ts - lastTime) / 1000;
+    lastTime = ts;
+    rawT += dt / 1.8; // 1.8s pedagogical duration
+    if (rawT >= 1) {
+      rawT = 1;
+      state.prog = 1;
+      state.playing = false;
+      playBtn.textContent = '▶ চালান';
+      render();
+      return;
+    }
+    state.prog = easeInOut(rawT);
+    render();
+    rafId = requestAnimationFrame(tick);
+  }
+
+  playBtn.addEventListener('click', () => {
+    if (state.playing) {
+      state.playing = false;
+      cancelAnimationFrame(rafId);
+      playBtn.textContent = '▶ চালান';
+    } else {
+      if (rawT >= 1) rawT = 0;
+      state.playing = true;
+      lastTime = 0;
+      playBtn.textContent = '⏸ বিরতি';
+      rafId = requestAnimationFrame(tick);
+    }
+  });
+
+  resetBtn.addEventListener('click', () => {
+    state.playing = false;
+    cancelAnimationFrame(rafId);
+    playBtn.textContent = '▶ চালান';
+    state.r = 1.5; state.F = 10; state.dThetaDeg = 45;
+    rIn.value = 1.5; fIn.value = 10; thIn.value = 45;
+    rawT = 1; state.prog = 1;
+    render();
+  });
+
+  [rIn, fIn, thIn].forEach(el => {
+    el.addEventListener('input', () => {
+      state.r = parseFloat(rIn.value);
+      state.F = parseFloat(fIn.value);
+      state.dThetaDeg = parseFloat(thIn.value);
+      if (!state.playing) { rawT = 1; state.prog = 1; }
+      render();
+    });
+  });
+
+  render();
+})();
+
+/* =========================================================
+   SIMULATION 2: উদাহরণ-5.3 (Independent IIFE Module)
+   ========================================================= */
+(function(){
+  const state = { W: 50, k: 2, prog: 1, playing: false };
+  let rafId = null, lastTime = 0;
+
+  const wIn = document.getElementById('sim2-w-in');
+  const kIn = document.getElementById('sim2-k-in');
+  const errBox = document.getElementById('sim2-err');
+  const solW = document.getElementById('sim2-sol-w');
+  const solK = document.getElementById('sim2-sol-k');
+  const solTau = document.getElementById('sim2-sol-tau');
+  const givW = document.getElementById('sim2-giv-w');
+  const givK = document.getElementById('sim2-giv-k');
+
+  const wheelGrp = document.getElementById('sim2-wheel-grp');
+  const tauArc = document.getElementById('sim2-tau-arc');
+  const tauLbl = document.getElementById('sim2-tau-lbl');
+  const areaRect = document.getElementById('sim2-area-rect');
+  const targetRect = document.getElementById('sim2-target-rect');
+  const graphW = document.getElementById('sim2-graph-w');
+  const graphTh = document.getElementById('sim2-graph-th');
+  const graphTau = document.getElementById('sim2-graph-tau');
+  const out = document.getElementById('sim2-out');
+  const playBtn = document.getElementById('sim2-play');
+  const resetBtn = document.getElementById('sim2-reset');
+
+  function updateMathDOM() {
+    solW.textContent = state.W;
+    solK.textContent = state.k;
+    givW.textContent = state.W;
+    givK.textContent = state.k;
+    const theta = state.k * Math.PI;
+    const tau = state.W / theta;
+    solTau.textContent = `${tau.toFixed(3)} N·m`;
+  }
+
+  function render() {
+    const theta = state.k * Math.PI;
+    const tau = state.W / theta;
+    const curK = state.k * state.prog;
+    const curDeg = curK * 180;
+    const curW = state.W * state.prog;
+
+    // Rotate wheel
+    wheelGrp.setAttribute('transform', `translate(85, 92) rotate(${curDeg.toFixed(1)})`);
+
+    // Torque arrow arc proportional to tau (clamped visually)
+    const span = Math.min(130, Math.max(30, 35 + tau * 3.5));
+    const a1 = (-90 - span / 2) * Math.PI / 180;
+    const a2 = (-90 + span / 2) * Math.PI / 180;
+    const R = 62;
+    const x1 = 85 + R * Math.cos(a1), y1 = 92 + R * Math.sin(a1);
+    const x2 = 85 + R * Math.cos(a2), y2 = 92 + R * Math.sin(a2);
+    tauArc.setAttribute('d', `M ${x1.toFixed(1)} ${y1.toFixed(1)} A ${R} ${R} 0 0 1 ${x2.toFixed(1)} ${y2.toFixed(1)}`);
+    tauLbl.textContent = `τ = ${tau.toFixed(2)} N·m`;
+
+    // Graph height mapped visually (20px to 95px)
+    const barH = Math.min(95, Math.max(20, 25 + tau * 4.5));
+    const topY = 120 - barH;
+    const fullW = 130;
+
+    targetRect.setAttribute('y', topY.toFixed(1));
+    targetRect.setAttribute('height', barH.toFixed(1));
+
+    areaRect.setAttribute('y', topY.toFixed(1));
+    areaRect.setAttribute('height', barH.toFixed(1));
+    areaRect.setAttribute('width', (fullW * state.prog).toFixed(1));
+
+    graphTau.setAttribute('y', (topY + 4).toFixed(1));
+    graphTau.textContent = tau.toFixed(2);
+    graphTh.textContent = `${state.k}π`;
+    graphW.setAttribute('y', (topY + barH / 2 + 4).toFixed(1));
+    graphW.textContent = `W = ${curW.toFixed(1)} J`;
+
+    out.textContent = `কোণ: ${curK.toFixed(2)}π rad | কৃতকাজ: ${curW.toFixed(1)} / ${state.W.toFixed(1)} J`;
+  }
+
+  function handleInput() {
+    const wVal = parseFloat(wIn.value);
+    const kVal = parseFloat(kIn.value);
+    if (isNaN(wVal) || isNaN(kVal) || wVal <= 0 || kVal <= 0) {
+      errBox.style.display = 'block';
+      return;
+    }
+    errBox.style.display = 'none';
+    state.W = wVal;
+    state.k = kVal;
+    updateMathDOM();
+    if (!state.playing) state.prog = 1;
+    render();
+  }
+
+  function tick(ts) {
+    if (!lastTime) lastTime = ts;
+    const dt = (ts - lastTime) / 1000;
+    lastTime = ts;
+    state.prog += dt / 2.0;
+    if (state.prog >= 1) {
+      state.prog = 1;
+      state.playing = false;
+      playBtn.textContent = '▶ ঘোরান';
+      render();
+      return;
+    }
+    render();
+    rafId = requestAnimationFrame(tick);
+  }
+
+  playBtn.addEventListener('click', () => {
+    if (state.playing) {
+      state.playing = false;
+      cancelAnimationFrame(rafId);
+      playBtn.textContent = '▶ ঘোরান';
+    } else {
+      if (state.prog >= 1) state.prog = 0;
+      state.playing = true;
+      lastTime = 0;
+      playBtn.textContent = '⏸ বিরতি';
+      rafId = requestAnimationFrame(tick);
+    }
+  });
+
+  resetBtn.addEventListener('click', () => {
+    state.playing = false;
+    cancelAnimationFrame(rafId);
+    playBtn.textContent = '▶ ঘোরান';
+    errBox.style.display = 'none';
+    state.W = 50; state.k = 2; state.prog = 1;
+    wIn.value = 50; kIn.value = 2;
+    updateMathDOM();
+    render();
+  });
+
+  wIn.addEventListener('input', handleInput);
+  kIn.addEventListener('input', handleInput);
+
+  updateMathDOM();
+  render();
+})();
+
+/* =========================================================
+   SIMULATION 3: উদাহরণ-5.4 (Independent IIFE Module)
+   ========================================================= */
+(function(){
+  const state = { m: 2, v0: 10, v: 0, s: 5, t: 0, playing: false, slowMo: false, settledPhase: 0 };
+  let rafId = null, lastTime = 0;
+
+  const mIn = document.getElementById('sim3-m-in');
+  const v0In = document.getElementById('sim3-v0-in');
+  const sIn = document.getElementById('sim3-s-in');
+  const vIn = document.getElementById('sim3-v-in');
+  const errBox = document.getElementById('sim3-err');
+
+  const solM = document.getElementById('sim3-sol-m');
+  const solV0 = document.getElementById('sim3-sol-v0');
+  const solV = document.getElementById('sim3-sol-v');
+  const solW = document.getElementById('sim3-sol-w');
+  const solS = document.getElementById('sim3-sol-s');
+  const solF = document.getElementById('sim3-sol-f');
+
+  const ticksGrp = document.getElementById('sim3-ticks');
+  const flagLbl = document.getElementById('sim3-flag-lbl');
+  const blkGrp = document.getElementById('sim3-blk-grp');
+  const blkM = document.getElementById('sim3-blk-m');
+  const vArr = document.getElementById('sim3-v-arr');
+  const vLbl = document.getElementById('sim3-v-lbl');
+  const fArr = document.getElementById('sim3-f-arr');
+  const barKe = document.getElementById('sim3-bar-ke');
+  const barWf = document.getElementById('sim3-bar-wf');
+  const barLbl = document.getElementById('sim3-bar-lbl');
+  const out = document.getElementById('sim3-out');
+  const playBtn = document.getElementById('sim3-play');
+  const speedBtn = document.getElementById('sim3-speed');
+  const resetBtn = document.getElementById('sim3-reset');
+
+  const startX = 45, endX = 335, trackPx = endX - startX;
+
+  function drawTicks() {
+    let html = '';
+    for (let i = 0; i <= 5; i++) {
+      const px = startX + (trackPx * i / 5);
+      const val = (state.s * i / 5).toFixed(1).replace(/\.0$/, '');
+      html += `<line x1="${px}" y1="130" x2="${px}" y2="137" stroke="#475569" stroke-width="1.5"/>`;
+      html += `<text x="${px}" y="149" text-anchor="middle" font-size="10" fill="#334155">${val}m</text>`;
+    }
+    ticksGrp.innerHTML = html;
+    flagLbl.textContent = `${state.s} m`;
+  }
+
+  function updateMathDOM() {
+    const W = 0.5 * state.m * (state.v0 * state.v0 - state.v * state.v);
+    const a = (state.v0 * state.v0 - state.v * state.v) / (2 * state.s);
+    const f = state.m * a;
+
+    solM.textContent = state.m;
+    solV0.textContent = state.v0;
+    solV.textContent = state.v;
+    solW.textContent = `∴ W = ${W.toFixed(2).replace(/\.00$/, '')} J`;
+    solS.textContent = state.s;
+    solF.textContent = f.toFixed(2).replace(/\.00$/, '');
+    blkM.textContent = `${state.m} kg`;
+    drawTicks();
+  }
+
+  function getKinematics() {
+    // Exact uniform deceleration: a = (v0^2 - v_final^2) / (2s), T = 2s / (v0 + v_final)
+    const a = (state.v0 * state.v0 - state.v * state.v) / (2 * state.s);
+    const T = (2 * state.s) / (state.v0 + state.v);
+    return { a, T };
+  }
+
+  function render() {
+    const { a, T } = getKinematics();
+    const clampedT = Math.min(state.t, T);
+    const curX = state.v0 * clampedT - 0.5 * a * clampedT * clampedT;
+    const curV = Math.max(state.v, state.v0 - a * clampedT);
+
+    // Deterministic sin-based settling wobble after reaching s (only when final v == 0)
+    let wobble = 0;
+    if (state.t > T && state.v === 0) {
+      const overT = state.t - T;
+      if (overT < 0.4) {
+        wobble = Math.sin(overT * 35) * Math.exp(-overT * 10) * 2.5;
+      }
+    }
+
+    const px = startX + (curX / state.s) * trackPx + wobble;
+    blkGrp.setAttribute('transform', `translate(${px.toFixed(2)}, 96)`);
+
+    // Velocity arrow proportional to curV
+    if (curV > 0.05) {
+      const vLen = Math.min(65, Math.max(12, (curV / Math.max(state.v0, 1)) * 55));
+      vArr.style.display = 'block';
+      vLbl.style.display = 'block';
+      vArr.setAttribute('x2', (18 + vLen).toFixed(1));
+      vLbl.setAttribute('x', (18 + vLen / 2).toFixed(1));
+    } else {
+      vArr.style.display = 'none';
+      vLbl.style.display = 'none';
+    }
+
+    // Friction arrow visible while moving
+    const f = state.m * a;
+    if (clampedT < T && f > 0) {
+      const fLen = Math.min(48, Math.max(16, 18 + f * 0.8));
+      fArr.style.display = 'block';
+      fArr.setAttribute('x2', (-18 - fLen).toFixed(1));
+    } else {
+      fArr.style.display = 'none';
+    }
+
+    // Energy Bar
+    const totalE = 0.5 * state.m * state.v0 * state.v0;
+    const curKE = 0.5 * state.m * curV * curV;
+    const workDone = totalE - curKE;
+    const keRatio = totalE > 0 ? curKE / totalE : 0;
+    const barTotalW = 350;
+    const keW = barTotalW * keRatio;
+    const wfW = barTotalW - keW;
+
+    barKe.setAttribute('width', keW.toFixed(1));
+    barWf.setAttribute('x', (15 + keW).toFixed(1));
+    barWf.setAttribute('width', wfW.toFixed(1));
+    barLbl.textContent = `গতিশক্তি: ${curKE.toFixed(1)} J | ঘর্ষণে কাজ: ${workDone.toFixed(1)} J`;
+
+    out.textContent = `দূরত্ব x = ${curX.toFixed(2)} m | বেগ v = ${curV.toFixed(2)} m/s | কৃতকাজ W = ${workDone.toFixed(1)} J`;
+  }
+
+  function handleInput() {
+    const mVal = parseFloat(mIn.value);
+    const v0Val = parseFloat(v0In.value);
+    const sVal = parseFloat(sIn.value);
+    const vVal = parseFloat(vIn.value);
+
+    if (isNaN(mVal) || isNaN(v0Val) || isNaN(sVal) || isNaN(vVal) || mVal <= 0 || sVal <= 0 || vVal < 0 || v0Val <= vVal) {
+      errBox.style.display = 'block';
+      return;
+    }
+    errBox.style.display = 'none';
+    state.m = mVal;
+    state.v0 = v0Val;
+    state.s = sVal;
+    state.v = vVal;
+    updateMathDOM();
+    if (!state.playing) {
+      state.t = 0;
+    }
+    render();
+  }
+
+  function tick(ts) {
+    if (!lastTime) lastTime = ts;
+    const realDt = (ts - lastTime) / 1000;
+    lastTime = ts;
+    const simDt = state.slowMo ? realDt * 0.35 : realDt;
+    const { T } = getKinematics();
+
+    state.t += simDt;
+    if (state.t >= T + 0.4) {
+      state.t = T + 0.4;
+      state.playing = false;
+      playBtn.textContent = '▶ চালান';
+      render();
+      return;
+    }
+    render();
+    rafId = requestAnimationFrame(tick);
+  }
+
+  playBtn.addEventListener('click', () => {
+    const { T } = getKinematics();
+    if (state.playing) {
+      state.playing = false;
+      cancelAnimationFrame(rafId);
+      playBtn.textContent = '▶ চালান';
+    } else {
+      if (state.t >= T) state.t = 0;
+      state.playing = true;
+      lastTime = 0;
+      playBtn.textContent = '⏸ বিরতি';
+      rafId = requestAnimationFrame(tick);
+    }
+  });
+
+  speedBtn.addEventListener('click', () => {
+    state.slowMo = !state.slowMo;
+    speedBtn.textContent = state.slowMo ? 'গতি: ধীর (0.35×)' : 'গতি: স্বাভাবিক (1×)';
+    speedBtn.classList.toggle('active', state.slowMo);
+  });
+
+  resetBtn.addEventListener('click', () => {
+    state.playing = false;
+    cancelAnimationFrame(rafId);
+    playBtn.textContent = '▶ চালান';
+    errBox.style.display = 'none';
+    state.m = 2; state.v0 = 10; state.s = 5; state.v = 0; state.t = 0;
+    mIn.value = 2; v0In.value = 10; sIn.value = 5; vIn.value = 0;
+    updateMathDOM();
+    render();
+  });
+
+  [mIn, v0In, sIn, vIn].forEach(el => el.addEventListener('input', handleInput));
+
+  updateMathDOM();
+  render();
+})();
+</script>
+</body></html>
